@@ -41,8 +41,8 @@
 .ds-video a, .ds-links a { color: var(--blue); font-weight: 700; }
 .ds-vote { border-top: 1px solid var(--line); margin-top: 10px; }
 .ds-grid { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 6px 0; }
-.ds-grid dt { color: var(--muted); font-size: 13px; font-weight: 700; }
-.ds-grid dd { margin: 0; }
+.ds-grid b { display: block; color: var(--muted); font-size: 13px; font-weight: 700; }
+.ds-agenda b { display: block; color: var(--muted); font-size: 13px; font-weight: 700; }
 .ds-fold { margin: 10px 0; }
 .ds-fold > summary { cursor: pointer; list-style: none; position: relative; padding-left: 30px; color: var(--navy); font-weight: 800; }
 .ds-fold > summary::-webkit-details-marker { display: none; }

@@ -1,19 +1,18 @@
-/* Digest Search page code, shared by every town (first used on Westbrook Currents, 2026-11-29).
-   Master copy: Town Meetings/_Shared Tools/Digest Search/digest_search.js. build_digest_search.py copies it into the
-   site; edit the master, not the copy.
+/* Digest Search page code: ONE copy for every town on every site (Westbrook Currents, Well-Informed Town).
+   Master copy: Town Meetings/_Shared Tools/Digest Search/digest_search.js. The builder copies it into Westbrook
+   Currents; the Well-Informed Town build reads it from here. Edit the master, never a copy.
 
-   The page supplies (ids): #ds-app (data-src = the data file; data-ours-label = label for our summary text),
-   #ds-boards (empty fieldset body for the board radio buttons), #ds-covers, #ds-q, #ds-clear, #ds-count, #ds-list,
-   #ds-orders (a <details> for the Orders & Resolves list), #ds-orders-list.
-   One search box; every typed word must be in the item; numbers must match whole ("2026-9" does not find "2026-91").
-   Address options: #q=words, #board=Name (or All boards), #meeting=<summary slug> (every item from one meeting). */
+   It only draws what build_digest_search.py wrote: each card's parts ("blocks") come in the agreed order and with
+   their labels. The page supplies (ids): #ds-q, #ds-clear, #ds-count, #ds-list, #ds-covers, and the data either
+   inline (<script type="application/json" id="ds-data">) or as a file (#ds-app data-src="..."). Optional: #ds-boards
+   (a fieldset body; radio buttons are drawn only when a town has two or more boards), #ds-orders + #ds-orders-list.
+   One search box; every typed word must be in the item; numbers must match whole ("2.8" does not find "2.80").
+   Address options: #q=words, #board=Name, #meeting=<summary slug>, #from=<YYYY-MM-DD> (every item from one meeting). */
 (function () {
-  var app = document.getElementById('ds-app'); if (!app) return;
   var $ = function (id) { return document.getElementById(id); };
-  var q = $('ds-q'), clr = $('ds-clear'), list = $('ds-list'), count = $('ds-count'), covers = $('ds-covers'), boxes = $('ds-boards');
-  var OURS = app.getAttribute('data-ours-label') || 'Our summary (independent, not the official record)';
-  var ALL = 'All boards';
-  var D = null, ITEMS = [], board = '', meeting = '';
+  var q = $('ds-q'); if (!q) return;
+  var clr = $('ds-clear'), list = $('ds-list'), count = $('ds-count'), covers = $('ds-covers'), boxes = $('ds-boards');
+  var D = null, ITEMS = [], board = '', meeting = '', from = '', MULTI = false, ALL = '';
 
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
   function a(h, x) { var l = el('a', '', x); l.href = h; if (/^https?:/.test(h)) { l.target = '_blank'; l.rel = 'noopener'; } return l; }
@@ -22,7 +21,6 @@
   // A word must start a word in the item ("lease" finds "leases", not "release"). A number must match whole.
   function rx(w) { return /\d/.test(w) ? new RegExp('(^|[^\\w.])' + esc(w) + '(?![\\w]|[.,:-]\\d)') : new RegExp('(^|[^\\w])' + esc(w)); }
   function words(t) { return fold(t).replace(/[^\w.$'\-\s]/g, ' ').split(/\s+/).map(function (w) { return w.replace(/^[.'-]+|[.'-]+$/g, ''); }).filter(Boolean); }
-  function list2(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]; }
 
   function mark(node, text, ws) {
     text = String(text || '');
@@ -39,123 +37,126 @@
     if (!m) { node.textContent = t || ''; return; }
     node.appendChild(document.createTextNode(m[1])); node.appendChild(a(m[2], m[2].replace(/^https?:\/\/(www\.)?/, ''))); node.appendChild(document.createTextNode(m[3]));
   }
-
-  function coverage(name) {
-    var bs = D.boards, s;
-    if (name === ALL) {
-      var parts = bs.map(function (b, i) { return b.name + ' (' + b.meetings + (i === 0 ? ' meetings' : '') + ')'; });
-      var first = bs.map(function (b) { return b.first; }).sort(function (x, y) { return new Date(x) - new Date(y); })[0];
-      var last = bs.map(function (b) { return b.last; }).sort(function (x, y) { return new Date(y) - new Date(x); })[0];
-      s = 'Covers ' + list2(parts) + ', ' + first + ' to ' + last + '.';
-    } else {
-      var b = bs.filter(function (x) { return x.name === name; })[0];
-      s = 'Covers ' + b.name + ' meetings only (' + b.meetings + ' meeting' + (b.meetings === 1 ? '' : 's') + ', ' + b.first + ' to ' + b.last + ').';
-    }
-    return s + (D.notCovered ? ' ' + D.notCovered : '');
-  }
-
-  function foldBox(b, label, cls, lines, empty, ws) {
-    var d = el('details', 'ds-fold ' + cls), s = el('summary', '', label), o = el('div');
-    d.appendChild(s);
-    if (lines && lines.length) lines.forEach(function (x) { var p = el('p'); mark(p, x, ws); o.appendChild(p); });
-    else { var p = el('p'); textWithLink(p, empty); o.appendChild(p); }
-    d.appendChild(o); b.appendChild(d);
+  // the words a search looks in: never labels or link names
+  function hayOf(it) {
+    var t = (it.find || []).concat([it.title, it.line]);
+    it.blocks.forEach(function (b) {
+      if (b.t === 'sub' || b.t === 'agenda' || b.t === 'differs') t.push(b.text);
+      else if (b.t === 'vote') { t.push(b.motion || ''); (b.grid || []).forEach(function (g) { t.push(g[1]); }); }
+      else if (b.t === 'fold' || b.t === 'decided') t = t.concat(b.lines || []);
+    });
+    return fold(t.join(' \n '));
   }
 
   function card(it, ws) {
     var d = el('details', 'ds-card'), s = el('summary'), meta = el('span', 'ds-meta');
     d.id = 'item-' + it.id;
-    meta.textContent = it.dl + ' · ' + it.meeting + (it.nums.length ? ' · ' + it.nums.join(', ') : '');
+    meta.appendChild(document.createTextNode(it.meta));
+    if (it.result) { meta.appendChild(document.createTextNode(' · ')); meta.appendChild(el('span', it.result.no ? 'no' : 'ok', it.result.text)); }
     s.appendChild(meta);
     var t = el('span', 'ds-title'); mark(t, it.title, ws); s.appendChild(t);
     if (it.line) { var ln = el('span', 'ds-line'); mark(ln, it.line, ws); s.appendChild(ln); }
     d.appendChild(s);
-    var b = el('div', 'ds-body');
-    if (it.sub) { var sb = el('p', 'ds-sub'); mark(sb, it.sub, ws); b.appendChild(sb); }
-    if (it.decisions.length) {
-      var dv = el('div', 'ds-decided'); dv.appendChild(el('h3', '', 'What was decided'));
-      it.decisions.forEach(function (x) { var p = el('p'); mark(p, x, ws); dv.appendChild(p); });
-      dv.appendChild(el('p', 'ds-src', 'From our summary, checked against the meeting video.'));
-      b.appendChild(dv);
-    }
-    var v = el('p', 'ds-video');
-    if (it.voteHref) v.appendChild(a(it.voteHref, '▶ Watch the vote (' + it.voteAt + ')'));
-    else if (it.start) { v.appendChild(a(it.startHref, '▶ Watch on video (' + it.start + ')')); if (it.decisions.length) v.appendChild(document.createTextNode(' (item start)')); }
-    else if (it.startHref) v.appendChild(a(it.startHref, '▶ Whole meeting video'));
-    if (v.childNodes.length) b.appendChild(v);
-    it.votes.forEach(function (r) {
-      var w = el('div', 'ds-vote');
-      w.appendChild(el('h3', '', (r.kind ? r.kind + ' ' : '') + r.number + (r.source === 'video' ? ': from the meeting video (minutes not posted yet)' : ': as written in the City’s minutes')));
-      var g = el('dl', 'ds-grid');
-      [['Reading', r.stage], ['Result', r.result], ['Vote', r.vote], ['Moved by', r.mover], ['Seconded by', r.seconder]].forEach(function (p) {
-        if (!p[1]) return; var c = el('div'); c.appendChild(el('dt', '', p[0])); var x = el('dd'); mark(x, p[1], ws); c.appendChild(x); g.appendChild(c);
-      });
-      w.appendChild(g); b.appendChild(w);
+    var body = el('div', 'ds-body');
+    it.blocks.forEach(function (b) {
+      var p, w, sp;
+      if (b.t === 'sub') { p = el('p', 'ds-sub'); mark(p, b.text, ws); body.appendChild(p); }
+      else if (b.t === 'agenda') { p = el('p', 'ds-agenda'); p.appendChild(el('b', '', b.label)); sp = el('span'); mark(sp, b.text, ws); p.appendChild(sp); body.appendChild(p); }
+      else if (b.t === 'video') { p = el('p', 'ds-video'); p.appendChild(a(b.href, b.text)); if (b.after) p.appendChild(document.createTextNode(b.after)); body.appendChild(p); }
+      else if (b.t === 'vote') {
+        w = el('div', 'ds-vote');
+        if (b.head) w.appendChild(el('h3', '', b.head));
+        if (b.motion) { p = el('p'); p.appendChild(el('b', '', 'Motion: ')); sp = el('span'); mark(sp, b.motion, ws); p.appendChild(sp); w.appendChild(p); }
+        var g = el('div', 'ds-grid');
+        (b.grid || []).forEach(function (x) { var c = el('div'); c.appendChild(el('b', '', x[0])); var v = el('span'); mark(v, x[1], ws); c.appendChild(v); g.appendChild(c); });
+        w.appendChild(g);
+        if (b.link) { p = el('p'); p.appendChild(a(b.link.href, b.link.text)); w.appendChild(p); }
+        else if (b.note) w.appendChild(el('p', '', b.note));
+        body.appendChild(w);
+      }
+      else if (b.t === 'differs') { p = el('p', 'ds-differs'); p.appendChild(el('b', '', b.label)); sp = el('span'); mark(sp, b.text, ws); p.appendChild(sp); body.appendChild(p); }
+      else if (b.t === 'fold') {
+        var f = el('details', 'ds-fold ' + b.cls), o = el('div'), qs = b.quotes || [];
+        f.appendChild(el('summary', '', b.label));
+        if (b.lines && b.lines.length) b.lines.forEach(function (x) { var pp = el('p', qs.indexOf(x) >= 0 ? 'q' : ''); mark(pp, x, ws); o.appendChild(pp); });
+        else { p = el('p'); textWithLink(p, b.empty); o.appendChild(p); }
+        f.appendChild(o); body.appendChild(f);
+      }
+      else if (b.t === 'decided') {
+        w = el('div', 'ds-decided'); w.appendChild(el('h3', '', b.head));
+        b.lines.forEach(function (x) { var pp = el('p'); mark(pp, x, ws); w.appendChild(pp); });
+        if (b.note) w.appendChild(el('p', 'ds-src', b.note));
+        body.appendChild(w);
+      }
+      else if (b.t === 'note') body.appendChild(el('p', 'ds-src', b.text));
+      else if (b.t === 'links') { p = el('p', 'ds-links'); b.links.forEach(function (l) { p.appendChild(a(l[0], l[1])); }); body.appendChild(p); }
     });
-    foldBox(b, it.minutesLabel || 'Official minutes', 'official', it.official, it.officialNote, ws);
-    if (it.ours.length) foldBox(b, OURS, 'ours', it.ours, '', ws);
-    else b.appendChild(el('p', 'ds-src', 'Our summary text for this item is not in Digest Search. Open the whole-meeting summary below.'));
-    var L = el('p', 'ds-links');
-    if (it.minutes) L.appendChild(a(it.minutes, 'Official minutes (PDF)'));
-    if (it.packet) L.appendChild(a(it.packet, 'Agenda and packet'));
-    L.appendChild(a(it.summary, 'Whole-meeting summary'));
-    b.appendChild(L); d.appendChild(b); return d;
+    d.appendChild(body); return d;
   }
 
   var SHOW = 50, shown = [], ws = [];
-  function draw(from) {
-    shown.slice(from, from + SHOW).forEach(function (it) { list.appendChild(card(it, ws)); });
+  function draw(start) {
+    shown.slice(start, start + SHOW).forEach(function (it) { list.appendChild(card(it, ws)); });
     var more = $('ds-more'); if (more) more.remove();
-    if (shown.length > from + SHOW) {
-      var m = el('button', 'ds-more', 'Show ' + Math.min(SHOW, shown.length - from - SHOW) + ' more'); m.id = 'ds-more'; m.type = 'button';
-      m.onclick = function () { var next = list.children.length - 1; draw(from + SHOW); var c = list.children[next]; if (c && c.querySelector('summary')) c.querySelector('summary').focus(); };
+    if (shown.length > start + SHOW) {
+      var m = el('button', 'ds-more pill', 'Show ' + Math.min(SHOW, shown.length - start - SHOW) + ' more'); m.id = 'ds-more'; m.type = 'button';
+      m.onclick = function () { var next = list.children.length - 1; draw(start + SHOW); var c = list.children[next]; if (c && c.querySelector('summary')) c.querySelector('summary').focus(); };
       list.appendChild(m);
     }
   }
-  function isDefault(name) { return D.boards.some(function (b) { return b.default && b.name === name; }); }
+  function cov() { return board === ALL ? D.all : D.boards.filter(function (b) { return b.name === board; })[0]; }
+  function isDefault(name) { return !MULTI || D.boards.some(function (b) { return b.default && b.name === name; }); }
   function setHash() {
     var h = [];
     if (q.value.trim()) h.push('q=' + encodeURIComponent(q.value.trim()));
     if (meeting) h.push('meeting=' + encodeURIComponent(meeting));
-    else if (board && !isDefault(board)) h.push('board=' + encodeURIComponent(board));
+    else if (from) h.push('from=' + from);
+    else if (!isDefault(board)) h.push('board=' + encodeURIComponent(board));
     history.replaceState(null, '', location.pathname + (h.length ? '#' + h.join('&') : ''));
   }
   function run() {
-    var raw = q.value.trim(); list.textContent = ''; clr.disabled = !raw && !meeting;
-    covers.textContent = coverage(board);
+    var raw = q.value.trim(), c = cov(); list.textContent = ''; clr.disabled = !raw && !meeting && !from;
+    covers.textContent = c.covers;
     ws = words(raw);
-    var mt = meeting && D.meetings.filter(function (m) { return m.slug === meeting; })[0];
+    var mts = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; });
     var res = ITEMS.filter(function (it) { return board === ALL || it.board === board; });
-    if (mt) res = res.filter(function (it) { return it.id.indexOf(meeting + '-') === 0; }); else res = res.slice().reverse();
+    if (mts.length) {  // one meeting: in meeting order, unless the town's settings say newest-listed first ("meetingOrder": "reverse")
+      res = res.filter(function (it) { return mts.some(function (m) { return m.slug === it.slug; }); });
+      if (D.texts.meetingOrder === 'reverse') res.reverse();
+    } else res = res.slice().reverse();
     if (ws.length) res = res.filter(function (it) { return ws.every(function (w) { return rx(w).test(it.hay); }); });
-    if (!ws.length && !mt) { count.textContent = ''; shown = []; return; }
+    if (!ws.length && !mts.length) { count.textContent = ''; shown = []; return; }
     shown = res;
-    var where = mt ? ' from the ' + mt.meeting + ', ' + mt.label : '';
+    var where = mts.length ? D.texts.meetingWhere.replace('{label}', mts[0].label).replace('{meeting}', mts.length > 1 ? mts.map(function (m) { return m.meeting; }).join(' and ') : mts[0].meeting) : '';
+    var which = MULTI && !mts.length ? (board === ALL ? 'all boards' : board) : '';
+    var word = D.texts.itemWord;
     count.textContent = res.length
-      ? res.length + ' agenda item' + (res.length === 1 ? '' : 's') + where + (ws.length ? ' with “' + raw + '”' : '') + (mt ? '' : ' (' + (board === ALL ? 'all boards' : board) + ')')
-      : 'Nothing found' + (ws.length ? ' for “' + raw + '”' : '') + where + (mt ? '' : ' in ' + (board === ALL ? 'any board' : board)) + '. ' + coverage(board);
+      ? res.length + ' ' + word + (res.length === 1 ? '' : 's') + where + (ws.length ? ' with “' + raw + '”' : '') + (which ? ' (' + which + ')' : '')
+      : 'Nothing found' + (ws.length ? ' for “' + raw + '”' : '') + where + (which ? ' in ' + (board === ALL ? 'any board' : board) : '') + '. ' + c.sentence;
     draw(0);
   }
 
   function setBoard(name) {
     board = name;
-    Array.prototype.forEach.call(boxes.querySelectorAll('input'), function (r) { r.checked = r.value === name; });
+    if (boxes) Array.prototype.forEach.call(boxes.querySelectorAll('input'), function (r) { r.checked = r.value === name; });
   }
   function buildBoards() {
-    var names = D.boards.map(function (b) { return [b.name, b.meetings]; }).concat([[ALL, D.meetings.length]]);
-    names.forEach(function (n, i) {
-      var id = 'ds-board-' + i, w = el('div', 'ds-radio'), r = el('input'), l = el('label', '', n[0] + ' (' + n[1] + ' meeting' + (n[1] === 1 ? '' : 's') + ')');
-      r.type = 'radio'; r.name = 'ds-board'; r.id = id; r.value = n[0]; l.htmlFor = id;
-      r.addEventListener('change', function () { if (r.checked) { board = n[0]; meeting = ''; setHash(); run(); } });
+    var fs = boxes && boxes.closest('fieldset');
+    if (!MULTI) { if (fs) fs.hidden = true; return; }
+    D.boards.concat([D.all]).forEach(function (n, i) {
+      var id = 'ds-board-' + i, w = el('div', 'ds-radio'), r = el('input'), l = el('label', '', n.name + ' (' + n.meetings + ' meeting' + (n.meetings === 1 ? '' : 's') + ')');
+      r.type = 'radio'; r.name = 'ds-board'; r.id = id; r.value = n.name; l.htmlFor = id;
+      r.addEventListener('change', function () { if (r.checked) { board = n.name; meeting = ''; from = ''; setHash(); run(); } });
       w.appendChild(r); w.appendChild(l); boxes.appendChild(w);
     });
   }
   function buildOrders() {
-    var ol = $('ds-orders-list'); if (!ol || !D.orders.length) { if ($('ds-orders')) $('ds-orders').hidden = true; return; }
+    var ol = $('ds-orders-list'); if (!ol) return;
+    if (!D.orders.length) { if ($('ds-orders')) $('ds-orders').hidden = true; return; }
     D.orders.forEach(function (o) {
       var li = el('li'), btn = el('button', 'ds-order-num', o.kind + ' ' + o.number);
       btn.type = 'button';
-      btn.onclick = function () { q.value = o.number; meeting = ''; setBoard(D.ordersBoard || ALL); setHash(); run(); q.focus(); count.scrollIntoView({ block: 'center' }); };
+      btn.onclick = function () { q.value = o.number; meeting = ''; from = ''; setBoard(D.ordersBoard || ALL); setHash(); run(); q.focus(); count.scrollIntoView({ block: 'center' }); };
       li.appendChild(btn); li.appendChild(document.createTextNode(' ' + o.title + '. '));
       var r = el('span', 'ds-readings');
       r.textContent = o.readings.map(function (x) { return x.dl + ': ' + [x.stage, x.result, x.vote].filter(Boolean).join(', '); }).join('; ') + '.';
@@ -163,22 +164,26 @@
     });
   }
 
-  count.textContent = 'Loading…';
-  fetch(app.getAttribute('data-src')).then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }).then(function (data) {
-    D = data; ITEMS = D.items;
-    ITEMS.forEach(function (it) {
-      it.hay = fold([it.dl, it.board, it.meeting, it.nums.join(' '), it.title, it.sub, it.section, it.line, (it.official || []).join(' '), it.ours.join(' '),
-        it.votes.map(function (v) { return [v.kind, v.number, v.stage, v.result, v.vote, v.mover, v.seconder].join(' '); }).join(' ')].join(' \n '));
-    });
+  function start(data) {
+    D = data; ITEMS = D.items; MULTI = D.boards.length > 1; ALL = D.all ? D.all.name : '';
+    ITEMS.forEach(function (it) { it.hay = hayOf(it); });
     buildBoards(); buildOrders();
     var def = (D.boards.filter(function (b) { return b.default; })[0] || D.boards[0]).name;
     var h = location.hash.replace(/^#/, ''), get = function (k) { var m = h.match(new RegExp('(?:^|&)' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
-    var hb = get('board'); meeting = get('meeting'); q.value = get('q');
-    if (meeting) { var it = ITEMS.filter(function (x) { return x.id.indexOf(meeting + '-') === 0; })[0]; if (it) hb = it.board; else meeting = ''; }
-    setBoard(hb === ALL || D.boards.some(function (b) { return b.name === hb; }) ? hb : def);
+    var hb = get('board'); meeting = get('meeting'); from = get('from'); q.value = get('q');
+    var mt = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; })[0];
+    if (mt) hb = MULTI && D.meetings.some(function (m) { return m.date === from && m.board !== mt.board; }) ? ALL : mt.board; else { meeting = ''; from = ''; }
+    setBoard((MULTI && hb === ALL) || D.boards.some(function (b) { return b.name === hb; }) ? hb : def);
     var timer;
-    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { meeting = ''; setHash(); run(); }, 200); });
-    clr.addEventListener('click', function () { q.value = ''; meeting = ''; setHash(); run(); q.focus(); });
+    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { meeting = ''; from = ''; setHash(); run(); }, 200); });
+    clr.addEventListener('click', function () { q.value = ''; meeting = ''; from = ''; setHash(); run(); q.focus(); });
     run();
-  }).catch(function () { count.textContent = 'Digest Search could not load. Please try again later.'; });
+  }
+
+  var inline = $('ds-data');
+  if (inline) { start(JSON.parse(inline.textContent)); return; }
+  count.textContent = 'Loading…';
+  var app = $('ds-app');
+  fetch(app.getAttribute('data-src')).then(function (r) { if (!r.ok) throw new Error('load'); return r.json(); }).then(start)
+    .catch(function () { count.textContent = 'Digest Search could not load. Please try again later.'; });
 })();
