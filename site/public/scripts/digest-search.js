@@ -5,7 +5,8 @@
    It only draws what build_digest_search.py wrote: each card's parts ("blocks") come in the agreed order and with
    their labels. The page supplies (ids): #ds-q, #ds-clear, #ds-count, #ds-list, #ds-covers, and the data either
    inline (<script type="application/json" id="ds-data">) or as a file (#ds-app data-src="..."). Optional: #ds-boards
-   (a fieldset body; radio buttons are drawn only when a town has two or more boards), #ds-orders + #ds-orders-list.
+   (a fieldset body; radio buttons are drawn only when a town has two or more boards, styled by digest_search.css),
+   #ds-orders + #ds-orders-list.
    One search box; every typed word must be in the item; numbers must match whole ("2.8" does not find "2.80").
    Address options: #q=words, #board=Name, #meeting=<summary slug>, #from=<YYYY-MM-DD> (every item from one meeting). */
 (function () {
@@ -143,8 +144,13 @@
   function buildBoards() {
     var fs = boxes && boxes.closest('fieldset');
     if (!MULTI) { if (fs) fs.hidden = true; return; }
+    // Compact pills (Gerry, 2026-11-29): real radio buttons, the name, then the meeting count in smaller text.
+    boxes.classList.add('ds-pills');
     D.boards.concat([D.all]).forEach(function (n, i) {
-      var id = 'ds-board-' + i, w = el('div', 'ds-radio'), r = el('input'), l = el('label', '', n.name + ' (' + n.meetings + ' meeting' + (n.meetings === 1 ? '' : 's') + ')');
+      var id = 'ds-board-' + i, w = el('span', 'ds-radio'), r = el('input'), l = el('label');
+      l.appendChild(document.createTextNode((n.short || n.name) + ' '));
+      l.appendChild(el('span', 'ds-n', String(n.meetings)));
+      l.appendChild(el('span', 'ds-vh', ' meeting' + (n.meetings === 1 ? '' : 's')));
       r.type = 'radio'; r.name = 'ds-board'; r.id = id; r.value = n.name; l.htmlFor = id;
       r.addEventListener('change', function () { if (r.checked) { board = n.name; meeting = ''; from = ''; setHash(); run(); } });
       w.appendChild(r); w.appendChild(l); boxes.appendChild(w);
