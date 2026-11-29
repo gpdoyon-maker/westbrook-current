@@ -187,6 +187,10 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
       </nav>
     )}
 
+    {!data.draft && (
+      <p class="tldw-digest-link" data-pagefind-ignore><a href={`/tldw/search#meeting=${data.slug}`}>Look up this meeting&rsquo;s items and votes in Digest Search</a></p>
+    )}
+
     {rows.map((r) => r.kind === 'section' ? (
       <h2 class="tldw-section-head">{r.title}</h2>
     ) : (

@@ -1,0 +1,61 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import '../../styles/tldw.css';
+import '../../styles/digest-search.css';
+
+// Digest Search (added 2026-11-29). The data file and the search code are made by the shared builder in
+// Town Meetings/_Shared Tools/Digest Search/ from the published TL;DW! summaries:
+//   python3 -I build_digest_search.py "../../Westbrook/digest_settings.json"
+// Both files in public/ (data/digest-westbrook.json, scripts/digest-search.js) are generated; don't edit them by hand.
+---
+<SiteLayout
+  title="Digest Search: Every Agenda Item and Vote | Westbrook Currents"
+  description="Search every agenda item from Westbrook City Council, Planning Board, School Committee and Zoning Board of Appeals meetings: what was decided, the vote, the City's minutes and the moment on video."
+  currentPage="tldw"
+>
+  <main class="tldw-wrap ds-wrap" id="ds-app" data-src="/data/digest-westbrook.json"
+    data-ours-label="TL;DW! summary (Westbrook Currents: independent, not the official record)">
+    <a class="help-back" href="/tldw">&#8249; TL;DW! summaries</a>
+
+    <div class="tldw-head">
+      <h1>Digest Search</h1>
+    </div>
+    <p class="ds-covers" id="ds-covers">Covers City Council meetings only.</p>
+
+    <p class="ds-intro">Find any agenda item: what was decided, the vote, the City&rsquo;s minutes, and the moment on video. Type a topic, a name, a street, or an order number such as 2026-91.</p>
+
+    <div class="tldw-unofficial-note">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <p><strong>Unofficial.</strong> Digest Search is made by Westbrook Currents, an independent community site, not the City of Westbrook, and may contain mistakes. The official record is each board&rsquo;s approved minutes.</p>
+    </div>
+
+    <div class="tldw-filter-card ds-box">
+      <fieldset class="ds-boards">
+        <legend class="tldw-filter-label">Board</legend>
+        <div id="ds-boards" class="ds-radios"></div>
+      </fieldset>
+
+      <label for="ds-q" class="tldw-filter-label ds-q-label">Search by topic, name or number</label>
+      <div class="ds-row">
+        <div class="tldw-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="search" id="ds-q" autocomplete="off" aria-describedby="ds-hint" />
+        </div>
+        <button type="button" id="ds-clear" class="ds-clear" disabled>Clear</button>
+      </div>
+      <p class="ds-hint" id="ds-hint">Every word you type must be in the item. Tap a result to open it.</p>
+    </div>
+
+    <p id="ds-count" class="ds-count" role="status" aria-live="polite"></p>
+    <div id="ds-list"></div>
+
+    <details class="ds-orders" id="ds-orders">
+      <summary>Orders &amp; Resolves list (City Council only)</summary>
+      <p class="ds-hint">Every City Council order and resolve in 2026 that the City&rsquo;s minutes record, with each reading. Choose a number to search for it. Readings and votes are as written in the City&rsquo;s minutes; the November 16 meeting is from the video until its minutes are posted.</p>
+      <ul id="ds-orders-list"></ul>
+    </details>
+
+    <p class="disclaimer"><strong>How this works.</strong> Each card is one agenda item from a TL;DW! summary. &ldquo;What was decided&rdquo; is from our summary, checked against the meeting video. Vote details marked &ldquo;as written in the City&rsquo;s minutes&rdquo; are copied from the City&rsquo;s posted minutes, even where they look wrong; the whole-meeting summary notes any place the video and the minutes differ. When the exact vote can&rsquo;t be found on the video, the link opens where the item starts.</p>
+  </main>
+  <script is:inline src="/scripts/digest-search.js" defer></script>
+</SiteLayout>

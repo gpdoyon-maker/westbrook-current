@@ -37,3 +37,9 @@ When asked for a "design" or "whitespace" change, distinguish **passive** whites
 
 ## TL;DW! summaries
 Each meeting's JSON file in `site/src/data/tldw-summaries/` is the master copy. There are no meeting PDFs. The workflow is in `PROCESS.md` in the `Claude Work Folder/Town Meetings/Westbrook` folder (moved there 2026-11-22; it used to be called "Westbrook City Council Meetings").
+
+## Digest Search (`/tldw/search`, added 2026-11-29)
+`site/public/data/digest-westbrook.json` and `site/public/scripts/digest-search.js` are generated: don't edit them by hand.
+They come from the shared builder in `Claude Work Folder/Town Meetings/_Shared Tools/Digest Search/` with the settings in
+`Town Meetings/Westbrook/digest_settings.json` (boards are settings, not code). Rebuild them in every TL;DW! pull request
+(see PROCESS.md step 5) and run that folder's `check_digest_page.mjs` (behavior checks plus axe in every page state).
