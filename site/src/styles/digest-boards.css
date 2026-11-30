@@ -1,0 +1,19 @@
+/* Digest Search: the Board choice as compact pills (Gerry, 2026-11-29: "reduce the size by at least 50%").
+   Shared by every site with two or more boards. Master copy: Town Meetings/_Shared Tools/Digest Search/digest_search.css
+   (the builder copies it into Westbrook Currents). Edit the master, never a copy.
+   Each site sets its own colors, with no new ones:
+     --ds-pill-ink (text), --ds-pill-line (border, at least 3:1 on white), --ds-pill-on (selected fill; white text on it
+     must reach 4.5:1), --ds-pill-muted (the count), --ds-pill-focus (focus ring). */
+.ds-boards { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; }
+.ds-boards legend { float: left; padding: 0; margin: 0 5px 0 0; line-height: 26px; }
+.ds-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.ds-pills .ds-radio { position: relative; }
+.ds-pills input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ds-pills label { display: inline-block; padding: 2px 7px; border: 1.5px solid var(--ds-pill-line, #536875); border-radius: 999px;
+  background: #fff; color: var(--ds-pill-ink, #00243d); font-size: 13px; font-weight: 600; line-height: 19px; white-space: nowrap; cursor: pointer; }
+.ds-pills .ds-n { font-size: 11px; font-weight: 400; color: var(--ds-pill-muted, #536875); }
+.ds-pills input:checked + label { background: var(--ds-pill-on, #07749b); border-color: var(--ds-pill-on, #07749b); color: #fff; }
+.ds-pills input:checked + label .ds-n { color: #fff; }
+.ds-pills input:focus-visible + label { outline: 3px solid var(--ds-pill-focus, #07749b); outline-offset: 2px; }
+.ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (forced-colors: active) { .ds-pills input:checked + label { outline: 2px solid; } }
