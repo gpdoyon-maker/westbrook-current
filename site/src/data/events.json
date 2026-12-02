@@ -1,27 +1,5 @@
 [
   {
-    "title": "Family Storytime at Walker Library",
-    "date": "2026-12-01",
-    "startTime": "10:30",
-    "endTime": "",
-    "venue": "Walker Memorial Library, Youth Services Program Room, Westbrook, ME",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Weekly family storytime for young children at Walker Memorial Library.",
-    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
-  },
-  {
-    "title": "Planning Board Meeting",
-    "date": "2026-12-01",
-    "startTime": "19:00",
-    "endTime": "",
-    "venue": "Westbrook High School, Room 114, 125 Stroudwater Street, Westbrook, ME 04092",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Regular meeting of the Westbrook Planning Board, open to the public.",
-    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
-  },
-  {
     "title": "Baby Lapsit - Under age 2",
     "date": "2026-12-02",
     "startTime": "10:30",
