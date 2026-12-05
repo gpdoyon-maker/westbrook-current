@@ -23,6 +23,8 @@ const links = (r: any) => [
   description={`A plain-English heads-up of what the City plans to discuss at the ${d.board} meeting on ${d.date_long}, from the agenda the City posted. Unofficial; the agenda can change.`}
   currentPage="tldw"
   privatePage={true}
+  image={d.shareImage || undefined}
+  imageAlt={d.shareImage ? `Coming up: what the ${d.board} plans to take up on ${d.date_short}` : undefined}
 >
   <main class="tldw-wrap ds-wrap cu-page">
     <a class="help-back" href="/tldw">&#8249; TL;DW! summaries</a>
