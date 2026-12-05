@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import allMeetings from '../../data/tldw-meetings.json';
 import '../../styles/tldw.css';
+import ComingUpBand from '../../components/ComingUpBand.astro';
 
 // A summary marked "draft": true is listed only on the local dev server, never in the published build.
 const summaryFiles = import.meta.glob('../../data/tldw-summaries/*.json', { eager: true }) as Record<string, any>;
@@ -55,6 +56,8 @@ function cardCta() {
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="13"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
       <p><strong>Unofficial summary.</strong> This is produced by Westbrook Currents, an independent community site &mdash; not the City of Westbrook &mdash; and may contain mistakes. For the official record, see the City&rsquo;s approved minutes and the meeting video.</p>
     </div>
+
+    <ComingUpBand />
 
     <div class="tldw-filter-card">
       <label for="tldw-search-input" class="tldw-filter-label">Search</label>
