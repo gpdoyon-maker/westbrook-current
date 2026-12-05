@@ -1,12 +1,13 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import '../../styles/tldw.css';
+import '../../styles/digest-boards.css';
 import '../../styles/digest-search.css';
 
 // Digest Search (added 2026-11-29). The data file and the search code are made by the shared builder in
 // Town Meetings/_Shared Tools/Digest Search/ from the published TL;DW! summaries:
 //   python3 -I build_digest_search.py "../../Westbrook/digest_settings.json"
-// Both files in public/ (data/digest-westbrook.json, scripts/digest-search.js) are generated; don't edit them by hand.
+// Generated, don't edit by hand: public/data/digest-westbrook.json, public/scripts/digest-search.js, src/styles/digest-boards.css.
 ---
 <SiteLayout
   title="Digest Search: Every Agenda Item and Vote | Westbrook Currents"
@@ -32,7 +33,7 @@ import '../../styles/digest-search.css';
     <div class="tldw-filter-card ds-box">
       <fieldset class="ds-boards">
         <legend class="tldw-filter-label">Board</legend>
-        <div id="ds-boards" class="ds-radios"></div>
+        <div id="ds-boards"></div>
       </fieldset>
 
       <label for="ds-q" class="tldw-filter-label ds-q-label">Search by topic, name or number</label>
