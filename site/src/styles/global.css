@@ -13,6 +13,14 @@
   --muted: #536875;
   --line: #d8e2e8;
   --mist: #f2f6f8;
+  /* Amber, for the TL;DW! "Coming up" band only (Gerry 2026-12-05: bolder than the meeting headers so it stands out).
+     White on --amber is 5.0:1; --amber-ink and --amber-link on --amber-tint are above 7:1. */
+  --amber: #b45309;
+  --amber-ink: #5c2a00;
+  --amber-link: #7c2d12;
+  --amber-tint: #fff7e6;
+  --amber-line: #f0c98a;
+  --heads-tint: #fff4c2;
 }
 
 * { box-sizing: border-box; }

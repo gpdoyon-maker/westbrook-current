@@ -1,0 +1,34 @@
+---
+// The bold "Coming up" band on /tldw (2026-12-05). One line per meeting whose preview is up.
+// A preview is only listed until its meeting day is over; the page itself comes down with the archive pull request.
+import '../styles/coming-up.css';
+const files = import.meta.glob('../data/coming-up/*.json', { eager: true }) as Record<string, any>;
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+const previews = Object.values(files).map((m: any) => m.default)
+  .filter((d: any) => d.date >= today)
+  .sort((a: any, b: any) => a.date.localeCompare(b.date));
+const count = (d: any) => d.sections.reduce((n: number, s: any) => n + s.items.length, 0);
+---
+{previews.length > 0 && (
+  <section class="cu-band" aria-labelledby="cu-band-h" id="cu-band">
+    <h2 id="cu-band-h">Coming up</h2>
+    <ul>
+      {previews.map((d: any) => (
+        <li data-date={d.date}>
+          <span class="cu-bt">{d.board} · {d.date_band}</span>
+          <span class="cu-bm">{count(d)} agenda items · <a href={`/tldw/coming-up/${d.slug}`}>Read the preview<span class="cu-sr"> for {d.board}, {d.date_short}</span></a></span>
+        </li>
+      ))}
+    </ul>
+    <p class="cu-bn">A heads-up of what the City plans to discuss. Agendas can change.</p>
+  </section>
+)}
+<script is:inline>
+  // The site is rebuilt only when something changes, so also hide a line once its meeting day is over.
+  (function () {
+    var band = document.getElementById('cu-band'); if (!band) return;
+    var today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    band.querySelectorAll('li[data-date]').forEach(function (li) { if (li.dataset.date < today) li.remove(); });
+    if (!band.querySelector('li')) band.remove();
+  })();
+</script>

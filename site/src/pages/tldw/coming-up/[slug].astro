@@ -1,0 +1,82 @@
+---
+// A "Coming up" preview (2026-12-05): plain-English heads-up of what the City plans to discuss, built only from the
+// agenda and packet it posted. Data: src/data/coming-up/<slug>.json from Town Meetings/_Shared Tools/Coming Up/
+// coming_up.py (checked against the packet; don't edit by hand). Comes down after the meeting (archive pull request).
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import '../../../styles/tldw.css';
+import '../../../styles/digest-search.css';
+import '../../../styles/coming-up.css';
+
+export function getStaticPaths() {
+  const files = import.meta.glob('../../../data/coming-up/*.json', { eager: true }) as Record<string, any>;
+  return Object.values(files).map((m: any) => ({ params: { slug: m.default.slug }, props: { d: m.default } }));
+}
+const { d } = Astro.props as any;
+const pageLink = (p: number | null) => (p ? { href: `${d.packet_url}#page=${p}`, text: `Packet page ${p}` } : { href: d.packet_url, text: 'Agenda packet (PDF)' });
+const ctx = (r: any) => ` (${r.text.split(':')[0]})`;
+const links = (r: any) => [
+  ['video', 'Watch that moment'], ['summary', 'TL;DW! summary'], ['minutes', 'Official minutes'],
+].filter(([k]) => r[k]).map(([k, label]) => ({ href: r[k], label }));
+---
+<SiteLayout
+  title={`Coming up: ${d.board}, ${d.date_long} | Westbrook Currents`}
+  description={`A plain-English heads-up of what the City plans to discuss at the ${d.board} meeting on ${d.date_long}, from the agenda the City posted. Unofficial; the agenda can change.`}
+  currentPage="tldw"
+  privatePage={true}
+>
+  <main class="tldw-wrap ds-wrap cu-page">
+    <a class="help-back" href="/tldw">&#8249; TL;DW! summaries</a>
+    <p class="cu-label">Westbrook Currents preview (unofficial)</p>
+    <div class="tldw-head"><h1>Coming up: {d.town} {d.board}</h1></div>
+    <p class="cu-when">{d.date_long}</p>
+    <p class="cu-where">{d.place}{d.remote && <> · or <a href={d.remote}>join on Zoom</a></>}</p>
+    <p class="cu-src">From the agenda and packet the City posted {d.posted}.</p>
+
+    <div class="cu-heads" role="note"><b>Heads-up only.</b> This is what the City plans to discuss, based on the agenda it posted. The agenda is subject to change by the City: items can be added, changed or dropped before or during the meeting. For the latest, check the City&rsquo;s own <a href={d.packet_url}>agenda and packet (PDF)</a>.</div>
+
+    <div class="cu-take"><b>How to take part</b>
+      <ul>{d.take_part.map(([label, text]: string[]) => <li><b>{label}</b> {text}</li>)}</ul>
+    </div>
+
+    {d.opening && (
+      <details class="ds-card"><summary><span class="ds-title">{d.opening.title}</span><span class="ds-line">{d.opening.line}</span></summary>
+        <div class="ds-body"><p class="cu-links"><a href={pageLink(d.opening.page).href}>{pageLink(d.opening.page).text}</a></p></div>
+      </details>
+    )}
+
+    {d.sections.map((s: any) => (
+      <>
+        <h2 class="cu-sec">{s.head}</h2>
+        {s.note && <p class="cu-note">{s.note}</p>}
+        {s.items.map((it: any) => (
+          <details class="ds-card">
+            <summary><span class="ds-meta">{it.num}</span><span class="ds-title">{it.title}</span><span class="ds-line">{it.line}</span></summary>
+            <div class="ds-body">
+              {it.more.length > 0 && (
+                <details class="ds-fold"><summary>More from the packet</summary><div>{it.more.map((m: string) => <p>{m}</p>)}</div></details>
+              )}
+              {it.earlier.length > 0 && (
+                <div class="cu-follow"><b>Been here before</b>
+                  {it.earlier.map((r: any) => (
+                    <p>{r.text}<br /><span class="cu-links">{links(r).map((l) => <a href={l.href}>{l.label}<span class="cu-sr">{ctx(r)}</span></a>)}</span></p>
+                  ))}
+                </div>
+              )}
+              <p class="cu-links"><a href={pageLink(it.page).href}>{pageLink(it.page).text}</a></p>
+            </div>
+          </details>
+        ))}
+      </>
+    ))}
+
+    <h2 class="cu-sec">Everything else</h2>
+    <details class="ds-card"><summary><span class="ds-title">{d.routine.title} ({d.routine.list.length})</span><span class="ds-line">Opening steps, minutes, messages and committee updates.</span></summary>
+      <div class="ds-body"><ul>{d.routine.list.map((x: string) => <li>{x}</li>)}</ul></div>
+    </details>
+
+    <div class="tldw-unofficial-note">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="13"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+      <p><strong>Unofficial.</strong> Written by Westbrook Currents, an independent community site, from the City&rsquo;s own agenda and packet. It does not predict how the Council will vote. This preview comes down after the meeting; the City&rsquo;s agenda and minutes are the record.</p>
+    </div>
+  </main>
+</SiteLayout>
