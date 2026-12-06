@@ -17,3 +17,78 @@
 .ds-pills input:focus-visible + label { outline: 3px solid var(--ds-pill-focus, #07749b); outline-offset: 2px; }
 .ds-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (forced-colors: active) { .ds-pills input:checked + label { outline: 2px solid; } }
+
+/* "Items to come back" (Gerry, 2026-12-05; approved mockup colors). Shown only for a town with a follow-up file.
+   Neutral: amber = to come back, green = came back, slate = an older step that was sent forward. No red. */
+.ds-fu-row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+.ds-fu-row .ds-hint { margin: 0; }
+.fu-btn { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+.fu-btn.fu-open { background: #fde9c4; border: 2px solid #b45309; color: #5c3200; }
+.fu-btn.fu-back { background: #d3eedc; border: 2px solid #2f7d4f; color: #164a2c; }
+.fu-btn.fu-open[aria-pressed="true"] { background: #b45309; color: #fff; }
+.fu-btn.fu-back[aria-pressed="true"] { background: #2f7d4f; color: #fff; }
+.fu-btn[aria-pressed="true"]::before { content: "\2713  "; }
+.fu-btn:focus-visible { outline: 3px solid #00243d; outline-offset: 2px; }
+.fu-btn .fu-n { font-weight: 400; }
+.ds-follow { border-left: 4px solid #64748b; background: #f1f4f8; padding: .5rem .75rem; margin: .6rem 0; border-radius: 4px; }
+.ds-follow p { margin: .3rem 0; }
+.ds-follow b { display: block; font-size: .85rem; color: #00243d; }
+.ds-follow q { font-style: italic; }
+.ds-follow a { color: #07749b; text-decoration: underline; }
+.ds-follow a:focus-visible { outline: 2px solid #07749b; outline-offset: 2px; }
+details.ds-card.fu-open { border-left: 6px solid #b45309; }
+details.ds-card.fu-back { border-left: 6px solid #2f7d4f; }
+details.ds-card.fu-sent { border-left: 6px solid #64748b; }
+.fu-open .ds-follow { border-left-color: #b45309; background: #fff7e6; }
+.fu-back .ds-follow { border-left-color: #2f7d4f; background: #ecf7f0; }
+.ds-trail { margin: .2rem 0 0 1.1rem; padding: 0; }
+.ds-trail li { margin: .2rem 0; }
+.ds-trail-h { margin: .5rem 0 0; font-size: .85rem; color: #00243d; font-weight: 600; }
+.ds-tag { display: inline-block; font-size: .78rem; border: 1px solid #64748b; color: #00243d; border-radius: 999px; padding: 0 .5rem; margin-left: .4rem; }
+.ds-tag.fu-open { background: #fde9c4; border-color: #b45309; color: #5c3200; }
+.ds-tag.fu-back { background: #d3eedc; border-color: #2f7d4f; color: #164a2c; }
+.ds-tag.fu-sent { background: #e2e8f0; border-color: #64748b; color: #334155; }
+@media (forced-colors: active) { .fu-btn[aria-pressed="true"] { outline: 2px solid; } }
+
+/* Opened card: "Sections with rules" (Gerry, 2026-12-06; option 2 of the opened-card mockup, to match the summary
+   pages' "Chapters and rows"). The outside of the card is unchanged. Inside: no boxes. Each part (agenda, follow-up,
+   vote, difference, decision, records) gets a small capital-letter label, with a thin line between parts; the two
+   record folds open from plain text toggles. Scoped to #ds-list so the Coming Up preview cards are not touched. */
+#ds-list .ds-body > * { margin: 0; padding: 10px 0; border-top: 1px solid var(--line, #d8e2e8); }
+#ds-list .ds-body > :first-child, #ds-list .ds-fold + .ds-fold, #ds-list .ds-fold + .ds-links, #ds-list .ds-links + .ds-cite,
+#ds-list .ds-fold + .ds-cite, #ds-list .ds-decided + .ds-src, #ds-list .ds-vote + .ds-src, #ds-list .ds-video + .ds-vote,
+#ds-list .ds-sub + .ds-video { border-top: 0; }
+#ds-list .ds-fold + .ds-fold, #ds-list .ds-fold + .ds-links, #ds-list .ds-links + .ds-cite, #ds-list .ds-fold + .ds-cite,
+#ds-list .ds-decided + .ds-src, #ds-list .ds-vote + .ds-src { padding-top: 0; }
+#ds-list .ds-body p { margin: 0 0 6px; }
+#ds-list .ds-body > p:last-child, #ds-list .ds-body > div > p:last-child { margin-bottom: 0; }
+/* the labels */
+#ds-list .ds-agenda b, #ds-list .ds-follow > b, #ds-list .ds-differs b, #ds-list .ds-lab, #ds-list .ds-vote h3, #ds-list .ds-decided h3 {
+  display: block; margin: 0 0 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; color: var(--muted, #536875); }
+#ds-list .ds-vote h3, #ds-list .ds-lab, #ds-list .ds-decided h3 { color: #14532d; }
+#ds-list .ds-differs b { color: #8c1a12; }
+/* the vote: facts on one line */
+#ds-list .ds-grid { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 4px 0 6px; }
+#ds-list .ds-grid b { display: inline; color: var(--muted, #536875); font-size: inherit; font-weight: 400; }
+#ds-list .ds-grid b::after { content: ": "; }
+#ds-list .ds-grid span { font-weight: 600; }
+/* follow-ups and differences: no tinted box; the card's colored left edge still shows the state */
+#ds-list .ds-follow { background: none; border-left: 0; border-radius: 0; padding: 10px 0; }
+#ds-list .ds-follow > b { font-size: 12.5px; }
+#ds-list .fu-open .ds-follow > b { color: #8a4b00; }
+#ds-list .fu-back .ds-follow > b { color: #14532d; }
+#ds-list .fu-sent .ds-follow > b { color: #4b5b70; }
+#ds-list .ds-differs { background: none; border-radius: 0; }
+/* the record folds: plain text toggles, text indented under them */
+#ds-list .ds-fold > summary { display: inline-block; padding-left: 0; color: var(--link, #07749b); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+#ds-list .ds-fold > summary::before { content: none; }
+#ds-list .ds-fold > summary::after { content: " \25B8"; display: inline-block; margin-left: 4px; text-decoration: none; }
+#ds-list .ds-fold[open] > summary::after { content: " \25BE"; }
+#ds-list .ds-fold > div, #ds-list .ds-fold.ours > div { margin: 6px 0 4px; padding: 0 0 0 18px; border-left: 0; background: none; }
+#ds-list .ds-fold + .ds-fold { padding-top: 2px; }
+/* "Copy source citation" button (2026-12-04). The Well-Informed Town site also styles it in its own digest-search.css;
+   this copy gives every other site the same pill look. */
+#ds-list .ds-cite { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+#ds-list .ds-cite button { font: inherit; font-size: 15px; font-weight: 700; padding: 6px 14px; border: 1.5px solid #00243d; border-radius: 999px; background: #fff; color: #00243d; cursor: pointer; }
+#ds-list .ds-cite button:focus-visible { outline: 3px solid #07749b; outline-offset: 2px; }
+#ds-list .ds-cite-msg { font-size: 14px; overflow-wrap: anywhere; }

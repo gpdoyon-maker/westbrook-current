@@ -8,12 +8,18 @@
    (a fieldset body; radio buttons are drawn only when a town has two or more boards, styled by digest_search.css),
    #ds-orders + #ds-orders-list.
    One search box; every typed word must be in the item; numbers must match whole ("2.8" does not find "2.80").
-   Address options: #q=words, #board=Name, #meeting=<summary slug>, #from=<YYYY-MM-DD> (every item from one meeting). */
+   Address options: #q=words, #board=Name, #meeting=<summary slug>, #from=<YYYY-MM-DD> (every item from one meeting),
+   #item=<card id> (one card), #show=open / back / open,back (the "Items to come back" lists).
+   "Items to come back" (Gerry, 2026-12-05): only when the data has "followups" (a town with a follow-up file). Then each
+   card the minutes sent to a later meeting, or that came back from one, gets a note box, a tag and a colored left edge;
+   the newest card of a chain leads, with the earlier steps inside it as a trail, newest first; and two toggle buttons
+   under the search box list one card per item. Neutral words only, all from the settings' texts. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var q = $('ds-q'); if (!q) return;
   var clr = $('ds-clear'), list = $('ds-list'), count = $('ds-count'), covers = $('ds-covers'), boxes = $('ds-boards');
   var D = null, ITEMS = [], board = '', meeting = '', from = '', MULTI = false, ALL = '';
+  var FU = null, BY = {}, POS = {}, SENDS = {}, PREV = {}, only = '', fuBtns = null;
 
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
   function a(h, x) { var l = el('a', '', x); l.href = h; if (/^https?:/.test(h)) { l.target = '_blank'; l.rel = 'noopener'; } return l; }
@@ -67,6 +73,7 @@
       else if (b.t === 'vote') {
         w = el('div', 'ds-vote');
         if (b.head) w.appendChild(el('h3', '', b.head));
+        else w.appendChild(el('p', 'ds-lab', (D.texts && D.texts.voteLabel) || 'The vote'));  // "Sections with rules" (Gerry, 2026-12-06)
         if (b.motion) { p = el('p'); p.appendChild(el('b', '', 'Motion: ')); sp = el('span'); mark(sp, b.motion, ws); p.appendChild(sp); w.appendChild(p); }
         var g = el('div', 'ds-grid');
         (b.grid || []).forEach(function (x) { var c = el('div'); c.appendChild(el('b', '', x[0])); var v = el('span'); mark(v, x[1], ws); c.appendChild(v); g.appendChild(c); });
@@ -92,7 +99,125 @@
       else if (b.t === 'note') body.appendChild(el('p', 'ds-src', b.text));
       else if (b.t === 'links') { p = el('p', 'ds-links'); b.links.forEach(function (l) { p.appendChild(a(l[0], l[1])); }); body.appendChild(p); }
     });
+    if (FU) followBox(it, d, meta, body);
+    body.appendChild(citeButton(it));
     d.appendChild(body); return d;
+  }
+
+  // ----- "Items to come back" (Gerry, 2026-12-05) -----
+  function fuStatus(id) {
+    var s = SENDS[id] || [];
+    if (s.length) return s.some(function (l) { return !l.to; }) ? 'open' : 'sent';
+    return PREV[id] ? 'back' : '';
+  }
+  function fuLink(id) {
+    var l = a('#item=' + encodeURIComponent(id), FU.labels[id] || id);
+    l.onclick = function (e) { e.preventDefault(); jump(id); };
+    return l;
+  }
+  function fuQuote(p, t) { p.appendChild(document.createTextNode(FU.texts.fuSays)); p.appendChild(el('q', '', t)); }
+  // every earlier step of this card's chain (the cards that sent it here, and the ones before them), newest first
+  function fuTrail(id) {
+    var out = [], seen = {};
+    (function walk(x) {
+      (PREV[x] || []).forEach(function (l) {
+        var k = l.from + '|' + l.quote; if (seen[k]) return; seen[k] = 1; out.push(l); walk(l.from);
+      });
+    })(id);
+    return out.sort(function (x, y) { return POS[y.from] - POS[x.from]; });
+  }
+  function followBox(it, d, meta, body) {
+    var st = fuStatus(it.id); if (!st) return;
+    var T = FU.texts, cls = { open: 'fu-open', back: 'fu-back', sent: 'fu-sent' }[st];
+    var box = el('div', 'ds-follow'), p;
+    box.appendChild(el('b', '', { open: T.fuHeadOpen, back: T.fuHeadBack, sent: T.fuHeadSent }[st]));
+    (SENDS[it.id] || []).forEach(function (l) {
+      p = el('p'); fuQuote(p, l.quote); box.appendChild(p);
+      if (l.to) {
+        p = el('p'); p.appendChild(document.createTextNode(T.fuTakenUp)); p.appendChild(fuLink(l.to));
+        p.appendChild(document.createTextNode(': ' + (SENDS[l.to] ? T.fuAgain : FU.outcome[l.to]) + '.')); box.appendChild(p);
+      }
+    });
+    var tr = fuTrail(it.id);
+    if (tr.length) {
+      box.appendChild(el('p', 'ds-trail-h', tr.length > 1 ? T.fuTrailMany : T.fuTrailOne));
+      var ol = el('ol', 'ds-trail');
+      tr.forEach(function (l) { var li = el('li'); li.appendChild(fuLink(l.from)); li.appendChild(document.createTextNode(': ')); li.appendChild(el('q', '', l.quote)); ol.appendChild(li); });
+      box.appendChild(ol);
+    }
+    d.classList.add(cls);
+    meta.appendChild(document.createTextNode(' '));
+    meta.appendChild(el('span', 'ds-tag ' + cls, { open: T.fuTagOpen, back: T.fuTagBack, sent: T.fuTagSent }[st]));
+    var at = body.querySelector('.ds-agenda');
+    body.insertBefore(box, at ? at.nextSibling : body.firstChild);
+  }
+  function fuOn(k) { return !!fuBtns && fuBtns[k].getAttribute('aria-pressed') === 'true'; }
+  function unpress() { if (fuBtns) { fuBtns.open.setAttribute('aria-pressed', 'false'); fuBtns.back.setAttribute('aria-pressed', 'false'); } }
+  function jump(id) {
+    unpress(); only = id; q.value = ''; meeting = ''; from = '';
+    if (MULTI && BY[id]) setBoard(BY[id].board);
+    setHash(); run();
+    var c = $('item-' + id);
+    if (c) { c.open = true; c.scrollIntoView({ block: 'start' }); c.querySelector('summary').focus(); }
+  }
+  function buildFollowups() {
+    FU = D.followups;
+    ITEMS.forEach(function (it, i) { BY[it.id] = it; POS[it.id] = i; });
+    FU.links.forEach(function (l) { (SENDS[l.from] = SENDS[l.from] || []).push(l); if (l.to) (PREV[l.to] = PREV[l.to] || []).push(l); });
+    var T = FU.texts, row = el('div', 'ds-fu-row');
+    row.setAttribute('role', 'group'); row.setAttribute('aria-label', T.fuGroup);
+    fuBtns = {};
+    [['open', T.fuOpenButton, FU.open.length], ['back', T.fuBackButton, FU.closed.length]].forEach(function (x) {
+      var b = el('button', 'pill fu-btn fu-' + x[0], x[1] + ' '); b.type = 'button'; b.id = 'ds-fu-' + x[0];
+      b.appendChild(el('span', 'fu-n', '(' + x[2] + ')')); b.setAttribute('aria-pressed', 'false');
+      b.onclick = function () { b.setAttribute('aria-pressed', String(!fuOn(x[0]))); only = ''; q.value = ''; meeting = ''; from = ''; setHash(); run(); };
+      fuBtns[x[0]] = b; row.appendChild(b);
+    });
+    row.appendChild(el('span', 'ds-hint', T.fuHint));
+    count.parentNode.insertBefore(row, count);
+  }
+
+  // "Copy source citation" (Gerry, 2026-12-04): board, meeting date, item number, what the Town's record calls it, the
+  // result, and links to the official minutes and the moment on video, ready to paste into an email. Official sources only:
+  // our summary text is never in it.
+  function citation(it) {
+    var parts = String(it.meta || '').split(' · '), num = parts.slice(2).join(', ');
+    var agenda = it.blocks.filter(function (b) { return b.t === 'agenda'; })[0];
+    var what = agenda ? agenda.text.replace(/^\s*[\d.]+\s+/, '') : it.title;
+    var links = [], minutes = '', packet = '', video = '';
+    it.blocks.forEach(function (b) {
+      if (b.t === 'vote' && b.link && !video) video = b.link.href;
+      else if (b.t === 'video' && !video) video = b.href;
+      else if (b.t === 'links') b.links.forEach(function (l) {
+        if (/^official minutes/i.test(l[1]) && !minutes) minutes = l[0];
+        else if (/^agenda/i.test(l[1]) && !packet) packet = l[0];
+        else if (/on video/i.test(l[1]) && !video) video = l[0];
+      });
+    });
+    var head = [D.town, it.meeting].filter(Boolean).join(' ') + ', ' + it.dl + (num ? ', ' + num : '') + ': ' + what +
+      (it.result && it.result.text ? ' (' + it.result.text + ')' : '');
+    if (minutes) links.push('Official minutes: ' + minutes); else if (packet) links.push('Agenda and packet: ' + packet);
+    if (video) links.push('Video: ' + video);
+    return [head].concat(links).join('\n');
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = el('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? ok() : no(); } catch (e) { no(e); } ta.remove();
+    });
+  }
+  function citeButton(it) {
+    var p = el('p', 'ds-cite'), btn = el('button', 'pill', 'Copy source citation'), msg = el('span', 'ds-cite-msg');
+    btn.type = 'button'; msg.setAttribute('role', 'status');
+    btn.onclick = function () {
+      var t = citation(it);
+      copyText(t).then(function () { msg.textContent = 'Copied. Paste it into your email.'; },
+        function () { msg.textContent = 'Could not copy. Here it is to select: ' + t; });
+      setTimeout(function () { if (/^Copied/.test(msg.textContent)) msg.textContent = ''; }, 6000);
+    };
+    p.appendChild(btn); p.appendChild(msg); return p;
   }
 
   var SHOW = 50, shown = [], ws = [];
@@ -110,7 +235,10 @@
   function setHash() {
     var h = [];
     if (q.value.trim()) h.push('q=' + encodeURIComponent(q.value.trim()));
-    if (meeting) h.push('meeting=' + encodeURIComponent(meeting));
+    var sh = ['open', 'back'].filter(fuOn);
+    if (only) h.push('item=' + encodeURIComponent(only));
+    else if (sh.length) h.push('show=' + sh.join(','));
+    else if (meeting) h.push('meeting=' + encodeURIComponent(meeting));
     else if (from) h.push('from=' + from);
     else if (!isDefault(board)) h.push('board=' + encodeURIComponent(board));
     history.replaceState(null, '', location.pathname + (h.length ? '#' + h.join('&') : ''));
@@ -119,13 +247,30 @@
     var raw = q.value.trim(), c = cov(); list.textContent = ''; clr.disabled = !raw && !meeting && !from;
     covers.textContent = c.covers;
     ws = words(raw);
+    if (FU && (only || fuOn('open') || fuOn('back'))) {  // one card (a trail link), or the "to come back" / "came back" lists
+      var T = FU.texts, ids = only && BY[only] ? [only] : [].concat(fuOn('open') ? FU.open : [], fuOn('back') ? FU.closed : []);
+      ws = []; clr.disabled = !only;
+      shown = ids.map(function (i) { return BY[i]; }).filter(Boolean).sort(function (x, y) { return POS[y.id] - POS[x.id]; });
+      count.textContent = only ? T.fuCountOne.replace('{label}', FU.labels[only] || BY[only].meta)
+        : fuOn('open') && fuOn('back') ? T.fuCountBoth.replace('{n}', shown.length).replace('{open}', FU.open.length).replace('{back}', FU.closed.length)
+        : (fuOn('open') ? T.fuCountOpen : T.fuCountBack).replace('{n}', shown.length);
+      draw(0); return;
+    }
     var mts = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; });
     var res = ITEMS.filter(function (it) { return board === ALL || it.board === board; });
     if (mts.length) {  // one meeting: in meeting order, unless the town's settings say newest-listed first ("meetingOrder": "reverse")
       res = res.filter(function (it) { return mts.some(function (m) { return m.slug === it.slug; }); });
       if (D.texts.meetingOrder === 'reverse') res.reverse();
     } else res = res.slice().reverse();
+    // "item 2.76": the word "item" next to a number is how people say it, not a word to look for (Gerry, 2026-12-04).
+    if (ws.some(function (w) { return /\d/.test(w); })) ws = ws.filter(function (w) { return w !== 'item' && w !== 'items'; });
     if (ws.length) res = res.filter(function (it) { return ws.every(function (w) { return rx(w).test(it.hay); }); });
+    // A typed item or order number: the cards that ARE that item come first, then the ones that only mention it.
+    var nws = ws.filter(function (w) { return /\d/.test(w); });
+    if (nws.length) {
+      var own = function (it) { return (it.nums || []).some(function (n) { return nws.indexOf(fold(n)) >= 0; }); };
+      res = res.filter(own).concat(res.filter(function (it) { return !own(it); }));
+    }
     if (!ws.length && !mts.length) { count.textContent = ''; shown = []; return; }
     shown = res;
     var where = mts.length ? D.texts.meetingWhere.replace('{label}', mts[0].label).replace('{meeting}', mts.length > 1 ? mts.map(function (m) { return m.meeting; }).join(' and ') : mts[0].meeting) : '';
@@ -152,7 +297,7 @@
       l.appendChild(el('span', 'ds-n', String(n.meetings)));
       l.appendChild(el('span', 'ds-vh', ' meeting' + (n.meetings === 1 ? '' : 's')));
       r.type = 'radio'; r.name = 'ds-board'; r.id = id; r.value = n.name; l.htmlFor = id;
-      r.addEventListener('change', function () { if (r.checked) { board = n.name; meeting = ''; from = ''; setHash(); run(); } });
+      r.addEventListener('change', function () { if (r.checked) { board = n.name; meeting = ''; from = ''; only = ''; unpress(); setHash(); run(); } });
       w.appendChild(r); w.appendChild(l); boxes.appendChild(w);
     });
   }
@@ -174,16 +319,23 @@
     D = data; ITEMS = D.items; MULTI = D.boards.length > 1; ALL = D.all ? D.all.name : '';
     ITEMS.forEach(function (it) { it.hay = hayOf(it); });
     buildBoards(); buildOrders();
+    if (D.followups) buildFollowups();
     var def = (D.boards.filter(function (b) { return b.default; })[0] || D.boards[0]).name;
     var h = location.hash.replace(/^#/, ''), get = function (k) { var m = h.match(new RegExp('(?:^|&)' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
     var hb = get('board'); meeting = get('meeting'); from = get('from'); q.value = get('q');
     var mt = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; })[0];
     if (mt) hb = MULTI && D.meetings.some(function (m) { return m.date === from && m.board !== mt.board; }) ? ALL : mt.board; else { meeting = ''; from = ''; }
     setBoard((MULTI && hb === ALL) || D.boards.some(function (b) { return b.name === hb; }) ? hb : def);
+    if (FU) {
+      only = BY[get('item')] ? get('item') : '';
+      if (only) { q.value = ''; meeting = ''; from = ''; if (MULTI) setBoard(BY[only].board); }
+      else if (!q.value) get('show').split(',').forEach(function (k) { if (fuBtns[k]) fuBtns[k].setAttribute('aria-pressed', 'true'); });
+    }
     var timer;
-    q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { meeting = ''; from = ''; setHash(); run(); }, 200); });
-    clr.addEventListener('click', function () { q.value = ''; meeting = ''; from = ''; setHash(); run(); q.focus(); });
+    q.addEventListener('input', function () { only = ''; unpress(); clearTimeout(timer); timer = setTimeout(function () { meeting = ''; from = ''; setHash(); run(); }, 200); });
+    clr.addEventListener('click', function () { q.value = ''; meeting = ''; from = ''; only = ''; unpress(); setHash(); run(); q.focus(); });
     run();
+    if (only && $('item-' + only)) $('item-' + only).open = true;
   }
 
   var inline = $('ds-data');
