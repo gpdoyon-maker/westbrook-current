@@ -165,6 +165,8 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
       <span>TL;DW! meeting summary · westbrookcurrents.com/tldw/{data.slug}</span>
     </div>
     <a class="help-back" href="/tldw" data-pagefind-ignore>&#8249; TL;DW!</a>
+    {/* Meeting picker above the title (Gerry, 2026-12-06) */}
+    {!data.draft && <MeetingPicker slug={data.slug} />}
     {data.draft && (
       <p class="tldw-draft-banner" data-pagefind-ignore><strong>Draft for review.</strong> Not yet audited or checked against the video. Movers, seconders and some speakers are provisional until the video checklist at the end is answered.</p>
     )}
@@ -180,7 +182,6 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
         {data.packetUrl && <a class="watch" href={data.packetUrl} target="_blank" rel="noopener noreferrer">Meeting packet{data.packetNote ? ` ${data.packetNote}` : ''} &#8599;</a>}
       </div>
     )}
-    {!data.draft && <MeetingPicker slug={data.slug} />}
     <p class="tldw-scrub-note" data-pagefind-ignore>Each item shows a timestamp like <b>57:13</b> (minutes:seconds) or <b>1:52:13</b> (hours:minutes:seconds). Tap it to jump to that moment in the video.</p>
 
     <button class="tldw-print-btn" type="button" data-pagefind-ignore>Save or print this summary</button>

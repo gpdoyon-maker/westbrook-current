@@ -64,6 +64,8 @@ const same = cur ? all.filter((m) => m.board === cur.board).sort(byDate) : [];
 const i = same.findIndex((m) => m.slug === slug);
 const prev = i > 0 ? same[i - 1] : null;
 const next = i >= 0 && i < same.length - 1 ? same[i + 1] : null;
+// Button names what the calendar lets you pick (Gerry, 2026-12-06: "Calendar" was too generic; he didn't see it picks the board too).
+const openLabel = multi ? 'Pick a board & date' : 'Pick a date';
 const counts = Object.fromEntries(boards.map((b) => [b, all.filter((m) => m.board === b).length]));
 
 // Drop-down: grouped "<Board>, <year>", newest first; the current meeting marked.
@@ -84,7 +86,7 @@ for (const m of [...all].sort((a, b) => boards.indexOf(a.board) - boards.indexOf
       {groups.map((g) => <optgroup label={g.label}>{g.opts.map((o) => <option value={href(o.slug)}>{o.text}</option>)}</optgroup>)}
     </select>
     <button type="button" class="mp-go">Go</button>
-    <button type="button" class="mp-open" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Calendar</span></button>
+    <button type="button" class="mp-open" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>{openLabel}</span></button>
   </div>
   <div class="mp" role="group" aria-labelledby="mp-h" data-cur-board={cur.board} data-cur-year={year(cur.date)}>
     <div class="mp-top">
