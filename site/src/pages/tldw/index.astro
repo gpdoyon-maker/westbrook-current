@@ -3,6 +3,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import allMeetings from '../../data/tldw-meetings.json';
 import '../../styles/tldw.css';
 import ComingUpBand from '../../components/ComingUpBand.astro';
+import MeetingPicker from '../../components/MeetingPicker.astro';
 
 // A summary marked "draft": true is listed only on the local dev server, never in the published build.
 const summaryFiles = import.meta.glob('../../data/tldw-summaries/*.json', { eager: true }) as Record<string, any>;
@@ -58,6 +59,9 @@ function cardCta() {
     </div>
 
     <ComingUpBand />
+
+    {/* Go to a meeting: drop-down + calendar popup, above the search (Gerry, 2026-12-06; was on every meeting page) */}
+    <MeetingPicker />
 
     <div class="tldw-filter-card">
       <label for="tldw-search-input" class="tldw-filter-label">Search</label>
