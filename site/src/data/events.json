@@ -1,39 +1,5 @@
 [
   {
-    "title": "Kids' Christmas Party",
-    "date": "2026-12-05",
-    "startTime": "10:00",
-    "endTime": "12:00",
-    "venue": "Westbrook Historical Society, Community Center, door #16",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Hosted by the Westbrook Historical Society. Meet Santa and Mrs. Claus. Refreshments and small gifts for the kids. All are welcome.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Holiday Art Walk & Market",
-    "date": "2026-12-05",
-    "startTime": "11:00",
-    "endTime": "16:00",
-    "venue": "Dana Warp Mill",
-    "category": "Markets & shopping",
-    "admission": "free",
-    "description": "Fifth annual holiday art walk with open artist studios, local makers, food trucks and gifts. Free and open to all. Parking at the Westbrook Public Parking Garage, 7 Vertical Way (behind CVS), a short walk across the footbridge.",
-    "sourceLink": "https://www.danawarpmillartwalk.com/",
-    "highlight": true
-  },
-  {
-    "title": "Makers Market at Mast Landing Westbrook",
-    "date": "2026-12-05",
-    "startTime": "12:00",
-    "endTime": "16:00",
-    "venue": "Mast Landing Westbrook Tasting Room",
-    "category": "Markets & shopping",
-    "admission": "free",
-    "description": "Presented by Mast Landing Brewing Company. Annual holiday Makers Market with local makers offering handmade crafts, unique gifts, and locally made goods. Phone: 207.887.9147.",
-    "sourceLink": "https://www.visitportland.com/event/seasonal-makers-market-2/"
-  },
-  {
     "title": "Annual Tree Lighting Ceremony",
     "date": "2026-12-06",
     "startTime": "16:45",
