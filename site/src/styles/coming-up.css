@@ -28,3 +28,23 @@
 .cu-links a { display: inline-block; margin: 4px 16px 4px 0; }
 .cu-page ul { padding-left: 20px; }
 @media print { .cu-band { display: none; } }
+
+/* Opened card: "Sections with rules" (Gerry, 2026-12-06), the same look as the Digest Search cards (the block of that
+   name in _Shared Tools/Digest Search/digest_search.css, which is scoped to #ds-list). The outside of the card is
+   unchanged. Inside: no boxes. Each part gets a small capital-letter label, with a thin line between parts; "More from
+   the packet" opens from a plain text toggle. Scoped to .cu-page so the band on /tldw and the Digest cards are not touched. */
+.cu-page .ds-body > * { margin: 0; padding: 10px 0; border-top: 1px solid var(--line, #d8e2e8); }
+.cu-page .ds-body > :first-child, .cu-page .ds-fold + .cu-links { border-top: 0; }
+.cu-page .ds-fold + .cu-links { padding-top: 0; }
+.cu-page .ds-body > ul { padding-left: 20px; }
+.cu-page .ds-body p { margin: 0 0 6px; }
+.cu-page .ds-body > p:last-child, .cu-page .ds-body > div > p:last-child { margin-bottom: 0; }
+/* "Been here before": no tinted box or bar, a labeled part like the others */
+.cu-page .cu-follow { background: none; border-left: 0; border-radius: 0; padding: 10px 0; }
+.cu-page .cu-follow > b { display: block; margin: 0 0 4px; font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.4; color: var(--muted, #536875); }
+/* "More from the packet": plain text toggle, text indented under it */
+.cu-page .ds-fold > summary { display: inline-block; padding-left: 0; color: var(--link, #07749b); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cu-page .ds-fold > summary::before { content: none; }
+.cu-page .ds-fold > summary::after { content: " \25B8"; display: inline-block; margin-left: 4px; text-decoration: none; }
+.cu-page .ds-fold[open] > summary::after { content: " \25BE"; }
+.cu-page .ds-fold > div { margin: 6px 0 4px; padding: 0 0 0 18px; border-left: 0; background: none; }
