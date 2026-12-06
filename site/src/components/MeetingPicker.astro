@@ -1,0 +1,125 @@
+---
+// Meeting picker (Gerry, 2026-12-06): drop-down ("All meetings"), Go, and a "Calendar" button that opens a popup
+// calendar of one board's meetings for one year. Same design and same CSS/JS as Well-Informed Town.
+// Masters: _Shared Tools/Meeting Picker/ (meeting_picker.css -> src/styles/meeting-picker.css,
+// meeting_picker.js -> public/meeting-picker.js). Copy them unchanged; this file only makes the HTML.
+// Without the script the calendar shows in place as plain links.
+import meetings from '../data/tldw-meetings.json';
+import { BOARDS } from '../lib/tldw-feed';
+import '../styles/meeting-picker.css';
+
+const { slug } = Astro.props as { slug: string };
+
+// Only meetings whose page is built (drafts show only on the local dev server).
+const files = import.meta.glob('../data/tldw-summaries/*.json', { eager: true }) as Record<string, any>;
+const drafts = new Set(Object.values(files).map((m: any) => m.default).filter((d: any) => d.draft).map((d: any) => d.slug));
+const boardOf = (cat: string) => Object.values(BOARDS).find((b) => b.categories.includes(cat))?.name || cat;
+const all = (meetings as any[])
+  .filter((m) => !(import.meta.env.PROD && drafts.has(m.slug)))
+  .map((m) => ({ ...m, board: boardOf(m.category) }));
+const cur = all.find((m) => m.slug === slug);
+
+const ABBR: Record<string, string> = { 'Regular Meeting': 'Reg', 'Special Meeting': 'Spec', 'Committee of the Whole': 'CoW' };
+// Same type twice on one day (School Committee + its Finance Subcommittee): use the first word of the page name instead.
+const tagFor = (m: any, sameDay: any[]) => {
+  if (sameDay.length < 2) return '';
+  if (sameDay.filter((o) => o.category === m.category).length === 1) return ABBR[m.category] || m.category.split(' ')[0];
+  const w = m.slug.slice(11).split('-')[0];
+  return w.charAt(0).toUpperCase() + w.slice(1);
+};
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const d = (iso: string) => new Date(`${iso}T12:00:00Z`);
+const fmt = (iso: string, o: Intl.DateTimeFormatOptions) => d(iso).toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
+const year = (iso: string) => d(iso).getUTCFullYear();
+// Built piece by piece: one formatter call with weekday + month puts them in the wrong order ("Oct Wed").
+const wd = (iso: string, w: 'short' | 'long') => fmt(iso, { weekday: w });
+const mon = (iso: string, w: 'short' | 'long') => fmt(iso, { month: w });
+const short = (iso: string) => `${wd(iso, 'short')}, ${mon(iso, 'short')} ${d(iso).getUTCDate()}`;
+const href = (s: string) => `/tldw/${s}`;
+
+// Boards in the site's usual order (City Council first), then any other.
+const order = Object.values(BOARDS).map((b) => b.name);
+const boards = [...new Set(all.map((m) => m.board))].sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99));
+const multi = boards.length > 1;
+const byDate = (a: any, b: any) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug);
+
+const cals = cur ? boards.flatMap((b) => {
+  const ms = all.filter((m) => m.board === b).sort(byDate);
+  return [...new Set(ms.map((m) => year(m.date)))].sort().map((y) => ({
+    board: b, year: y,
+    months: MONTHS.map((name, i) => ({
+      name,
+      days: ms.filter((m) => year(m.date) === y && d(m.date).getUTCMonth() === i).map((m) => ({
+        slug: m.slug, day: d(m.date).getUTCDate(), here: m.slug === slug,
+        // Two meetings of one board on the same day (e.g. Regular + Committee of the Whole): a small type label tells them apart.
+        tag: tagFor(m, ms.filter((o) => o.date === m.date)),
+        label: `${wd(m.date, 'long')}, ${mon(m.date, 'long')} ${d(m.date).getUTCDate()}, ${y}, ${m.category === b ? (tagFor(m, ms.filter((o) => o.date === m.date)) ? `${b} (${tagFor(m, ms.filter((o) => o.date === m.date))})` : b) : `${b} (${m.category})`}${m.slug === slug ? ' (this page)' : ''}`,
+        topics: (m.topics || []).join(' · '),
+      })),
+    })),
+  }));
+}) : [];
+
+const same = cur ? all.filter((m) => m.board === cur.board).sort(byDate) : [];
+const i = same.findIndex((m) => m.slug === slug);
+const prev = i > 0 ? same[i - 1] : null;
+const next = i >= 0 && i < same.length - 1 ? same[i + 1] : null;
+const counts = Object.fromEntries(boards.map((b) => [b, all.filter((m) => m.board === b).length]));
+
+// Drop-down: grouped "<Board>, <year>", newest first; the current meeting marked.
+const groups: { label: string; opts: { slug: string; text: string }[] }[] = [];
+for (const m of [...all].sort((a, b) => boards.indexOf(a.board) - boards.indexOf(b.board) || -byDate(a, b))) {
+  const label = `${m.board}, ${year(m.date)}`;
+  if (!groups.length || groups[groups.length - 1].label !== label) groups.push({ label, opts: [] });
+  const kind = m.category === m.board ? '' : ` (${m.category.replace(' Meeting', '')})`;
+  groups[groups.length - 1].opts.push({ slug: m.slug, text: `${short(m.date)}, ${year(m.date)}${kind}${m.slug === slug ? ' (this page)' : ''}` });
+}
+---
+{cur && (
+<nav class="mpw no-print" aria-label="Meetings" data-pagefind-ignore>
+  <div class="mp-bar" hidden>
+    <label class="mp-sr" for="mp-sel">Choose a meeting</label>
+    <select id="mp-sel">
+      <option value="/tldw" selected>All meetings ({all.length})</option>
+      {groups.map((g) => <optgroup label={g.label}>{g.opts.map((o) => <option value={href(o.slug)}>{o.text}</option>)}</optgroup>)}
+    </select>
+    <button type="button" class="mp-go">Go</button>
+    <button type="button" class="mp-open" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 8h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Calendar</span></button>
+  </div>
+  <div class="mp" role="group" aria-labelledby="mp-h" data-cur-board={cur.board} data-cur-year={year(cur.date)}>
+    <div class="mp-top">
+      <h2 id="mp-h"><span class="mp-bname">{cur.board}</span> meetings</h2>
+      <div class="mp-years" hidden><button type="button" class="mp-yprev" aria-label="Earlier year">‹</button><strong class="mp-yr" aria-live="polite"></strong><button type="button" class="mp-ynext" aria-label="Later year">›</button></div>
+      <button type="button" class="mp-close" aria-label="Close the calendar" hidden>✕</button>
+    </div>
+    {multi && (
+      <div class="mp-boards" role="group" aria-label="Board" hidden>
+        {boards.map((b) => <button type="button" data-board={b} aria-pressed={String(b === cur.board)}>{b} ({counts[b]})</button>)}
+      </div>
+    )}
+    {cals.map((c) => (
+      <div class="mp-cal" data-board={c.board} data-year={c.year}>
+        <h3 class="mp-cal-h">{c.board}, {c.year}</h3>
+        <div class="mp-grid">
+          {c.months.map((mo) => (
+            <div class={`mp-mo${mo.days.length ? '' : ' mp-empty'}`}>
+              <h4>{mo.name}</h4>
+              <div class="mp-days">{mo.days.map((x) => <a href={href(x.slug)} aria-label={x.label} data-topics={x.topics} aria-current={x.here ? 'page' : undefined}>{x.day}{x.tag && <small aria-hidden="true">{x.tag}</small>}</a>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p class="mp-peek" aria-live="polite" hidden>Point at a date to see what was discussed.</p>
+  </div>
+  <div class="mp-nav">
+    {prev ? <a href={href(prev.slug)}>‹ Previous: {short(prev.date)}</a> : <span class="mp-none">First meeting</span>}
+    {next ? <a href={href(next.slug)}>Next: {short(next.date)} ›</a> : <span class="mp-none">Newest meeting</span>}
+  </div>
+</nav>
+)}
+<script is:inline src="/meeting-picker.js" defer></script>
+<style is:global>
+  /* Color tokens the shared picker CSS uses that Westbrook Currents' global.css doesn't define. */
+  .mpw { --card: #ffffff; --mark: #fff3a8; --ink: #092c43; --link: #07749b; }
+</style>
