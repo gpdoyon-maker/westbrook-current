@@ -101,52 +101,62 @@ body:has(.tldw-wrap) { background: #f6f9fb; }
 
 .tldw-wrap .intro-line { margin: 0; padding: 12px 16px; border-left: 4px solid var(--navy); border-radius: 6px; background: #fff; color: #294858; font-size: 19px; line-height: 1.55; }
 .tldw-wrap .intro-line strong { color: var(--navy); }
-.tldw-section-head { margin: 18px 0 0; padding: 10px 16px; background: var(--blue); color: #fff; border-radius: 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+/* "Chapters and rows" (Gerry, 2026-12-06; replaces the rounded section bar + rounded item cards).
+   A section is a large heading with a thick blue rule and an item count; its items are plain rows divided by thin
+   lines, with the video time in a left column. Inside an opened item: small labels, check marks and thin quote
+   and fact-check lines, no boxes. Same look as the Well-Informed Town summaries (version ba5c9241). */
+.tldw-items { display: flex; flex-direction: column; gap: 28px; margin-top: 6px; }
+.tldw-section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0; padding: 0 0 6px; color: var(--navy); font-size: 23px; font-weight: 800; line-height: 1.2; border-bottom: 3px solid var(--accent); }
+.tldw-section-head small { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; }
 
 /* The timestamp sits beside the section toggle, not inside it, so each is its own control. */
-.tldw-item-wrap { position: relative; }
-.tldw-item-wrap > .ti-ts { position: absolute; top: 14px; left: 16px; z-index: 1; }
-.tldw-item-wrap:has(> .ti-ts) > details > summary { padding-top: 40px; }
+.tldw-item-wrap { display: grid; grid-template-columns: 4.6rem 1fr; column-gap: 10px; align-items: start; border-bottom: 1px solid var(--line); }
+.tldw-item-wrap > .ti-ts { grid-column: 1; padding-top: 15px; }
+.tldw-item-wrap > details { grid-column: 2; min-width: 0; }
+.no-times .tldw-item-wrap { grid-template-columns: 1fr; }
+.no-times .tldw-item-wrap > details { grid-column: 1; }
 
-details.tldw-item { border: 1.5px solid var(--edge); border-radius: 8px; background: var(--tint); }
-details.tldw-item[open] { border: 2px solid var(--accent); background: #fff; }
-details.tldw-item > summary { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; list-style: none; cursor: pointer; }
+details.tldw-item > summary { display: flex; gap: 12px; align-items: flex-start; padding: 13px 0; list-style: none; cursor: pointer; }
 details.tldw-item > summary::-webkit-details-marker { display: none; }
 .ti-text { flex: 1; min-width: 0; }
 .ti-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ti-ts { background: var(--accent); color: #fff; border-radius: 999px; padding: 2px 9px; font-weight: 800; font-size: 12px; font-variant-numeric: tabular-nums; text-decoration: none; }
-.ti-ts:hover { text-decoration: underline; }
+.ti-ts { color: var(--accent); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; text-decoration: none; }
+.ti-ts:hover { color: var(--navy); text-decoration: underline; }
 .ts-link { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
 .ts-link:hover { text-decoration-style: solid; }
 .ti-hot { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; background: var(--contention); color: #fff; font-size: 11px; font-weight: 800; }
-.ti-title { display: block; color: var(--navy); font-size: 17px; font-weight: 800; margin-top: 3px; }
+.ti-title { display: block; color: var(--navy); font-size: 17px; font-weight: 800; }
+details.tldw-item[open] .ti-title { color: var(--accent); }
 .ti-brief { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
-.ti-chev { flex: none; color: var(--blue); font-size: 22px; font-weight: 800; margin-top: 2px; }
+.ti-chev { flex: none; color: var(--blue); font-size: 22px; font-weight: 800; line-height: 1; margin-top: 1px; }
 .ti-chev::before { content: '+'; }
-details.tldw-item[open] .ti-chev { color: var(--accent); }
 details.tldw-item[open] .ti-chev::before { content: '\2212'; }
-.ti-body { padding: 0 16px 16px 16px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); margin-top: 2px; padding-top: 12px; }
+.ti-body { display: flex; flex-direction: column; gap: 10px; padding: 0 34px 16px 0; }
 .ti-body p { margin: 0; color: #294858; font-size: 15px; line-height: 1.5; }
-.ti-body .label { margin: 4px 0 -2px; color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.ti-body .label { margin: 6px 0 -4px; color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.ti-body .label:first-child { margin-top: 0; }
 .ti-body ul { margin: 0; padding-left: 20px; color: #294858; font-size: 15px; line-height: 1.5; }
 
-.tldw-quote { margin: 0; padding: 12px 16px; border-left: 6px solid var(--accent); background: var(--tint); color: #223042; font-size: 15px; font-style: italic; line-height: 1.5; }
-.tldw-quote cite { display: block; margin-top: 6px; color: var(--navy); font-size: 13px; font-style: normal; font-weight: 800; }
+.tldw-quote { margin: 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); color: #223042; font-size: 15px; font-style: italic; line-height: 1.5; }
+.tldw-quote cite { display: block; margin-top: 4px; color: var(--navy); font-size: 13px; font-style: normal; font-weight: 800; }
+details.tldw-item:has(.ti-hot) .tldw-quote { border-left-color: var(--contention); color: var(--contention-ink); }
 
-/* The one agenda item flagged Contested gets the contention color on its border and
-   quotes; every other item (and every other quote) stays on the plain brand accent. */
-details.tldw-item:has(.ti-hot) { border-color: var(--contention); }
-details.tldw-item:has(.ti-hot)[open] { border: 2px solid var(--contention); background: var(--contention-tint); }
-details.tldw-item:has(.ti-hot) .tldw-quote { border-left-color: var(--contention); background: #fff; color: var(--contention-ink); }
-details.tldw-item:has(.ti-hot) .tldw-quote cite { color: #8c1c13; }
-
-.tldw-factcheck { margin: 0; padding: 10px 14px; border: 1.5px dashed var(--edge); border-left: 6px solid var(--navy); border-radius: 6px; background: #fff; color: var(--navy); font-size: 14px; line-height: 1.5; }
+.tldw-factcheck { margin: 0; padding: 0 0 0 14px; border-left: 3px solid var(--navy); color: var(--navy); font-size: 14px; line-height: 1.5; }
 .tldw-factcheck a { color: var(--blue); font-weight: 700; }
-.tldw-factcheck .fc-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.tldw-factcheck .fc-label { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .07em; }
 .tldw-factcheck .fc-note { display: block; margin-bottom: 4px; font-size: 13px; font-style: italic; color: var(--muted); }
-.tldw-decision { display: block; padding: 5px 12px; border-radius: 6px; background: #e6f4ea; color: #14532d; font-size: 13px; font-weight: 800; align-self: flex-start; }
-.tldw-decision.split { background: #fdecea; color: #8c1a12; }
-.tldw-split-tag { text-transform: uppercase; letter-spacing: 0.5px; font-size: 11.5px; }
+.tldw-decision { display: block; position: relative; padding-left: 24px; color: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.tldw-decision > span[aria-hidden] { position: absolute; left: 2px; top: 0; color: var(--green, #2f7d5c); font-weight: 800; }
+.tldw-decision.split > span[aria-hidden] { color: var(--contention); }
+.tldw-split-tag { color: #8c1a12; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11.5px; }
+@media (max-width: 560px) {
+  .tldw-section-head { font-size: 20px; }
+  .tldw-item-wrap { grid-template-columns: 1fr; }
+  .tldw-item-wrap > .ti-ts { padding-top: 10px; }
+  .tldw-item-wrap > details { grid-column: 1; }
+  .tldw-item-wrap:has(> .ti-ts) > details > summary { padding-top: 2px; }
+  .ti-body { padding-right: 0; }
+}
 
 .tldw-wrap .disclaimer { margin-top: 6px; padding: 14px 16px; border: 1px solid var(--edge); border-radius: 8px; color: #294858; background: var(--tint); font-size: 14px; line-height: 1.5; }
 .tldw-wrap .disclaimer strong { color: var(--navy); }
@@ -188,7 +198,10 @@ details.tldw-item:has(.ti-hot) .tldw-quote cite { color: #8c1c13; }
   .tldw-scrub-note { margin: 0 0 8px; font-size: 9pt; }
   .tldw-wrap .intro-line, .tldw-meeting-note { font-size: 11pt; }
   .tldw-wrap .intro-line { padding: 4px 0 4px 10px; border-left-width: 3px; border-radius: 0; background: none; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .tldw-section-head { margin: 14px 0 6px; padding: 5px 10px; background: var(--blue) !important; color: #fff; border-radius: 4px; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: avoid; }
+  .tldw-items { display: block; }
+  .tldw-section-head { margin: 14px 0 6px; padding: 0 0 3px; font-size: 14pt; border-bottom: 2px solid var(--blue); -webkit-print-color-adjust: exact; print-color-adjust: exact; break-after: avoid; }
+  .tldw-section-head small { display: none; }
+  .tldw-item-wrap { display: block; border: 0; }
   details.tldw-item, details.tldw-item[open], details.tldw-item:has(.ti-hot)[open] { border: 0; border-radius: 0; background: none; margin-bottom: 10px; }
   details.tldw-item > summary { display: block; padding: 0; cursor: auto; break-after: avoid; }
   .tldw-item-wrap:has(> .ti-ts) > details > summary { padding-top: 0; }
