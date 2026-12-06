@@ -126,6 +126,14 @@ const items = rows.filter((r): r is Item => r.kind === 'item');
 const itemId = (r: Item) => `item-${items.indexOf(r) + 1}`;
 const jumpTitle = (t: string) => t.replace(/\s*\((?:packet|see packet)[^)]*\)\s*$/i, '');
 const showJump = items.length >= 4;
+// "Chapters and rows" (Gerry, 2026-12-06): each section heading owns the items under it, so the page groups them.
+const secs: { title: string | null; items: Item[] }[] = [];
+for (const r of rows) {
+  if (r.kind === 'section') { secs.push({ title: r.title, items: [] }); continue; }
+  if (!secs.length) secs.push({ title: null, items: [] });
+  secs[secs.length - 1].items.push(r);
+}
+const hasTimes = !!videoUrl && items.some((r) => r.ts);
 
 const dateLabel = meeting.dateLabel || f.Date || '';
 const category = meeting.category || '';
@@ -191,9 +199,11 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
       <p class="tldw-digest-link" data-pagefind-ignore><a href={`/tldw/search#meeting=${data.slug}`}>Look up this meeting&rsquo;s items and votes in Digest Search</a></p>
     )}
 
-    {rows.map((r) => r.kind === 'section' ? (
-      <h2 class="tldw-section-head">{r.title}</h2>
-    ) : (
+    <div class={`tldw-items${hasTimes ? '' : ' no-times'}`}>
+    {secs.map((sec) => (
+      <section class="tldw-sec">
+      {sec.title && <h2 class="tldw-section-head"><span>{sec.title}</span> <small data-pagefind-ignore>{sec.items.length} {sec.items.length === 1 ? 'item' : 'items'}</small></h2>}
+      {sec.items.map((r) => (
       <div class="tldw-item-wrap" id={itemId(r)}>
       {r.ts && <a class="ti-ts" href={tsLink(r.ts)} target="_blank" rel="noopener noreferrer">{r.ts}</a>}
       <details class="tldw-item">
@@ -218,7 +228,10 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
         </div>
       </details>
       </div>
+      ))}
+      </section>
     ))}
+    </div>
 
     <div class="disclaimer" data-pagefind-ignore>
       <strong>Not a replacement for watching &mdash; and not an official record.</strong> This summary highlights the meeting's key discussions and decisions; it's not a substitute for watching the full meeting, and summarization necessarily condenses and selects. <strong>It's also an unofficial product of Westbrook Currents, an independent site &mdash; not the City of Westbrook &mdash; and may contain mistakes.</strong> For complete context or the official record, watch the full video or see the City's approved minutes.
