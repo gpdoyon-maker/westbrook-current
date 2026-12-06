@@ -5,6 +5,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import meetings from '../../data/tldw-meetings.json';
 import '../../styles/tldw.css';
+import MeetingPicker from '../../components/MeetingPicker.astro';
 
 export function getStaticPaths() {
   const files = import.meta.glob('../../data/tldw-summaries/*.json', { eager: true }) as Record<string, any>;
@@ -179,6 +180,7 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
         {data.packetUrl && <a class="watch" href={data.packetUrl} target="_blank" rel="noopener noreferrer">Meeting packet{data.packetNote ? ` ${data.packetNote}` : ''} &#8599;</a>}
       </div>
     )}
+    {!data.draft && <MeetingPicker slug={data.slug} />}
     <p class="tldw-scrub-note" data-pagefind-ignore>Each item shows a timestamp like <b>57:13</b> (minutes:seconds) or <b>1:52:13</b> (hours:minutes:seconds). Tap it to jump to that moment in the video.</p>
 
     <button class="tldw-print-btn" type="button" data-pagefind-ignore>Save or print this summary</button>
