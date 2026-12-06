@@ -33,6 +33,7 @@ const socialImageUrl = new URL(image ?? '/logo-desktop.png', siteUrl).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {!privatePage && <link rel="alternate" type="application/rss+xml" title="Westbrook Currents TL;DW! meeting summaries" href="/tldw/feed.xml" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
