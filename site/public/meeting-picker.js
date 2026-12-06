@@ -1,8 +1,10 @@
 // Meeting picker: calendar style (Gerry, 2026-12-06). Without this script every calendar shows, as plain links.
 // With it: one calendar at a time, year arrows (only if more than one year), board buttons (only if more than one board),
 // and a line under the grid showing the full date and topics of the date being pointed at or focused.
-// Drop-down + popup (Gerry, 2026-12-06): the script also shows the drop-down bar ("All meetings", Go, Calendar)
-// and moves the calendar into a popup (<dialog>) that the Calendar button opens.
+// Drop-down + popup (Gerry, 2026-12-06): the script also shows the drop-down bar ("Choose a meeting", Go, Pick a date)
+// and moves the calendar into a popup (<dialog>) that the Pick a date button opens.
+// Since 2026-12-06 (Gerry: "works much better before a meeting is picked") the picker sits on each site's meeting LIST page;
+// meeting pages keep only the Previous / Next line (.mp-nav), which needs no script.
 (function () {
   var nav = document.querySelector(".mp");
   if (!nav) return;
@@ -66,7 +68,8 @@
   bar.hidden = false;
   var sel = bar.querySelector("select"), openB = bar.querySelector(".mp-open"), closeB = nav.querySelector(".mp-close");
   closeB.hidden = false;
-  bar.querySelector(".mp-go").addEventListener("click", function () { location.href = sel.value; });
+  // On the list page the drop-down starts on "Choose a meeting" (no address): Go then just puts you back in the drop-down.
+  bar.querySelector(".mp-go").addEventListener("click", function () { if (sel.value) location.href = sel.value; else sel.focus(); });
   openB.addEventListener("click", function () {
     dlg.showModal();
     var here = nav.querySelector('.mp-cal:not([hidden]) a[aria-current="page"]') || nav.querySelector(".mp-cal:not([hidden]) .mp-days a");

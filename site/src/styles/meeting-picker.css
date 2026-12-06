@@ -60,3 +60,7 @@
 /* Two meetings of one board on one day (Westbrook: Regular + Committee of the Whole, 2026-12-06): a small type label under the date. */
 .mp-days a:has(small){flex-direction:column;height:auto;min-height:2.25rem;padding:.2rem .3rem;line-height:1.1}
 .mp-days a small{display:block;font-size:.7rem;font-weight:600;letter-spacing:.02em}
+/* List page (Gerry, 2026-12-06): the picker sits above the search box under a small heading. */
+.mp-home-h{font-size:1.15rem;margin:1.4rem 0 .4rem}
+.mpw-home{margin:0 0 1.4rem}
+.mpw-home .mp-bar{margin:0}

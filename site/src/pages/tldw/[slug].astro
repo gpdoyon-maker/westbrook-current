@@ -165,7 +165,7 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
       <span>TL;DW! meeting summary · westbrookcurrents.com/tldw/{data.slug}</span>
     </div>
     <a class="help-back" href="/tldw" data-pagefind-ignore>&#8249; TL;DW!</a>
-    {/* Meeting picker above the title (Gerry, 2026-12-06) */}
+    {/* Previous / Next under the back link (Gerry, 2026-12-06; the full picker is on the /tldw list page) */}
     {!data.draft && <MeetingPicker slug={data.slug} />}
     {data.draft && (
       <p class="tldw-draft-banner" data-pagefind-ignore><strong>Draft for review.</strong> Not yet audited or checked against the video. Movers, seconders and some speakers are provisional until the video checklist at the end is answered.</p>
