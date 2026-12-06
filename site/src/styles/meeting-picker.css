@@ -54,7 +54,7 @@
 .mp-dlg .mp{margin:0}
 .mp-close{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6);border-radius:6px;width:2.25rem;height:2.25rem;font:inherit;font-size:1rem;cursor:pointer;margin-left:.25rem}
 .mp-close:hover{background:var(--blue);border-color:var(--blue)}
-@media (max-width:420px){.mp-bar select{flex-basis:100%}.mp-bar button{flex:1;justify-content:center}}
+@media (max-width:420px){.mp-bar select{flex-basis:100%}.mp-bar button{justify-content:center;white-space:nowrap}.mp-go{flex:0 0 auto}.mp-open{flex:1}}
 @media print{.mpw{display:none}}
 
 /* Two meetings of one board on one day (Westbrook: Regular + Committee of the Whole, 2026-12-06): a small type label under the date. */
