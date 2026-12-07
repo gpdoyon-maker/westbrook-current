@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import allMeetings from '../../data/tldw-meetings.json';
+import digest from '../../../public/data/digest-westbrook.json';
 import '../../styles/tldw.css';
 import '../../styles/digest-boards.css';
 import '../../styles/digest-search.css';
@@ -16,6 +17,23 @@ const meetings = (allMeetings as any[]).filter((m: any) => !(draftSlugs.has(m.sl
 // Board buttons in the search box also narrow the meeting list (Gerry, 2026-12-07). The Meeting Type and Topics
 // filters were removed: they repeated the board buttons and the search box. Council meetings come in three types.
 const boardOf = (c: string) => (['Regular Meeting', 'Special Meeting', 'Committee of the Whole'].includes(c) ? 'City Council' : c);
+
+// "Split vote" badge (Gerry, 2026-12-07, same rule as Well-Informed Town since 2026-12-04): worked out from the votes,
+// never set by hand, so the list always matches the record. A meeting gets it when any vote had members on both sides
+// (4-2, 6-1, a motion failing 2-5). Unanimous votes, unanimous failures (0-6) and uneven counts from absences or
+// abstentions alone (6-0-1) do not count. Sources: the minutes' vote line in each Digest item ("(Vote 5-1-1)") and the
+// item's result sentence ("Approved 3–1 by roll call"; needed when the minutes give no count, e.g. "show of hands").
+// A count not tied to a result word ("informal show-of-hands tally of 4–2") is ignored.
+const countRe = /\b(\d{1,2})\s*[\u2013\u2012-]\s*(\d{1,2})\b/;
+const resultRe = /\b(approved|passed|failed|adopted|carried|defeated|rejected)\b[^.]*?\b(\d{1,2})\s*[\u2013\u2012-]\s*(\d{1,2})\b/i;
+const isSplit = (a: string, b: string) => Number(a) > 0 && Number(b) > 0;
+const splitSlugs = new Set<string>();
+for (const it of (digest as any).items) {
+  const votes = it.blocks.filter((b: any) => b.t === 'vote').flatMap((b: any) => (b.grid || []).filter((r: string[]) => /^vote/i.test(r[0])).map((r: string[]) => r[1]));
+  const fromVotes = votes.some((v: string) => { const x = v.match(countRe); return !!x && isSplit(x[1], x[2]); });
+  const r = String(it.line || '').replace(/\b\d{4}-\d+\b/g, '').match(resultRe);
+  if (fromVotes || (r && isSplit(r[2], r[3]))) splitSlugs.add(it.slug);
+}
 
 // Meetings already come newest-first out of the data file; just bucket them by month, preserving order.
 const monthGroups: { month: string; items: any[] }[] = [];
@@ -99,8 +117,8 @@ function cardCta() {
       </div>
     </div>
     <div class="tldw-legend">
-      <span class="tldw-legend-label">Contested</span>
-      <span>a split or failed vote, or real debate.</span>
+      <span class="tldw-legend-label">Split vote</span>
+      <span>at least one member voted against.</span>
     </div>
 
     <div id="tldw-list">
@@ -118,7 +136,7 @@ function cardCta() {
                 <div class="mc-top">
                   <span class="mc-type-badge" data-cat={m.category}>{m.category}</span>
                   <span class="mc-date">{m.dateLabel}</span>
-                  {m.hot && <span class="hot-badge">Contested</span>}
+                  {splitSlugs.has(m.slug) && <span class="hot-badge">Split vote</span>}
                 </div>
                 <strong>{m.title}</strong>
                 <span class="blurb">{m.blurb}</span>
@@ -132,7 +150,7 @@ function cardCta() {
                 <span class="mcc-date">{m.dateLabel}</span>
                 <span class="mcc-type-badge" data-cat={m.category}>{m.category.replace('Committee of the Whole', 'CoW').replace(' Meeting', '').replace('Planning Board', 'PB').replace('School Committee', 'School').replace('Zoning Board of Appeals', 'ZBA')}</span>
                 <span class="mcc-title">{m.title}</span>
-                {m.hot && <span class="mcc-hot">Contested</span>}
+                {splitSlugs.has(m.slug) && <span class="mcc-hot">Split vote</span>}
               </a>
               <p class="mc-hit" hidden></p>
             </div>
