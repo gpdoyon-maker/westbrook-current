@@ -28,14 +28,16 @@
   function fold(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[–—]/g, '-').replace(/[‘’]/g, "'").toLowerCase(); }
   function esc(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // A word must start a word in the item ("lease" finds "leases", not "release"). A number must match whole.
-  function rx(w) { return /\d/.test(w) ? new RegExp('(^|[^\\w.])' + esc(w) + '(?![\\w]|[.,:-]\\d)') : new RegExp('(^|[^\\w])' + esc(w)); }
-  function words(t) { return fold(t).replace(/[^\w.$'\-\s]/g, ' ').split(/\s+/).map(function (w) { return w.replace(/^[.'-]+|[.'-]+$/g, ''); }).filter(Boolean); }
+  // Apostrophes don't count (Gerry, 2026-12-07): "Roberts" finds "Robert's" and "Robert's" finds "Roberts".
+  function wp(w) { return /\d/.test(w) ? esc(w) : w.replace(/'/g, '').split('').map(esc).join("'?"); }
+  function rx(w) { return /\d/.test(w) ? new RegExp('(^|[^\\w.])' + esc(w) + '(?![\\w]|[.,:-]\\d)') : new RegExp('(^|[^\\w])' + wp(w)); }
+  function words(t) { return fold(t).replace(/[^\w.$'\-\s]/g, ' ').split(/\s+/).map(function (w) { w = w.replace(/^[.'-]+|[.'-]+$/g, ''); return /\d/.test(w) ? w : w.replace(/'/g, ''); }).filter(Boolean); }
 
   function mark(node, text, ws) {
     text = String(text || '');
     if (!ws.length) { node.appendChild(document.createTextNode(text)); return; }
     var f = fold(text), hits = [];
-    ws.forEach(function (w) { var r = new RegExp(rx(w).source, 'g'), m; while ((m = r.exec(f))) { var s = m.index + m[1].length; hits.push([s, s + w.length]); if (r.lastIndex === m.index) r.lastIndex++; } });
+    ws.forEach(function (w) { var r = new RegExp(rx(w).source, 'g'), m; while ((m = r.exec(f))) { var s = m.index + m[1].length; hits.push([s, m.index + m[0].length]); if (r.lastIndex === m.index) r.lastIndex++; } });
     hits.sort(function (x, y) { return x[0] - y[0]; }); var at = 0;
     hits.forEach(function (h) { if (h[0] < at) return; node.appendChild(document.createTextNode(text.slice(at, h[0]))); node.appendChild(el('mark', '', text.slice(h[0], h[1]))); at = h[1]; });
     node.appendChild(document.createTextNode(text.slice(at)));
@@ -60,7 +62,7 @@
   // ----- "Found in" (Gerry, 2026-12-07) -----
   // When the search words are not all on the closed card (title + line), one sentence from inside the card shows where
   // they are, named by the part it comes from. No sentence holds every word: up to two sentences, one per word.
-  function together(ws) { return ws.length > 1 ? new RegExp('(^|[^\\w])' + ws.map(esc).join('\\w*[^\\w]+')) : null; }
+  function together(ws) { return ws.length > 1 ? new RegExp('(^|[^\\w])' + ws.map(wp).join('\\w*[^\\w]+')) : null; }
   function cardParts(it) {  // [where, text] in card order: the same text hayOf reads, minus "find" (never shown)
     var out = [];
     it.blocks.forEach(function (b) {
@@ -334,6 +336,12 @@
     // the rest follow, nothing hidden (Gerry, 2026-12-07).
     var tg = mts.length ? null : together(ws);
     if (tg) res = res.filter(function (it) { return tg.test(it.hay); }).concat(res.filter(function (it) { return !tg.test(it.hay); }));
+    // Cards whose TITLE has every search word come before cards that only mention them inside ("Pineland" lists the lease
+    // and the naming before Updates cards that name it in passing); newest first in each group (Gerry, 2026-12-07).
+    if (ws.length && !mts.length) {
+      var inTitle = function (it) { return ws.every(function (w) { return rx(w).test(it.tf); }); };
+      res = res.filter(inTitle).concat(res.filter(function (it) { return !inTitle(it); }));
+    }
     // A typed item or order number: the cards that ARE that item come first, then the ones that only mention it.
     var nws = ws.filter(function (w) { return /\d/.test(w); });
     if (nws.length) {
@@ -386,7 +394,7 @@
 
   function start(data) {
     D = data; ITEMS = D.items; MULTI = D.boards.length > 1; ALL = D.all ? D.all.name : '';
-    ITEMS.forEach(function (it) { it.hay = hayOf(it); });
+    ITEMS.forEach(function (it) { it.hay = hayOf(it); it.tf = fold(it.title); });
     buildBoards(); buildOrders();
     if (D.followups) buildFollowups();
     var def = (D.boards.filter(function (b) { return b.default; })[0] || D.boards[0]).name;
