@@ -187,6 +187,17 @@
     "sourceLink": ""
   },
   {
+    "title": "Westbrook Festival of Trees (tree viewing)",
+    "date": "2026-12-12",
+    "startTime": "09:00",
+    "endTime": "",
+    "venue": "Westbrook-Warren Congregational Church, 810 Main Street, Westbrook, ME 04092",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Annual display of decorated trees at the church; viewing is free, with paid lunches and dinners during the festival. Viewing hours Saturday 9 am-6 pm.",
+    "sourceLink": "https://www.westbrookfestivaloftrees.com/"
+  },
+  {
     "title": "Friends of the Library Annual Holiday Party",
     "date": "2026-12-12",
     "startTime": "12:00",
@@ -218,6 +229,17 @@
     "admission": "paid",
     "description": "Swing-O-Rama big band concert and silent auction hosted by Westbrook Music Boosters, supporting the WHS Chamber Singers' April 2027 tour. Doors open 6 PM with a swing dance lesson 6–6:30; band starts 6:30. Advance tickets $10 adults / $5 students ($12 / $8 at the door). Info: 207-318-6637.",
     "sourceLink": "https://www.zeffy.com/en-US/ticketing/dec-2026-whs-chamber-singers-opus-one-big-band-swing-o-rama-fundraiser"
+  },
+  {
+    "title": "Westbrook Festival of Trees (tree viewing)",
+    "date": "2026-12-13",
+    "startTime": "13:00",
+    "endTime": "",
+    "venue": "Westbrook-Warren Congregational Church, 810 Main Street, Westbrook, ME 04092",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Annual display of decorated trees at the church; viewing is free, with paid lunches and dinners during the festival. Viewing hours Sunday 1-5 pm.",
+    "sourceLink": "https://www.westbrookfestivaloftrees.com/"
   },
   {
     "title": "Maine Pops Concert Band Holiday Benefit Concert",
@@ -407,6 +429,17 @@
     "sourceLink": "https://www.portlandballet.org/nutcracker"
   },
   {
+    "title": "Portland Ballet presents: “A Very Nutty Nutcracker”",
+    "date": "2026-12-20",
+    "startTime": "19:00",
+    "endTime": "21:00",
+    "venue": "Westbrook Performing Arts Center",
+    "category": "Arts & music",
+    "admission": "free",
+    "description": "A hilarious take on the holiday classic, Portland Ballet delights and surprises audiences with the traditional ballet turned on its head, complete with comedic twists and revelry all along the way.",
+    "sourceLink": "https://www.westbrookpac.org/events/"
+  },
+  {
     "title": "Reading to a Dog Program (Reservations required)",
     "date": "2026-12-21",
     "startTime": "15:30",
@@ -538,6 +571,17 @@
     "admission": "free",
     "description": "Westbrook City Hall, the Walker Memorial Library, and the Westbrook Community Center's Administrative Offices will be closed on December 25, 2026. Please note that the Westbrook Community Center facility will be open for public use and all classes and activities will continue, unless otherwise noted.",
     "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3224"
+  },
+  {
+    "title": "Christmas Day Dinner",
+    "date": "2026-12-25",
+    "startTime": "11:30",
+    "endTime": "13:30",
+    "venue": "WWCC dining room",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "20th free Christmas Day dinner. Dine in the dining room or pick up takeout meals, or both. Everyone is welcome. Donations accepted by check or online.",
+    "sourceLink": ""
   },
   {
     "title": "Family Storytime at Walker Library",
