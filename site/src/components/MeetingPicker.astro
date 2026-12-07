@@ -75,7 +75,9 @@ const i = same.findIndex((m) => m.slug === slug);
 const prev = i > 0 ? same[i - 1] : null;
 const next = i >= 0 && i < same.length - 1 ? same[i + 1] : null;
 // Button names what the calendar lets you pick (Gerry, 2026-12-06: "Calendar" was too generic; he didn't see it picks the board too).
-const openLabel = jump ? (multi ? 'Jump to a board & date' : 'Jump to a date') : (multi ? 'Pick a board & date' : 'Pick a date');
+// 2026-12-07 (Gerry): the list-page button says only "Jump to a date", even with several boards: the board buttons
+// above the list pick the board, and the short label lets Cards/Compact share its line on a phone.
+const openLabel = jump ? 'Jump to a date' : (multi ? 'Pick a board & date' : 'Pick a date');
 const counts = Object.fromEntries(boards.map((b) => [b, all.filter((m) => m.board === b).length]));
 
 // Drop-down: grouped "<Board>, <year>", newest first.
