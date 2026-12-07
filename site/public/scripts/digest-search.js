@@ -10,6 +10,8 @@
    One search box; every typed word must be in the item; numbers must match whole ("2.8" does not find "2.80").
    Address options: #q=words, #board=Name, #meeting=<summary slug>, #from=<YYYY-MM-DD> (every item from one meeting),
    #item=<card id> (one card), #show=open / back / open,back (the "Items to come back" lists).
+   Page option (2026-12-06, one search on Westbrook /tldw): #ds-app data-start-board="all" starts on All boards instead
+   of the settings' default board (a list page that shows every board's meetings should search them all).
    "Items to come back" (Gerry, 2026-12-05): only when the data has "followups" (a town with a follow-up file). Then each
    card the minutes sent to a later meeting, or that came back from one, gets a note box, a tag and a colored left edge;
    the newest card of a chain leads, with the earlier steps inside it as a trail, newest first; and two toggle buttons
@@ -18,7 +20,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = $('ds-q'); if (!q) return;
   var clr = $('ds-clear'), list = $('ds-list'), count = $('ds-count'), covers = $('ds-covers'), boxes = $('ds-boards');
-  var D = null, ITEMS = [], board = '', meeting = '', from = '', MULTI = false, ALL = '';
+  var D = null, ITEMS = [], board = '', meeting = '', from = '', MULTI = false, ALL = '', DEF = '';
   var FU = null, BY = {}, POS = {}, SENDS = {}, PREV = {}, only = '', fuBtns = null;
 
   function el(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
@@ -231,7 +233,7 @@
     }
   }
   function cov() { return board === ALL ? D.all : D.boards.filter(function (b) { return b.name === board; })[0]; }
-  function isDefault(name) { return !MULTI || D.boards.some(function (b) { return b.default && b.name === name; }); }
+  function isDefault(name) { return !MULTI || name === DEF; }
   function setHash() {
     var h = [];
     if (q.value.trim()) h.push('q=' + encodeURIComponent(q.value.trim()));
@@ -321,6 +323,8 @@
     buildBoards(); buildOrders();
     if (D.followups) buildFollowups();
     var def = (D.boards.filter(function (b) { return b.default; })[0] || D.boards[0]).name;
+    var app = $('ds-app'); if (MULTI && ALL && app && app.getAttribute('data-start-board') === 'all') def = ALL;
+    DEF = def;
     var h = location.hash.replace(/^#/, ''), get = function (k) { var m = h.match(new RegExp('(?:^|&)' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
     var hb = get('board'); meeting = get('meeting'); from = get('from'); q.value = get('q');
     var mt = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; })[0];

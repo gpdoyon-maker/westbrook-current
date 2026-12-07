@@ -2,6 +2,9 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import allMeetings from '../../data/tldw-meetings.json';
 import '../../styles/tldw.css';
+import '../../styles/digest-boards.css';
+import '../../styles/digest-search.css';
+import '../../styles/one-search.css';
 import ComingUpBand from '../../components/ComingUpBand.astro';
 import MeetingPicker from '../../components/MeetingPicker.astro';
 
@@ -60,16 +63,40 @@ function cardCta() {
 
     <ComingUpBand />
 
-    {/* Go to a meeting: drop-down + calendar popup, above the search (Gerry, 2026-12-06; was on every meeting page) */}
-    <MeetingPicker />
-
-    <div class="tldw-filter-card">
-      <label for="tldw-search-input" class="tldw-filter-label">Search</label>
-      <div class="tldw-search">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="color:#7c8a99"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        <input type="text" id="tldw-search-input" placeholder="Search names, places, topics or any word&hellip;" aria-label="Search meeting summaries">
+    {/* ONE search (Gerry, 2026-12-06: "one search to rule them all", for councilors and residents alike). It replaces the
+        "Go to a meeting" drop-down, the meeting-list search and the separate Digest Search link. Empty box: the meeting
+        list below shows, to browse. Typing: the list steps aside and the Digest's agenda-item cards show, each naming its
+        meeting. Code: public/scripts/digest-search.js (shared Digest) + public/scripts/one-search.js (master in
+        _Shared Tools/One Search/). /tldw/search stays for links from meeting pages, bookmarks and the Orders & Resolves list. */}
+    <section class="one ds-wrap" aria-labelledby="one-h">
+      <h2 id="one-h" class="one-h">Search meetings</h2>
+      <div class="tldw-filter-card ds-box">
+        <fieldset class="ds-boards">
+          <legend class="tldw-filter-label">Board</legend>
+          <div id="ds-boards"></div>
+        </fieldset>
+        <p class="ds-covers" id="ds-covers">Covers City Council meetings only.</p>
+        <label for="ds-q" class="tldw-filter-label ds-q-label">A topic, a name, a street or an order number</label>
+        <div class="ds-row">
+          <div class="tldw-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="ds-q" autocomplete="off" aria-describedby="ds-hint" />
+          </div>
+          <button type="button" id="ds-clear" class="ds-clear" disabled>Clear</button>
+        </div>
+        <p class="ds-hint" id="ds-hint">Shows every agenda item that mentions your words, with the vote, the City&rsquo;s minutes, our summary and the moment on video. Each result names its meeting.</p>
       </div>
+      <p id="ds-count" class="ds-count" role="status" aria-live="polite"></p>
+      <div id="ds-list"></div>
+      <div id="ds-app" data-src="/data/digest-westbrook.json" data-start-board="all" data-ours-label="TL;DW! summary (Westbrook Currents: independent, not the official record)" hidden></div>
+    </section>
 
+    <section id="browse" aria-labelledby="browse-h">
+    <div class="browse-head">
+      <h2 id="browse-h">All meetings <span class="browse-n">({meetings.length})</span></h2>
+      <MeetingPicker jump />
+    </div>
+    <div class="tldw-filter-card browse-filters">
       <button type="button" class="tldw-filter-toggle" id="type-toggle" aria-expanded="false" aria-controls="type-pills">
         <span class="tldw-filter-label-text">Meeting type <span class="tldw-filter-summary" id="type-summary">All</span></span>
         <span class="tldw-caret" id="type-caret">+</span>
@@ -104,8 +131,6 @@ function cardCta() {
         <span>a split or failed vote, or real debate.</span>
       </div>
     </div>
-
-    <p class="tldw-digest-link"><a href="/tldw/search">Looking for a vote, an order or a street? Try Digest Search</a>: every agenda item, with the vote and the City&rsquo;s minutes.</p>
 
     <div id="tldw-list">
       {monthGroups.map((group) => (
@@ -148,13 +173,17 @@ function cardCta() {
     </div>
 
     <p id="tldw-empty" class="tldw-empty">No meetings match these filters yet.</p>
+    </section>
 
     <div class="disclaimer">
       <strong>Not a replacement for watching.</strong> Summarizing necessarily condenses and selects. For complete context and nuance, watch the full meeting video &mdash; the link is always right there when you want it.
     </div>
   </main>
 
+  <script is:inline src="/scripts/one-search.js"></script>
+  <script is:inline src="/scripts/digest-search.js" defer></script>
   <script>
+    // The words box moved to the ONE search above (2026-12-06); these filters now only narrow the meeting list.
     const input = document.querySelector<HTMLInputElement>('#tldw-search-input');
     const items = Array.from(document.querySelectorAll<HTMLElement>('#tldw-list .mc-item'));
     const groups = Array.from(document.querySelectorAll<HTMLElement>('#tldw-list .tldw-month-group'));
