@@ -17,3 +17,6 @@
   background: #fff; border: 1px solid #9fb2bf; border-radius: 999px; padding: 6px 14px; min-height: 0; cursor: pointer; }
 .mpw-jump .mp-open:hover { background: #eef4f7; }
 .mpw-jump .mp-open svg { width: 16px; height: 16px; }
+/* 2026-12-07: Cards/Compact sits in the header row beside "Jump to a board & date" (Meeting Type + Topics removed). */
+.browse-head .tldw-view-toggle { margin-left: auto; }
+.browse-head + .tldw-legend { margin-top: 0; }

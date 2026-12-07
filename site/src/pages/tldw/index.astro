@@ -13,11 +13,9 @@ const summaryFiles = import.meta.glob('../../data/tldw-summaries/*.json', { eage
 const draftSlugs = new Set(Object.values(summaryFiles).map((m: any) => m.default).filter((d: any) => d.draft).map((d: any) => d.slug));
 const meetings = (allMeetings as any[]).filter((m: any) => !(draftSlugs.has(m.slug) && import.meta.env.PROD));
 
-const categories = ['Regular Meeting', 'Special Meeting', 'Committee of the Whole', 'Planning Board', 'School Committee', 'Zoning Board of Appeals'];
-const topicList = ['Budget & Taxes', 'Zoning & Development', 'Housing', 'Ordinances', 'Infrastructure', 'Transit & Transportation', 'Public Safety', 'Parks & Recreation', 'Personnel', 'General Assistance', 'Education'];
-
-const categoryCounts: Record<string, number> = {};
-categories.forEach((c) => { categoryCounts[c] = meetings.filter((m: any) => m.category === c).length; });
+// Board buttons in the search box also narrow the meeting list (Gerry, 2026-12-07). The Meeting Type and Topics
+// filters were removed: they repeated the board buttons and the search box. Council meetings come in three types.
+const boardOf = (c: string) => (['Regular Meeting', 'Special Meeting', 'Committee of the Whole'].includes(c) ? 'City Council' : c);
 
 // Meetings already come newest-first out of the data file; just bucket them by month, preserving order.
 const monthGroups: { month: string; items: any[] }[] = [];
@@ -93,43 +91,16 @@ function cardCta() {
 
     <section id="browse" aria-labelledby="browse-h">
     <div class="browse-head">
-      <h2 id="browse-h">All meetings <span class="browse-n">({meetings.length})</span></h2>
+      <h2 id="browse-h"><span id="browse-name">All meetings</span> <span class="browse-n">(<span id="browse-count">{meetings.length}</span>)</span></h2>
       <MeetingPicker jump />
+      <div class="tldw-view-toggle" role="group" aria-label="Show the list as">
+        <button type="button" class="is-active" id="view-card" aria-pressed="true">Cards</button>
+        <button type="button" id="view-compact" aria-pressed="false">Compact</button>
+      </div>
     </div>
-    <div class="tldw-filter-card browse-filters">
-      <button type="button" class="tldw-filter-toggle" id="type-toggle" aria-expanded="false" aria-controls="type-pills">
-        <span class="tldw-filter-label-text">Meeting type <span class="tldw-filter-summary" id="type-summary">All</span></span>
-        <span class="tldw-caret" id="type-caret">+</span>
-      </button>
-      <div class="tldw-pill-row" id="type-pills" hidden>
-        <button type="button" class="tldw-pill is-active" data-category="All">All ({meetings.length})</button>
-        {categories.map((c) => (
-          <button type="button" class="tldw-pill" data-category={c}>{c} ({categoryCounts[c]})</button>
-        ))}
-      </div>
-
-      <button type="button" class="tldw-filter-toggle" id="topics-toggle" aria-expanded="false" aria-controls="topic-chips">
-        <span class="tldw-filter-label-text">Topics <span class="tldw-filter-summary" id="topics-summary">All</span></span>
-        <span class="tldw-caret" id="topics-caret">+</span>
-      </button>
-      <div class="tldw-chip-row" id="topic-chips" hidden>
-        {topicList.map((t) => (
-          <button type="button" class="tldw-chip" data-topic={t}>{t}</button>
-        ))}
-      </div>
-
-      <div class="tldw-filter-footer">
-        <span class="tldw-result-count" id="result-box"><span role="status" aria-live="polite"><strong class="tldw-result-num" id="result-count">{meetings.length}</strong> <span id="result-label">meetings</span></span> <button type="button" class="tldw-clear" id="clear-filters" hidden>Clear filters</button></span>
-        <div class="tldw-view-toggle">
-          <button type="button" class="is-active" id="view-card">Cards</button>
-          <button type="button" id="view-compact">Compact</button>
-        </div>
-      </div>
-
-      <div class="tldw-legend">
-        <span class="tldw-legend-label">Contested</span>
-        <span>a split or failed vote, or real debate.</span>
-      </div>
+    <div class="tldw-legend">
+      <span class="tldw-legend-label">Contested</span>
+      <span>a split or failed vote, or real debate.</span>
     </div>
 
     <div id="tldw-list">
@@ -141,9 +112,7 @@ function cardCta() {
             <div
               class="mc-item"
               data-slug={m.slug}
-              data-category={m.category}
-              data-topics={m.topics.join('|')}
-              data-search={[m.title, m.blurb, ...m.tags, ...m.topics, m.category].join(' ').toLowerCase()}
+              data-board={boardOf(m.category)}
             >
               <a class="meeting-card mc-full" href={cardHref(m)}>
                 <div class="mc-top">
@@ -172,7 +141,7 @@ function cardCta() {
       ))}
     </div>
 
-    <p id="tldw-empty" class="tldw-empty">No meetings match these filters yet.</p>
+    <p id="tldw-empty" class="tldw-empty">No meetings for this board yet.</p>
     </section>
 
     <div class="disclaimer">
@@ -183,197 +152,47 @@ function cardCta() {
   <script is:inline src="/scripts/one-search.js"></script>
   <script is:inline src="/scripts/digest-search.js" defer></script>
   <script>
-    // The words box moved to the ONE search above (2026-12-06); these filters now only narrow the meeting list.
-    const input = document.querySelector<HTMLInputElement>('#tldw-search-input');
+    // The board buttons in the search box (drawn by the shared digest-search.js) also narrow the meeting list
+    // (Gerry, 2026-12-07). The shared script sets them without a change event at start and from #board= links,
+    // so the list also follows the checked button when the buttons are first drawn and when the address changes.
+    const boxes = document.querySelector<HTMLElement>('#ds-boards');
     const items = Array.from(document.querySelectorAll<HTMLElement>('#tldw-list .mc-item'));
     const groups = Array.from(document.querySelectorAll<HTMLElement>('#tldw-list .tldw-month-group'));
     const empty = document.querySelector<HTMLElement>('#tldw-empty');
-    const resultCount = document.querySelector<HTMLElement>('#result-count');
-    const resultLabel = document.querySelector<HTMLElement>('#result-label');
-    const resultBox = document.querySelector<HTMLElement>('#result-box');
-    const clearBtn = document.querySelector<HTMLButtonElement>('#clear-filters');
+    const nameEl = document.querySelector<HTMLElement>('#browse-name');
+    const countEl = document.querySelector<HTMLElement>('#browse-count');
     const list = document.querySelector<HTMLElement>('#tldw-list');
 
-    const typePills = Array.from(document.querySelectorAll<HTMLButtonElement>('#type-pills .tldw-pill'));
-    const topicChips = Array.from(document.querySelectorAll<HTMLButtonElement>('#topic-chips .tldw-chip'));
-    const typeSummary = document.querySelector<HTMLElement>('#type-summary');
-    const topicsSummary = document.querySelector<HTMLElement>('#topics-summary');
-
-    let selectedCategory = 'All';
-    const selectedTopics = new Set<string>();
-
-    // Full-text search: Pagefind indexes the words inside every summary at build time
-    // (npm run build). Its index lives at /pagefind/ in the built site only, so on the
-    // dev server the search quietly falls back to titles, blurbs, tags and topics.
-    // hits maps a meeting slug to a short excerpt around the matching words.
-    let hits = new Map<string, string>();
-    let hitsQuery = '';
-    let pagefind: any = null;
-    let pagefindFailed = false;
-    let searchSeq = 0;
-
-    async function loadPagefind() {
-      if (pagefind || pagefindFailed) return pagefind;
-      try {
-        const url = '/pagefind/pagefind.js';
-        pagefind = await import(/* @vite-ignore */ url);
-        await pagefind.options({ excerptLength: 24 });
-      } catch {
-        pagefindFailed = true;
-      }
-      return pagefind;
-    }
-
-    // Pagefind marks matches with <mark>. Escape everything else so only that tag survives.
-    function safeExcerpt(html: string) {
-      const text = html.replace(/<mark>/g, '\u0001').replace(/<\/mark>/g, '\u0002').replace(/<[^>]*>/g, '');
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML.replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
-    }
-
-    async function runFullTextSearch(q: string) {
-      const seq = ++searchSeq;
-      if (q.length < 2) {
-        hits = new Map();
-        hitsQuery = q;
-        return;
-      }
-      const pf = await loadPagefind();
-      if (!pf || seq !== searchSeq) return;
-      // Several words ("warren avenue") look for that exact phrase first, so "mill brook" doesn't
-      // also match every "Westbrook". If the phrase appears nowhere, fall back to all the words.
-      const phrase = /\s/.test(q) && !q.includes('"');
-      let search = await pf.debouncedSearch(phrase ? `"${q}"` : q, {}, 200);
-      if (search === null || seq !== searchSeq) return; // a newer keystroke replaced this search
-      if (phrase && search.results.length === 0) {
-        search = await pf.search(q);
-        if (seq !== searchSeq) return;
-      }
-      const data = await Promise.all(search.results.map((r: any) => r.data()));
-      if (seq !== searchSeq) return;
-      const next = new Map<string, string>();
-      data.forEach((d: any) => {
-        const slug = String(d.url || '').replace(/\.html$/, '').replace(/\/$/, '').split('/').pop() || '';
-        if (slug) next.set(slug, safeExcerpt(d.excerpt || ''));
-      });
-      hits = next;
-      hitsQuery = q;
-      applyFilters();
-    }
-
-    function applyFilters() {
-      const q = (input?.value ?? '').trim().toLowerCase();
+    function followBoard() {
+      const checked = boxes?.querySelector<HTMLInputElement>('input[name="ds-board"]:checked');
+      const names = new Set(items.map((i) => i.dataset.board));
+      const board = checked && names.has(checked.value) ? checked.value : '';
       let visible = 0;
-
       items.forEach((item) => {
-        const categoryOk = selectedCategory === 'All' || item.dataset.category === selectedCategory;
-        const itemTopics = (item.dataset.topics ?? '').split('|');
-        const topicsOk = selectedTopics.size === 0 || Array.from(selectedTopics).every((t) => itemTopics.includes(t));
-        const fullTextHit = hitsQuery === q ? hits.get(item.dataset.slug ?? '') : undefined;
-        const metaOk = (item.dataset.search ?? '').includes(q);
-        const searchOk = !q || metaOk || fullTextHit !== undefined;
-        const match = categoryOk && topicsOk && searchOk;
-        item.style.display = match ? '' : 'none';
-        if (match) visible += 1;
-
-        // Show where the words were found inside the summary, unless the card itself already shows them.
-        const hitEl = item.querySelector<HTMLElement>('.mc-hit');
-        if (hitEl) {
-          const showHit = match && !!q && !metaOk && !!fullTextHit;
-          hitEl.hidden = !showHit;
-          hitEl.innerHTML = showHit ? `<span class="mc-hit-label">Found in the summary:</span> \u2026${fullTextHit}\u2026` : '';
-        }
+        const show = !board || item.dataset.board === board;
+        item.style.display = show ? '' : 'none';
+        if (show) visible += 1;
       });
-
-      groups.forEach((group) => {
-        const hasVisible = Array.from(group.querySelectorAll<HTMLElement>('.mc-item')).some((item) => item.style.display !== 'none');
-        group.style.display = hasVisible ? '' : 'none';
-      });
-
-      const hasActiveFilters = selectedCategory !== 'All' || selectedTopics.size > 0 || q.length > 0;
-
-      // With no search or filters: "59 meetings". Otherwise: "11 of 59 meetings match "credere"".
-      if (resultCount) resultCount.textContent = String(visible);
-      if (resultLabel) {
-        const total = items.length;
-        const what = q ? `match \u201c${(input?.value ?? '').trim()}\u201d` : 'match these filters';
-        resultLabel.textContent = hasActiveFilters ? `of ${total} meetings ${what}` : 'meetings';
-      }
-      resultBox?.classList.toggle('is-filtered', hasActiveFilters);
+      groups.forEach((g) => { g.style.display = Array.from(g.querySelectorAll<HTMLElement>('.mc-item')).some((i) => i.style.display !== 'none') ? '' : 'none'; });
+      if (nameEl) nameEl.textContent = board ? `${board} meetings` : 'All meetings';
+      if (countEl) countEl.textContent = String(visible);
       empty?.classList.toggle('show', visible === 0);
-
-      if (clearBtn) clearBtn.hidden = !hasActiveFilters;
     }
-
-    typePills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        selectedCategory = pill.dataset.category ?? 'All';
-        typePills.forEach((p) => p.classList.toggle('is-active', p === pill));
-        if (typeSummary) typeSummary.textContent = selectedCategory;
-        applyFilters();
-      });
-    });
-
-    topicChips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const topic = chip.dataset.topic ?? '';
-        if (selectedTopics.has(topic)) selectedTopics.delete(topic); else selectedTopics.add(topic);
-        chip.classList.toggle('is-active', selectedTopics.has(topic));
-        if (topicsSummary) {
-          const n = selectedTopics.size;
-          topicsSummary.textContent = n === 0 ? 'All' : n <= 2 ? Array.from(selectedTopics).join(', ') : `${n} selected`;
-        }
-        applyFilters();
-      });
-    });
-
-    input?.addEventListener('input', () => {
-      applyFilters();
-      runFullTextSearch((input.value ?? '').trim().toLowerCase());
-    });
-    // Start loading the search index as soon as someone reaches for the search box.
-    input?.addEventListener('focus', () => { loadPagefind(); }, { once: true });
-
-    clearBtn?.addEventListener('click', () => {
-      selectedCategory = 'All';
-      selectedTopics.clear();
-      if (input) input.value = '';
-      searchSeq += 1;
-      hits = new Map();
-      hitsQuery = '';
-      typePills.forEach((p) => p.classList.toggle('is-active', p.dataset.category === 'All'));
-      topicChips.forEach((c) => c.classList.remove('is-active'));
-      if (typeSummary) typeSummary.textContent = 'All';
-      if (topicsSummary) topicsSummary.textContent = 'All';
-      applyFilters();
-    });
-
-    function wireToggle(toggleId: string, panelId: string, caretId: string) {
-      const toggle = document.querySelector<HTMLButtonElement>(`#${toggleId}`);
-      const panel = document.querySelector<HTMLElement>(`#${panelId}`);
-      const caret = document.querySelector<HTMLElement>(`#${caretId}`);
-      toggle?.addEventListener('click', () => {
-        const willOpen = panel?.hidden ?? false;
-        if (panel) panel.hidden = !willOpen;
-        toggle.setAttribute('aria-expanded', String(willOpen));
-        if (caret) caret.textContent = willOpen ? '−' : '+';
-      });
-    }
-    wireToggle('type-toggle', 'type-pills', 'type-caret');
-    wireToggle('topics-toggle', 'topic-chips', 'topics-caret');
+    boxes?.addEventListener('change', followBoard);
+    window.addEventListener('hashchange', () => setTimeout(followBoard, 0));
+    if (boxes) new MutationObserver(() => setTimeout(followBoard, 0)).observe(boxes, { childList: true });
+    followBoard();
 
     const viewCardBtn = document.querySelector<HTMLButtonElement>('#view-card');
     const viewCompactBtn = document.querySelector<HTMLButtonElement>('#view-compact');
-    viewCardBtn?.addEventListener('click', () => {
-      list?.classList.remove('view-compact');
-      viewCardBtn.classList.add('is-active');
-      viewCompactBtn?.classList.remove('is-active');
-    });
-    viewCompactBtn?.addEventListener('click', () => {
-      list?.classList.add('view-compact');
-      viewCompactBtn.classList.add('is-active');
-      viewCardBtn?.classList.remove('is-active');
-    });
+    function setView(compact: boolean) {
+      list?.classList.toggle('view-compact', compact);
+      viewCardBtn?.classList.toggle('is-active', !compact);
+      viewCompactBtn?.classList.toggle('is-active', compact);
+      viewCardBtn?.setAttribute('aria-pressed', String(!compact));
+      viewCompactBtn?.setAttribute('aria-pressed', String(compact));
+    }
+    viewCardBtn?.addEventListener('click', () => setView(false));
+    viewCompactBtn?.addEventListener('click', () => setView(true));
   </script>
 </SiteLayout>
