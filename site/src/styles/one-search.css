@@ -1,0 +1,19 @@
+/* ONE search on /tldw (Gerry, 2026-12-06). The box and result cards use digest-search.css; this file adds only the
+   page frame: the search section, the "All meetings" header and the small "Jump to a board & date" button. */
+.one { margin: 22px 0 8px; }
+.one-h { margin: 0 0 10px; }
+.one .ds-covers { margin: 0 0 6px; }
+#browse { margin-top: 32px; }
+.browse-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
+.browse-head h2 { margin: 0; flex: 1 1 auto; }
+.browse-n { font-weight: 500; color: var(--muted, #5b6b7a); }
+@media (max-width: 560px) { .browse-head h2 { flex-basis: 100%; } }
+/* "Jump to a board & date": only the calendar button of the shared meeting picker, drawn small */
+.mpw-jump { margin: 0; }
+.mpw-jump .mp-bar { display: flex; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; }
+.mpw-jump .mp-bar::before { display: none; }
+.mpw-jump #mp-sel, .mpw-jump .mp-sr, .mpw-jump .mp-go { display: none; }
+.mpw-jump .mp-open { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 16px; font-weight: 600; color: var(--navy);
+  background: #fff; border: 1px solid #9fb2bf; border-radius: 999px; padding: 6px 14px; min-height: 0; cursor: pointer; }
+.mpw-jump .mp-open:hover { background: #eef4f7; }
+.mpw-jump .mp-open svg { width: 16px; height: 16px; }

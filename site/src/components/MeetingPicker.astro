@@ -4,6 +4,9 @@
 // Two uses (Gerry, 2026-12-06: the picker "works much better before a meeting is picked"):
 //   <MeetingPicker />            on the /tldw list page, above the search box: the full picker, opening on City Council's newest year.
 //   <MeetingPicker slug="..." /> on a meeting page: only the "Previous / Next" line (same board), no drop-down or calendar.
+//   <MeetingPicker jump />       on /tldw with the ONE search (Gerry, 2026-12-06): no heading, no drop-down or Go; only a small
+//                                "Jump to a board & date" button beside "All meetings" that opens the same calendar popup
+//                                (one-search.css hides the drop-down and Go; the shared script is unchanged).
 // Masters: _Shared Tools/Meeting Picker/ (meeting_picker.css -> src/styles/meeting-picker.css,
 // meeting_picker.js -> public/meeting-picker.js). Copy them unchanged; this file only makes the HTML.
 // Without the script the calendar shows in place as plain links.
@@ -11,7 +14,7 @@ import meetings from '../data/tldw-meetings.json';
 import { BOARDS } from '../lib/tldw-feed';
 import '../styles/meeting-picker.css';
 
-const { slug } = Astro.props as { slug?: string };
+const { slug, jump } = Astro.props as { slug?: string; jump?: boolean };
 const home = !slug;
 
 // Only meetings whose page is built (drafts show only on the local dev server).
@@ -72,7 +75,7 @@ const i = same.findIndex((m) => m.slug === slug);
 const prev = i > 0 ? same[i - 1] : null;
 const next = i >= 0 && i < same.length - 1 ? same[i + 1] : null;
 // Button names what the calendar lets you pick (Gerry, 2026-12-06: "Calendar" was too generic; he didn't see it picks the board too).
-const openLabel = multi ? 'Pick a board & date' : 'Pick a date';
+const openLabel = jump ? (multi ? 'Jump to a board & date' : 'Jump to a date') : (multi ? 'Pick a board & date' : 'Pick a date');
 const counts = Object.fromEntries(boards.map((b) => [b, all.filter((m) => m.board === b).length]));
 
 // Drop-down: grouped "<Board>, <year>", newest first.
@@ -84,9 +87,9 @@ for (const m of [...all].sort((a, b) => boards.indexOf(a.board) - boards.indexOf
   groups[groups.length - 1].opts.push({ slug: m.slug, text: `${short(m.date)}, ${year(m.date)}${kind}` });
 }
 ---
+{home && !jump && <h2 class="mp-home-h" id="mp-home-h">Go to a meeting</h2>}
 {home && (
-<h2 class="mp-home-h" id="mp-home-h">Go to a meeting</h2>
-<nav class="mpw mpw-home no-print" aria-labelledby="mp-home-h" data-pagefind-ignore>
+<nav class:list={["mpw mpw-home no-print", { "mpw-jump": jump }]} aria-labelledby={jump ? undefined : "mp-home-h"} aria-label={jump ? "Jump to a date" : undefined} data-pagefind-ignore>
   <div class="mp-bar" hidden>
     <label class="mp-sr" for="mp-sel">Choose a meeting</label>
     <select id="mp-sel">
