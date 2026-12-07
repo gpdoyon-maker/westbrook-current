@@ -48,14 +48,8 @@ const socialImageUrl = new URL(image ?? '/logo-desktop.png', siteUrl).href;
     <meta name="twitter:image:alt" content={imageAlt} />
     {!privatePage && (
       <Fragment>
-        <!-- Google tag (gtag.js) -->
-        <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HLW97NLQT0"></script>
-        <script is:inline>
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-HLW97NLQT0');
-        </script>
+        <!-- Cloudflare Web Analytics: page counts only, no cookies (replaced Google Analytics 2026-12-07) -->
+        <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f6b15eebfe68436896bbb17d5894f1fe"}'></script>
       </Fragment>
     )}
   </head>
