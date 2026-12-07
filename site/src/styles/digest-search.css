@@ -1,9 +1,9 @@
 /* Digest Search (/tldw/search). Colors come from the tokens in global.css and tldw.css. */
-.ds-covers { margin: -6px 0 0; color: var(--navy); font-size: 17px; font-weight: 700; line-height: 1.45; }
+.ds-covers { margin: -4px 0 0; color: var(--muted); font-size: 14px; font-weight: 400; line-height: 1.5; } /* short, plain coverage line (Gerry, 2026-12-07) */
 .ds-intro { margin: 0; color: #294858; font-size: 17px; line-height: 1.55; }
 .ds-box { display: flex; flex-direction: column; }
 .ds-wrap { --ds-pill-ink: var(--navy); --ds-pill-line: var(--muted); --ds-pill-on: var(--blue); --ds-pill-muted: var(--muted); --ds-pill-focus: var(--blue); }
-.ds-boards legend.tldw-filter-label { margin-bottom: 0; }
+.ds-boards legend.tldw-filter-label { float: none; margin-bottom: 6px; line-height: 1.4; } /* own line: "Board · meetings" (2026-12-07) */
 .ds-q-label { margin-top: 2px; }
 .ds-row { display: flex; gap: 8px; align-items: stretch; }
 .ds-row .tldw-search { flex: 1; min-width: 0; }
@@ -59,7 +59,7 @@
 .ds-readings { color: var(--muted); }
 
 @media (max-width: 600px) {
-  .ds-covers, .ds-intro { font-size: 16px; }
+  .ds-intro { font-size: 16px; }
 }
 @media print {
   .ds-box, .ds-orders, .ds-more { display: none !important; }
