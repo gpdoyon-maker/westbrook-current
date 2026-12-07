@@ -19,9 +19,6 @@
       "Education",
       "Infrastructure"
     ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null,
     "shareItems": [
       "Siemens energy study tabled",
       "2 student trips approved",
@@ -55,10 +52,7 @@
     "topics": [
       "Public Safety",
       "Personnel"
-    ],
-    "hot": true,
-    "hotNote": "Contested",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-11-03-planning-board",
@@ -77,10 +71,7 @@
     "topics": [
       "Zoning & Development",
       "Parks & Recreation"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-11-02-regular",
@@ -101,10 +92,7 @@
     "topics": [
       "Ordinances",
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Contested",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-10-19-special-meeting",
@@ -124,10 +112,7 @@
     "topics": [
       "Ordinances",
       "Parks & Recreation"
-    ],
-    "hot": true,
-    "hotNote": "Contested",
-    "hotHref": "/tldw/2026-10-19-special-meeting#order-2026-116"
+    ]
   },
   {
     "slug": "2026-10-14-school-committee",
@@ -148,10 +133,7 @@
     "topics": [
       "Education",
       "Infrastructure"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-10-06-planning-board",
@@ -170,10 +152,7 @@
     "topics": [
       "Zoning & Development",
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Stroudwater Meadows — sharp public pushback on access road",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-10-05-regular",
@@ -192,10 +171,7 @@
     "topics": [
       "Personnel",
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-10-05-committee-of-the-whole",
@@ -211,10 +187,7 @@
     ],
     "topics": [
       "Ordinances"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-09-24-school-committee",
@@ -232,10 +205,7 @@
     ],
     "topics": [
       "Personnel"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-09-21-special",
@@ -253,10 +223,7 @@
     ],
     "topics": [
       "Ordinances"
-    ],
-    "hot": true,
-    "hotNote": "Ward-disclosure amendment, 4–2 split (McCambridge, Chau opposed)",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-09-14-committee-of-the-whole",
@@ -274,10 +241,7 @@
     ],
     "topics": [
       "Ordinances"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-09-14-regular",
@@ -296,10 +260,7 @@
     "topics": [
       "Personnel",
       "Public Safety"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-09-01-planning-board",
@@ -317,10 +278,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-08-12-school-committee",
@@ -340,10 +298,7 @@
     "topics": [
       "Education",
       "Personnel"
-    ],
-    "hot": true,
-    "hotNote": "No split vote, but sustained board conflict over a member's Facebook criticism of teachers' donation wish lists",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-08-04-planning-board",
@@ -361,10 +316,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-08-03-regular",
@@ -382,10 +334,7 @@
     ],
     "topics": [
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Hours-long transit-pass debate (2–5 failed amendment, 5–2 final) + Riverwalk North abutter opposition",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-07-30-school-committee",
@@ -404,10 +353,7 @@
     "topics": [
       "Personnel",
       "Transit & Transportation"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-07-20-special",
@@ -425,10 +371,7 @@
     ],
     "topics": [
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Student Transit Pass Program, 6–1 first-reading split",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-07-20-committee-of-the-whole",
@@ -446,10 +389,7 @@
     ],
     "topics": [
       "Ordinances"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-07-07-planning-board",
@@ -468,10 +408,7 @@
     "topics": [
       "Housing",
       "Zoning & Development"
-    ],
-    "hot": true,
-    "hotNote": "Millbrook Estates final vote, 3–1 split (McWilliams dissent)",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-07-06-regular",
@@ -490,10 +427,7 @@
     "topics": [
       "Transit & Transportation",
       "Ordinances"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-06-16-planning-board",
@@ -510,10 +444,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-06-15-special",
@@ -532,10 +463,7 @@
     "topics": [
       "Housing",
       "Budget & Taxes"
-    ],
-    "hot": true,
-    "hotNote": "Tennis-court item 5–1 split + Millbrook Estates TIF public pushback",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-06-10-school-committee",
@@ -555,10 +483,7 @@
     "topics": [
       "Budget & Taxes",
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-06-02-planning-board",
@@ -577,10 +502,7 @@
     "topics": [
       "Housing",
       "Zoning & Development"
-    ],
-    "hot": true,
-    "hotNote": "Millbrook Estates criticism from a resident and the Chair + 955 Bridgton Rd opposition, marathon 3.5-hr meeting",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-06-01-regular",
@@ -598,10 +520,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-19-planning-board",
@@ -618,10 +537,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-18-special",
@@ -639,10 +555,7 @@
     ],
     "topics": [
       "Public Safety"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-13-school-committee",
@@ -662,10 +575,7 @@
     "topics": [
       "Education",
       "Public Safety"
-    ],
-    "hot": true,
-    "hotNote": "Split 5–1 votes on cell-phone ban policy (JICJ) and Yondr pouch funding, both Poitras dissenting on safety",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-12-zoning-board-of-appeals",
@@ -683,10 +593,7 @@
     "topics": [
       "Ordinances",
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-05-planning-board",
@@ -705,10 +612,7 @@
     "topics": [
       "Zoning & Development",
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Stroudwater Meadows — ~13 speakers, extensive traffic opposition",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-04-regular",
@@ -727,10 +631,7 @@
     "topics": [
       "Ordinances",
       "Budget & Taxes"
-    ],
-    "hot": true,
-    "hotNote": "Rooster ordinance 5–1 split (Turcotte) ×2 + heated school-budget public comment",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-05-04-school-committee",
@@ -747,10 +648,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-29-school-committee",
@@ -768,10 +666,7 @@
     "topics": [
       "Budget & Taxes",
       "Public Safety"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-27-special",
@@ -789,10 +684,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": true,
-    "hotNote": "Budget first reading, 5–1 split (Rairdon), sharp public pushback",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-13-school-committee",
@@ -812,10 +704,7 @@
     "topics": [
       "Budget & Taxes",
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-08-school-committee",
@@ -833,10 +722,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-08-finance-committee",
@@ -854,10 +740,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-07-planning-board",
@@ -875,10 +758,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": true,
-    "hotNote": "4–1 split vote",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-06-regular",
@@ -898,10 +778,7 @@
     "topics": [
       "Public Safety",
       "Budget & Taxes"
-    ],
-    "hot": true,
-    "hotNote": "Firefighters' union vs. City on minimum staffing (no vote)",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-04-01-finance-committee",
@@ -922,10 +799,7 @@
     "topics": [
       "Budget & Taxes",
       "Personnel"
-    ],
-    "hot": true,
-    "hotNote": "Sharp City-funding-fairness exchange; 4–2 tally cuts two secondary coaches, English teacher & Tier 2 coaches left open",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-25-finance-committee",
@@ -946,10 +820,7 @@
     "topics": [
       "Budget & Taxes",
       "Infrastructure"
-    ],
-    "hot": true,
-    "hotNote": "Chair: “not comfortable with a 9.88 percent” increase, orders more cuts; ongoing City-charge frustration; Compass relocation process criticism",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-24-finance-committee",
@@ -969,10 +840,7 @@
     "topics": [
       "Budget & Taxes",
       "Public Safety"
-    ],
-    "hot": true,
-    "hotNote": "Middle school bathroom-privacy fix (“I will have a hard time supporting this budget”), SRO funding challenged, $121K city field charge pushback",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-19-finance-committee",
@@ -992,10 +860,7 @@
     "topics": [
       "Budget & Taxes",
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-18-finance-committee",
@@ -1014,10 +879,7 @@
     "topics": [
       "Budget & Taxes",
       "Infrastructure"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-16-special",
@@ -1035,10 +897,7 @@
     ],
     "topics": [
       "Personnel"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-11-school-committee",
@@ -1057,10 +916,7 @@
     ],
     "topics": [
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-04-finance-committee",
@@ -1078,10 +934,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-03-planning-board",
@@ -1098,10 +951,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-03-02-regular",
@@ -1119,10 +969,7 @@
     ],
     "topics": [
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-23-special",
@@ -1142,10 +989,7 @@
     "topics": [
       "Public Safety",
       "Budget & Taxes"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-11-school-committee",
@@ -1164,10 +1008,7 @@
     "topics": [
       "Budget & Taxes",
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-10-zoning-board-of-appeals",
@@ -1186,10 +1027,7 @@
     "topics": [
       "Ordinances",
       "Zoning & Development"
-    ],
-    "hot": true,
-    "hotNote": "Sharp credibility challenge to the Code Enforcement Officer (\"disingenuous\"), extensive board disagreement, no final vote yet",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-03-planning-board",
@@ -1206,10 +1044,7 @@
     ],
     "topics": [
       "Zoning & Development"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-02-regular",
@@ -1228,10 +1063,7 @@
     ],
     "topics": [
       "Infrastructure"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-02-02-committee-of-the-whole",
@@ -1247,10 +1079,7 @@
     ],
     "topics": [
       "Ordinances"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-01-14-school-committee",
@@ -1268,10 +1097,7 @@
     ],
     "topics": [
       "Education"
-    ],
-    "hot": false,
-    "hotNote": null,
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-01-12-special",
@@ -1289,10 +1115,7 @@
     ],
     "topics": [
       "Public Safety"
-    ],
-    "hot": true,
-    "hotNote": "Suppressor purchase, 6–1 split (Munro) + forceful public debate",
-    "hotHref": null
+    ]
   },
   {
     "slug": "2026-01-05-regular",
@@ -1311,9 +1134,6 @@
     ],
     "topics": [
       "Transit & Transportation"
-    ],
-    "hot": true,
-    "hotNote": "Foster St. parking, 5–1 split (Rairdon)",
-    "hotHref": null
+    ]
   }
 ]
