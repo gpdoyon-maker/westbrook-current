@@ -92,3 +92,9 @@ details.ds-card.fu-sent { border-left: 6px solid #64748b; }
 #ds-list .ds-cite button { font: inherit; font-size: 15px; font-weight: 700; padding: 6px 14px; border: 1.5px solid #00243d; border-radius: 999px; background: #fff; color: #00243d; cursor: pointer; }
 #ds-list .ds-cite button:focus-visible { outline: 3px solid #07749b; outline-offset: 2px; }
 #ds-list .ds-cite-msg { font-size: 14px; overflow-wrap: anywhere; }
+
+/* "Found in" (Gerry, 2026-12-07): on a closed card whose title and line lack the search words, one sentence from
+   inside the card shows where they are. Plain muted text, no tag or box. */
+#ds-list .ds-found { display: block; margin: 4px 0 0; font-size: 15px; color: var(--muted, #536875); }
+#ds-list .ds-found-line { display: block; }
+#ds-list .ds-found mark { color: var(--ink, #00243d); }
