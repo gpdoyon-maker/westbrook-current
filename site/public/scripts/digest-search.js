@@ -79,6 +79,13 @@
     if (a0) a0 = s.indexOf(' ', a0) + 1; if (a1 < s.length) a1 = s.lastIndexOf(' ', a1);
     return (a0 ? '…' : '') + s.slice(a0, a1) + (a1 < s.length ? '…' : '');
   }
+  // a town's settings may give shorter names for the Found-in line ("foundLabels": {"<long label>": "<short>"}); a fold
+  // label that starts with a long one ("<long>: <subject>") keeps its subject.
+  function shortWhere(w) {
+    var m = (D.texts && D.texts.foundLabels) || {};
+    for (var k in m) if (w === k || w.indexOf(k + ':') === 0) return m[k] + w.slice(k.length);
+    return w;
+  }
   function foundIn(it, ws) {
     if (!ws.length) return null;
     var face = fold(it.title + ' \n ' + (it.line || ''));
@@ -100,7 +107,7 @@
     var box = el('span', 'ds-found');
     pick.forEach(function (x) {
       var ln = el('span', 'ds-found-line');
-      ln.appendChild(document.createTextNode('Found in ' + x.where + ': “'));
+      ln.appendChild(document.createTextNode('Found in ' + shortWhere(x.where) + ': “'));
       var q = el('span'); mark(q, clip(x.s, x.has[0]), ws); ln.appendChild(q);
       ln.appendChild(document.createTextNode('”'));
       box.appendChild(ln);
