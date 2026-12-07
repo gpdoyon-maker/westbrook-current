@@ -57,6 +57,57 @@
     return fold(t.join(' \n '));
   }
 
+  // ----- "Found in" (Gerry, 2026-12-07) -----
+  // When the search words are not all on the closed card (title + line), one sentence from inside the card shows where
+  // they are, named by the part it comes from. No sentence holds every word: up to two sentences, one per word.
+  function together(ws) { return ws.length > 1 ? new RegExp('(^|[^\\w])' + ws.map(esc).join('\\w*[^\\w]+')) : null; }
+  function cardParts(it) {  // [where, text] in card order: the same text hayOf reads, minus "find" (never shown)
+    var out = [];
+    it.blocks.forEach(function (b) {
+      if (b.t === 'sub') out.push(['the item', b.text]);
+      else if (b.t === 'agenda') out.push(['the agenda', b.text]);
+      else if (b.t === 'differs') out.push([b.label.replace(/:\s*$/, ''), b.text]);
+      else if (b.t === 'vote') { out.push(['the motion', b.motion || '']); (b.grid || []).forEach(function (g) { out.push(['the vote', g[1]]); }); }
+      else if (b.t === 'fold') (b.lines || []).forEach(function (x) { out.push([b.label, x]); });
+      else if (b.t === 'decided') (b.lines || []).forEach(function (x) { out.push([b.head, x]); });
+    });
+    return out;
+  }
+  function clip(s, w) {  // about 150 characters around the first word found
+    s = s.trim(); if (s.length <= 160) return s;
+    var m = new RegExp(rx(w).source).exec(fold(s)), at = m ? m.index : 0, a0 = Math.max(0, at - 60), a1 = Math.min(s.length, a0 + 150);
+    if (a0) a0 = s.indexOf(' ', a0) + 1; if (a1 < s.length) a1 = s.lastIndexOf(' ', a1);
+    return (a0 ? '…' : '') + s.slice(a0, a1) + (a1 < s.length ? '…' : '');
+  }
+  function foundIn(it, ws) {
+    if (!ws.length) return null;
+    var face = fold(it.title + ' \n ' + (it.line || ''));
+    if (ws.every(function (w) { return rx(w).test(face); })) return null;
+    var tg = together(ws), sents = [];
+    cardParts(it).forEach(function (pt) {
+      String(pt[1] || '').split(/(?<=[.!?])\s+/).forEach(function (s) {
+        var f = fold(s), has = ws.filter(function (w) { return rx(w).test(f); });
+        if (has.length) sents.push({ where: pt[0], s: s, has: has, score: (tg && tg.test(f) ? 100 : 0) + has.length });
+      });
+    });
+    if (!sents.length) return null;
+    var best = sents.slice().sort(function (x, y) { return y.score - x.score; })[0], pick = [best];
+    if (best.has.length < ws.length) {
+      var miss = ws.filter(function (w) { return best.has.indexOf(w) < 0; });
+      var other = sents.filter(function (x) { return x.has.indexOf(miss[0]) >= 0; })[0];
+      if (other) pick.push(other);
+    }
+    var box = el('span', 'ds-found');
+    pick.forEach(function (x) {
+      var ln = el('span', 'ds-found-line');
+      ln.appendChild(document.createTextNode('Found in ' + x.where + ': “'));
+      var q = el('span'); mark(q, clip(x.s, x.has[0]), ws); ln.appendChild(q);
+      ln.appendChild(document.createTextNode('”'));
+      box.appendChild(ln);
+    });
+    return box;
+  }
+
   function card(it, ws) {
     var d = el('details', 'ds-card'), s = el('summary'), meta = el('span', 'ds-meta');
     d.id = 'item-' + it.id;
@@ -65,7 +116,12 @@
     s.appendChild(meta);
     var t = el('span', 'ds-title'); mark(t, it.title, ws); s.appendChild(t);
     if (it.line) { var ln = el('span', 'ds-line'); mark(ln, it.line, ws); s.appendChild(ln); }
+    var fi = foundIn(it, ws); if (fi) s.appendChild(fi);
     d.appendChild(s);
+    // Opening a card during a search also opens the record folds that hold the words (Gerry, 2026-12-07).
+    if (ws.length) d.addEventListener('toggle', function () {
+      if (d.open) Array.prototype.forEach.call(d.querySelectorAll('.ds-fold'), function (f) { if (f.querySelector('mark')) f.open = true; });
+    });
     var body = el('div', 'ds-body');
     it.blocks.forEach(function (b) {
       var p, w, sp;
@@ -267,6 +323,10 @@
     // "item 2.76": the word "item" next to a number is how people say it, not a word to look for (Gerry, 2026-12-04).
     if (ws.some(function (w) { return /\d/.test(w); })) ws = ws.filter(function (w) { return w !== 'item' && w !== 'items'; });
     if (ws.length) res = res.filter(function (it) { return ws.every(function (w) { return rx(w).test(it.hay); }); });
+    // Two or more words: cards with the words side by side ("fire engine") come first, newest first in each group;
+    // the rest follow, nothing hidden (Gerry, 2026-12-07).
+    var tg = mts.length ? null : together(ws);
+    if (tg) res = res.filter(function (it) { return tg.test(it.hay); }).concat(res.filter(function (it) { return !tg.test(it.hay); }));
     // A typed item or order number: the cards that ARE that item come first, then the ones that only mention it.
     var nws = ws.filter(function (w) { return /\d/.test(w); });
     if (nws.length) {
