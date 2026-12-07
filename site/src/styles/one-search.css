@@ -1,14 +1,14 @@
 /* ONE search on /tldw (Gerry, 2026-12-06). The box and result cards use digest-search.css; this file adds only the
-   page frame: the search section, the "All meetings" header and the small "Jump to a board & date" button. */
+   page frame: the search section, the "All meetings" header and the small "Jump to a date" button. */
 .one { margin: 22px 0 8px; }
 .one-h { margin: 0 0 10px; }
 .one .ds-covers { margin: 0 0 6px; }
-#browse { margin-top: 32px; }
+#browse { margin-top: 20px; }
 .browse-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 12px; }
 .browse-head h2 { margin: 0; flex: 1 1 auto; }
 .browse-n { font-weight: 500; color: var(--muted, #5b6b7a); }
 @media (max-width: 560px) { .browse-head h2 { flex-basis: 100%; } }
-/* "Jump to a board & date": only the calendar button of the shared meeting picker, drawn small */
+/* "Jump to a date": only the calendar button of the shared meeting picker, drawn small */
 .mpw-jump { margin: 0; }
 .mpw-jump .mp-bar { display: flex; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; }
 .mpw-jump .mp-bar::before { display: none; }
@@ -17,6 +17,10 @@
   background: #fff; border: 1px solid #9fb2bf; border-radius: 999px; padding: 6px 14px; min-height: 0; cursor: pointer; }
 .mpw-jump .mp-open:hover { background: #eef4f7; }
 .mpw-jump .mp-open svg { width: 16px; height: 16px; }
-/* 2026-12-07: Cards/Compact sits in the header row beside "Jump to a board & date" (Meeting Type + Topics removed). */
+/* 2026-12-07: Cards/Compact sits in the header row beside "Jump to a date" (Meeting Type + Topics removed). */
 .browse-head .tldw-view-toggle { margin-left: auto; }
 .browse-head + .tldw-legend { margin-top: 0; }
+/* 2026-12-07: the shared picker's .mpw-home bottom margin (1.4rem) pushed the button up and out of line with the
+   heading and Cards/Compact, and left a gap below on phones. Phones: same trims as WIT so both fit on one line. */
+.browse-head .mpw-jump { margin: 0; }
+@media (max-width: 560px) { .browse-head { column-gap: 10px; } .mpw-jump .mp-open { padding-left: 10px; padding-right: 10px; } }
