@@ -1,49 +1,5 @@
 [
   {
-    "title": "Harbor Brass Quintet Holiday Concert",
-    "date": "2026-12-07",
-    "startTime": "12:00",
-    "endTime": "15:00",
-    "venue": "Rock Row Health Campus lobby",
-    "category": "Arts & music",
-    "admission": "free",
-    "description": "Free and open to all.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Menorah Lighting Ceremony",
-    "date": "2026-12-07",
-    "startTime": "17:00",
-    "endTime": "",
-    "venue": "Westbrook Common, 850 Main Street, Westbrook, ME 04092",
-    "category": "Faith & spirituality",
-    "admission": "free",
-    "description": "Menorah lighting ceremony on the Westbrook Common, listed on the City of Westbrook calendar.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3713"
-  },
-  {
-    "title": "Regular City Council Meeting",
-    "date": "2026-12-07",
-    "startTime": "19:00",
-    "endTime": "",
-    "venue": "Westbrook High School, Room 114, 125 Stroudwater Street, Westbrook, ME 04092",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Regular public meeting of the Westbrook City Council.",
-    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
-  },
-  {
-    "title": "Regular City Council Meeting",
-    "date": "2026-12-07",
-    "startTime": "19:00",
-    "endTime": "",
-    "venue": "Westbrook High School, Room 114",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Westbrook City Council meets in person in Room 114 at Westbrook High School, with a remote participation option available via Zoom. Written public comments must be received by 10am the morning of the meeting.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3254"
-  },
-  {
     "title": "Family Storytime at Walker Library",
     "date": "2026-12-08",
     "startTime": "10:30",
