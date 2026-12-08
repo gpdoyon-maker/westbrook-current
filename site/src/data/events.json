@@ -363,6 +363,17 @@
     "sourceLink": ""
   },
   {
+    "title": "Annual Holiday Food Pantry Event - The Point",
+    "date": "2026-12-19",
+    "startTime": "10:00",
+    "endTime": "11:00",
+    "venue": "The Point",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Westbrook Families Feeding Families. 40 Christmas meal boxes with all the fixings including dessert, plus the Mobile Food Pantry. First come, first served; baskets cannot be saved or set aside. Second location at River Bank Park, 11:30 AM-12:30 PM.",
+    "sourceLink": ""
+  },
+  {
     "title": "Adult/Teen Craft: Polymer Clay Jewelry (Ages 12+)",
     "date": "2026-12-19",
     "startTime": "10:30",
@@ -383,6 +394,17 @@
     "admission": "paid",
     "description": "Two showings: 11:00 AM - 1:00 PM and 5:00 PM - 7:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
     "sourceLink": "https://www.portlandballet.org/nutcracker"
+  },
+  {
+    "title": "Annual Holiday Food Pantry Event - River Bank Park",
+    "date": "2026-12-19",
+    "startTime": "11:30",
+    "endTime": "12:30",
+    "venue": "River Bank Park",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Westbrook Families Feeding Families. 40 Christmas meal boxes with all the fixings including dessert, plus the Mobile Food Pantry. First come, first served; baskets cannot be saved or set aside. First location at The Point, 10:00-11:00 AM.",
+    "sourceLink": ""
   },
   {
     "title": "Portland Ballet presents \"A Victorian Nutcracker\" — 5:00 PM showing",
