@@ -17,7 +17,10 @@ interface Props {
 const { title, description, currentPage = 'events', privatePage = false, image, imageAlt = 'Westbrook Currents logo' } = Astro.props;
 const isLocalLife = currentPage === 'tldw' || currentPage === 'perceptions';
 const siteUrl = Astro.site ?? new URL('https://westbrookcurrents.com');
-const canonicalUrl = new URL(Astro.url.pathname, siteUrl).href;
+// GitHub Pages serves every page at its folder address WITH the final slash (it 301s the no-slash form).
+// The canonical / og:url must name that served address, or Facebook loops on the redirect (Dec 8, 2026).
+const servedPath = /\/$|\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonicalUrl = new URL(servedPath, siteUrl).href;
 const socialImageUrl = new URL(image ?? '/logo-desktop.png', siteUrl).href;
 ---
 <!doctype html>
