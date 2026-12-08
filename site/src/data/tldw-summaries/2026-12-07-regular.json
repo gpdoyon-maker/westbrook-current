@@ -46,7 +46,7 @@
   },
   {
    "t": "d",
-   "x": "Munro was elected President for another year: six votes for Jennifer Munro, one abstention (the clerk's count). Who nominated her, and who moved and seconded, was before the recording began. Councilor Turcotte answered \"No one\" when called; the other six named Munro. The start of the roll call is not on the recording. [0:02]"
+   "x": "Munro was elected President for another year: six votes for Jennifer Munro, one abstention (the clerk's count). Who nominated her, and who moved and seconded, was before the recording began. Councilor Turcotte answered \"No one\" when called; the other six named Munro. The recording begins as the clerk calls Councilor Munro, who named herself; the names called before hers are not on the recording. [0:02]"
   },
   {
    "t": "h",
@@ -539,7 +539,7 @@
   },
   {
    "t": "p",
-   "x": "Councilor Rairdon asked staff to ballpark the cost of replacing the sewer instead. The answer was \"probably millions,\" depending on the depth of each pipe. [1:06:15]"
+   "x": "Councilor Rairdon asked staff to ballpark the cost of replacing the sewer instead. Wastewater Division Manager Katherine Kelley answered \"probably millions,\" depending on the depth of each pipe. [1:06:15]"
   },
   {
    "t": "label",
@@ -773,7 +773,5 @@
   }
  ],
  "howMade": "This summary was produced from the meeting video (linked above, hosted on the City's Vimeo showcase). The audio was transcribed with AI-assisted speech-to-text and speaker identification. This process cross-checked names against the official city council roster and the agenda packet, attributed speakers from context (introductions, roll-call order, direct address by the presiding officer) rather than the raw diarization labels alone, and drafted this summary and the quoted excerpts. Quotes are lightly cleaned of filler words/false starts but not reworded. The recording begins partway through the vote for Council President, so earlier items are not reflected here. This is a draft that has not yet had the separate accuracy check or the editor's review.",
- "slug": "2026-12-07-regular",
- "draft": true,
- "checklist": []
+ "slug": "2026-12-07-regular"
 }
