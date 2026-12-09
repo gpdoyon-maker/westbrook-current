@@ -66,6 +66,17 @@
     "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
   },
   {
+    "title": "Maine Content Creator COLLABMAS 2026",
+    "date": "2026-12-10",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "venue": "Mast Landing Brewing Company, Westbrook Taproom",
+    "category": "Other",
+    "admission": "paid",
+    "description": "Holiday networking gathering for Maine content creators and local businesses. Ticketed through Eventbrite; drinks purchased separately, light bites and desserts provided. Beginners welcome.",
+    "sourceLink": ""
+  },
+  {
     "title": "Saccarappa School Light Tour",
     "date": "2026-12-11",
     "startTime": "17:30",
@@ -143,6 +154,17 @@
     "sourceLink": "https://www.mainepops.org"
   },
   {
+    "title": "Disney Lorcana World Championship Celebration: Infinity",
+    "date": "2026-12-14",
+    "startTime": "17:00",
+    "endTime": "21:00",
+    "venue": "Weekend Anime & Games",
+    "category": "Other",
+    "admission": "paid",
+    "description": "Disney Lorcana tournament, Infinity Constructed format with Swiss phase. $10 entry. Capacity 16 players; online registration needs a Disney Lorcana Play Network login.",
+    "sourceLink": ""
+  },
+  {
     "title": "Family Storytime at Walker Library",
     "date": "2026-12-15",
     "startTime": "10:30",
@@ -218,6 +240,28 @@
     "admission": "free",
     "description": "Library program for building \"gingerbread\" houses; registration is required.",
     "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3733&month=12&year=2026&day=17&calType=0"
+  },
+  {
+    "title": "Gingerbread House Building",
+    "date": "2026-12-17",
+    "startTime": "16:00",
+    "endTime": "17:00",
+    "venue": "Walker Memorial Library",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Build and decorate structures with graham crackers, frosting, and candy. Registration required, limited to 30 people. Children under 8 must be accompanied by an adult. Call 207-854-0630.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Racing with the Moon Registration Party",
+    "date": "2026-12-17",
+    "startTime": "18:00",
+    "endTime": "",
+    "venue": "Mast Landing Brewing Company, Westbrook Taproom",
+    "category": "Sports & recreation",
+    "admission": "free",
+    "description": "Pleasant Mountain preseason gathering to register, complete waivers, ask questions and collect race bibs. League registration available online and at the party. Race league is 21+.",
+    "sourceLink": ""
   },
   {
     "title": "Silent Book Club",
