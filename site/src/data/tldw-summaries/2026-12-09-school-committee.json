@@ -94,7 +94,7 @@
     },
     {
       "t": "p",
-      "x": "Dr. Flynn Ross, speaking as a teacher, supported the idea [16:08]. Ross said it would help to have the dates on the calendar, so staff know when students may be fasting. Ross added that the district already cannot give tests or assessments during religious observances."
+      "x": "Dr. Flynn Ross, speaking as a teacher, supported the idea [16:08]. Ross said it would help to have the dates on the calendar, so staff know when students may be fasting. Ross added that teachers are already legally required not to give tests or assessments during religious observances."
     },
     {
       "t": "p",
@@ -163,7 +163,7 @@
     },
     {
       "t": "li",
-      "x": "Mon., April 12, 5 PM: special School Committee meeting, second reading (the final vote)."
+      "x": "Mon., April 12, 5 PM: special School Committee meeting, second reading of the budget (the committee’s final vote on it)."
     },
     {
       "t": "li",
@@ -185,6 +185,10 @@
     {
       "t": "p",
       "x": "Bethany Connolly, the Assistant Superintendent for Teaching and Learning, presented the district’s school success plans, which are the schools’ improvement plans. Connolly thought it was the first presentation to the committee [54:15]. The slides from that night’s Educational Programs meeting were to be linked in the meeting notes, and Connolly thought also posted on the website."
+    },
+    {
+      "t": "p",
+      "x": "Before starting, Connolly told Dr. Ross that the leadership team has had the Ramadan and Eid dates in a weekly memo since the first week of November [23:53]."
     },
     {
       "t": "p",
@@ -285,7 +289,7 @@
     },
     {
       "t": "p",
-      "x": "Cavallaro said the hope is for a budget that reflects more than current capacity. Cavallaro offered to work to win support from fellow members for ambitious investments [49:39]."
+      "x": "Cavallaro said the hope is for a budget that reflects more than current capacity. Cavallaro offered to work to win support from fellow members for ambitious investments [51:26]."
     },
     {
       "t": "q",
@@ -299,7 +303,7 @@
     },
     {
       "t": "p",
-      "x": "Ross asked whether there was a special education update [54:38]. Dr. Lancia repeated that listening sessions are done and a preliminary report is expected next month."
+      "x": "A member asked whether there was a special education update [54:38]. Dr. Lancia repeated that listening sessions are done and a preliminary report is expected next month."
     },
     {
       "t": "h",
@@ -431,7 +435,7 @@
     },
     {
       "t": "li",
-      "x": "Gas and oil prices are low. Back pay for support staff should be done by the end of the year, except transportation and nutrition [1:08:57]."
+      "x": "Gas and oil prices are low. Back pay for support staff should be done by the end of the year. The packet notes say the units still to be paid were transportation and nutrition [1:08:57]."
     },
     {
       "t": "p",
@@ -443,7 +447,7 @@
     },
     {
       "t": "p",
-      "x": "Dr. Ross asked where the two elementary positions came from [1:10:17]. Dr. Lancia said they were left unfilled on purpose when the budget was built, after a retirement and a resignation, and were meant to be paid for through attrition. Moving them to the pre-K cost center needed approval."
+      "x": "A member asked where the two elementary positions came from [1:10:17]. Dr. Lancia said they were left unfilled on purpose when the budget was built, after a retirement and a resignation, and were meant to be paid for through attrition. Moving them to the pre-K cost center needed approval."
     },
     {
       "t": "h",
@@ -533,7 +537,7 @@
     },
     {
       "t": "p",
-      "x": "No other nomination was made on the recording. A committee member thanked Mancuso for her work as chair [1:15:31]."
+      "x": "No other nomination was made on the recording. Erin Cavallaro thanked Mancuso for her work as chair [1:15:31]."
     },
     {
       "t": "label",
@@ -630,10 +634,5 @@
   "howMade": "This summary was produced from the meeting video (linked above, hosted on the City’s Vimeo showcase). The audio was transcribed with AI-assisted speech-to-text and speaker identification. This process cross-checked names against the School Committee roster and the agenda packet, attributed speakers from context (introductions, roll-call order, direct address by the Chair) rather than the raw diarization labels alone, and drafted this summary and the quoted excerpts. Quotes are lightly cleaned of filler words/false starts but not reworded.",
   "slug": "2026-12-09-school-committee",
   "draft": true,
-  "checklist": [
-    {
-      "ts": "1:13:28",
-      "q": "Poitras says the Great Schools money all comes from the unspent Mid-Atlantic Equity grant. On Nov. 18 only the first two payments were tied to it. Did anyone say more about the last two? (The page now gives both statements.)"
-    }
-  ]
+  "checklist": []
 }
