@@ -233,14 +233,15 @@
     FU.links.forEach(function (l) { (SENDS[l.from] = SENDS[l.from] || []).push(l); if (l.to) (PREV[l.to] = PREV[l.to] || []).push(l); });
     var T = FU.texts, row = el('div', 'ds-fu-row');
     row.setAttribute('role', 'group'); row.setAttribute('aria-label', T.fuGroup);
+    // Words first, then the buttons, all inside a dotted box (Gerry, 2026-12-07: separates them from the search wording).
+    var hint = el('p', 'ds-hint', T.fuHint); hint.id = 'ds-fu-hint'; row.appendChild(hint);
     fuBtns = {};
     [['open', T.fuOpenButton, FU.open.length], ['back', T.fuBackButton, FU.closed.length]].forEach(function (x) {
       var b = el('button', 'pill fu-btn fu-' + x[0], x[1] + ' '); b.type = 'button'; b.id = 'ds-fu-' + x[0];
-      b.appendChild(el('span', 'fu-n', '(' + x[2] + ')')); b.setAttribute('aria-pressed', 'false');
+      b.appendChild(el('span', 'fu-n', '(' + x[2] + ')')); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-describedby', 'ds-fu-hint');
       b.onclick = function () { b.setAttribute('aria-pressed', String(!fuOn(x[0]))); only = ''; q.value = ''; meeting = ''; from = ''; setHash(); run(); };
       fuBtns[x[0]] = b; row.appendChild(b);
     });
-    row.appendChild(el('span', 'ds-hint', T.fuHint));
     count.parentNode.insertBefore(row, count);
   }
 
