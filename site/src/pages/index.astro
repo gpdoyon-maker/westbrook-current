@@ -1,12 +1,56 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import NoticeList from '../components/NoticeList.astro';
+
+// Structured data (schema.org JSON-LD) so search engines and AI answer engines can tell
+// who runs the site and what it covers. Organization + WebSite only; no FAQPage, because
+// Google only allows FAQ markup on questions and answers visitors can see on the page.
+// No street address or personal details on purpose. Added 2026-12-11.
+const siteUrl = (Astro.site ?? new URL('https://westbrookcurrents.com')).href;
+const homeJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${siteUrl}#organization`,
+      name: 'Westbrook Currents',
+      url: siteUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: new URL('/favicon.png', siteUrl).href,
+        width: 512,
+        height: 512,
+      },
+      description:
+        'An independent, noncommercial community website for Westbrook, Maine: local events, plain-language guides to getting help, and summaries of City meetings.',
+      areaServed: {
+        '@type': 'City',
+        name: 'Westbrook',
+        containedInPlace: { '@type': 'State', name: 'Maine' },
+      },
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'general feedback',
+        url: new URL('/feedback/', siteUrl).href,
+      },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: 'Westbrook Currents',
+      url: siteUrl,
+      inLanguage: 'en-US',
+      publisher: { '@id': `${siteUrl}#organization` },
+    },
+  ],
+});
 ---
 <SiteLayout
   title="Westbrook Currents | Local Events and Help in Westbrook, Maine"
   description="Local events and city resources for Westbrook, Maine residents, all in one place. An independent community website."
   currentPage="home"
 >
+  <script slot="head" type="application/ld+json" set:html={homeJsonLd}></script>
   <main class="home-wrap">
     <p class="hero-eyebrow">A friendly digital town square</p>
     <h1 class="home-headline">Your corner of Westbrook, Maine.</h1>
