@@ -1,6 +1,20 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import NoticeList from '../components/NoticeList.astro';
+import events from '../data/events.json';
+import { COMING_UP_LIMIT, formatComingDay, pickComingUp } from '../lib/coming-up';
+
+// Build-time "Coming up" list, worked out in Westbrook's time zone. Putting it in the page
+// itself means it's there from the first moment, so the tiles below don't get pushed down
+// when it appears (that jump was the page's layout-shift problem, Dec 11, 2026).
+// The script at the bottom re-checks it in the visitor's browser.
+const nyParts = Object.fromEntries(
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+    .formatToParts(new Date())
+    .map((part) => [part.type, part.value]),
+);
+const buildComing = pickComingUp(events, `${nyParts.year}-${nyParts.month}-${nyParts.day}`, Number(nyParts.hour) * 60 + Number(nyParts.minute));
+const showComing = buildComing.upcoming.length >= COMING_UP_LIMIT;
 
 // Structured data (schema.org JSON-LD) so search engines and AI answer engines can tell
 // who runs the site and what it covers. Organization + WebSite only; no FAQPage, because
@@ -64,12 +78,19 @@ const homeJsonLd = JSON.stringify({
     <!-- Up to three general notices, worked out in the visitor's browser. Urgent alerts already show at the top of every page. -->
     <NoticeList kind="notices" limit={3} inline />
 
-    <!-- Filled in by the script below, and only when three or more events are coming up. -->
-    <section class="coming" id="coming" aria-labelledby="coming-title" hidden>
-      <h2 id="coming-title">Coming up</h2>
-      <ul class="coming-list" id="coming-list"></ul>
+    <!-- Shown when three or more events are coming up. Built into the page, then re-checked by the script below. -->
+    <section class="coming" id="coming" aria-labelledby="coming-title" hidden={!showComing}>
+      <h2 id="coming-title">{buildComing.allToday ? 'Today in Westbrook' : 'Coming up'}</h2>
+      <ul class="coming-list" id="coming-list">
+        {showComing && buildComing.upcoming.map(({ event, index }) => (
+          <li>
+            {!buildComing.allToday && <span class="coming-when">{formatComingDay(event.date)}</span>}
+            <a class="coming-title" href={`/events?event=${index}`}>{event.title}</a>
+          </li>
+        ))}
+      </ul>
     </section>
-    <a class="see-all" id="see-all" href="/events">See all events &#8594;</a>
+    <a class="see-all" id="see-all" href="/events" hidden={showComing && buildComing.moreToday <= 0}>{showComing && buildComing.moreToday > 0 ? `+${buildComing.moreToday} more happening today →` : 'See all events →'}</a>
 
     <nav class="tiles" aria-label="Main sections">
       <a class="tile tile-tldw" href="/tldw">
@@ -129,10 +150,13 @@ const homeJsonLd = JSON.stringify({
 
   <script>
     import events from '../data/events.json';
+    import { COMING_UP_LIMIT, formatComingDay, pickComingUp } from '../lib/coming-up';
 
-    // Next three upcoming events. "Today" is worked out here, in the visitor's browser, never at build time.
-    // Fewer than three upcoming events: the list stays hidden and only "See all events" shows.
-    // Three or more: the list shows instead, and "See all events" hides, since the Find Local Events bar above already leads to the same place.
+    // Re-check the built-in "Coming up" list against the visitor's own "now", so events that
+    // have already started drop off. When the result matches what's already on the page
+    // (the usual case), nothing on the page changes, so nothing moves.
+    // Fewer than three upcoming events: the list hides and only "See all events" shows.
+    // Three or more: the list shows and "See all events" hides, since the Find Local Events bar above already leads there.
     const section = document.querySelector<HTMLElement>('#coming');
     const heading = document.querySelector<HTMLElement>('#coming-title');
     const list = document.querySelector<HTMLUListElement>('#coming-list');
@@ -142,63 +166,47 @@ const homeJsonLd = JSON.stringify({
     const now = new Date();
     const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
     const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const { upcoming, allToday, moreToday } = pickComingUp(events, today, nowMinutes);
 
-    const toMinutes = (value: unknown) => {
-      if (typeof value !== 'string') return null;
-      const match = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
-      if (!match) return null;
-      return Number(match[1]) * 60 + Number(match[2]);
-    };
-    const formatDay = (date: string) => {
-      return new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
-    };
-
-    const upcomingAll = events
-      .filter((event) => typeof event.title === 'string' && event.title.trim() && /^\d{4}-\d{2}-\d{2}$/.test(String(event.date)))
-      .filter((event) => String(event.status ?? '').trim().toLowerCase() !== 'cancelled')
-      .map((event) => ({ event, start: toMinutes(event.startTime) }))
-      .filter(({ event, start }) => event.date > today || (event.date === today && (start === null || start >= nowMinutes)))
-      .sort((a, b) => a.event.date.localeCompare(b.event.date) || (a.start ?? 24 * 60) - (b.start ?? 24 * 60) || a.event.title.localeCompare(b.event.title));
-    const upcoming = upcomingAll.slice(0, 3);
-
-    // "Today in Westbrook" framing (and dropping each row's date) only applies when every
-    // shown event is actually today — not just the first one. A window that mixes today with
-    // a later day falls back to "Coming up" with a date on every row, so a tomorrow event never
-    // gets displayed as if it were happening today.
-    if (section && heading && list && seeAll && upcoming.length >= 3) {
-      const allToday = upcoming.every(({ event }) => event.date === today);
-      heading.textContent = allToday ? 'Today in Westbrook' : 'Coming up';
-
-      upcoming.forEach(({ event }) => {
-        const item = document.createElement('li');
-
-        if (!allToday) {
-          const when = document.createElement('span');
-          when.className = 'coming-when';
-          when.textContent = formatDay(event.date);
-          item.append(when);
-        }
-
-        // Links straight to this event on the Events page, auto-opened there (see events.astro).
-        const title = document.createElement('a');
-        title.className = 'coming-title';
-        title.href = `/events?event=${events.indexOf(event)}`;
-        title.textContent = event.title;
-        item.append(title);
-
-        list.append(item);
-      });
-      section.hidden = false;
-
-      // When every shown event is today's and there are more today than fit in the
-      // capped list, say so explicitly instead of silently stopping at three -- a
-      // busy day shouldn't look like it only has three events happening.
-      const moreToday = allToday ? upcomingAll.filter(({ event }) => event.date === today).length - upcoming.length : 0;
-      if (moreToday > 0) {
-        seeAll.textContent = `+${moreToday} more happening today →`;
+    if (section && heading && list && seeAll) {
+      if (upcoming.length < COMING_UP_LIMIT) {
+        section.hidden = true;
+        seeAll.textContent = 'See all events →';
         seeAll.hidden = false;
       } else {
-        seeAll.hidden = true;
+        const title = allToday ? 'Today in Westbrook' : 'Coming up';
+        if (heading.textContent !== title) heading.textContent = title;
+
+        const items = upcoming.map(({ event, index }) => {
+          const item = document.createElement('li');
+          if (!allToday) {
+            const when = document.createElement('span');
+            when.className = 'coming-when';
+            when.textContent = formatComingDay(event.date);
+            item.append(when);
+          }
+          // Links straight to this event on the Events page, auto-opened there (see events.astro).
+          const link = document.createElement('a');
+          link.className = 'coming-title';
+          link.href = `/events?event=${index}`;
+          link.textContent = event.title;
+          item.append(link);
+          return item;
+        });
+        // Only touch the list when it differs from what the build put there.
+        const rowKey = (row: Element) => `${row.querySelector('a')?.getAttribute('href')}|${(row.textContent ?? '').replace(/\s+/g, ' ').trim()}`;
+        const same = list.children.length === items.length && items.every((item, i) => rowKey(item) === rowKey(list.children[i]));
+        if (!same) list.replaceChildren(...items);
+        section.hidden = false;
+
+        // When every shown event is today's and more are happening today than fit,
+        // say so instead of silently stopping at three.
+        if (moreToday > 0) {
+          seeAll.textContent = `+${moreToday} more happening today →`;
+          seeAll.hidden = false;
+        } else {
+          seeAll.hidden = true;
+        }
       }
     }
   </script>
