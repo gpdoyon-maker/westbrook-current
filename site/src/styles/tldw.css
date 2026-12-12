@@ -122,6 +122,10 @@ details.tldw-item > summary::-webkit-details-marker { display: none; }
 .ti-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .ti-ts { color: var(--accent); font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; text-decoration: none; }
 .ti-ts:hover { color: var(--navy); text-decoration: underline; }
+/* Movie camera icon before each item's video time (Gerry, 2026-12-12: "the movie camera" icon with the time). */
+.tldw-item-wrap > .ti-ts { white-space: nowrap; }
+.tldw-item-wrap > .ti-ts::before { content: ""; display: inline-block; width: 1.15em; height: 1.15em; margin-right: 5px; vertical-align: -.2em; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm15 3 5-3v10l-5-3z'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M2 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm15 3 5-3v10l-5-3z'/%3E%3C/svg%3E") center/contain no-repeat; }
+@media print { .tldw-item-wrap > .ti-ts::before { display: none; } }
 .ts-link { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
 .ts-link:hover { text-decoration-style: solid; }
 .ti-hot { display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px; background: var(--contention); color: #fff; font-size: 11px; font-weight: 800; }
