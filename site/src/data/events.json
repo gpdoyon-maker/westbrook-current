@@ -1,49 +1,5 @@
 [
   {
-    "title": "Frosty Breakfast & Kids-Go-Shopping",
-    "date": "2026-12-12",
-    "startTime": "08:00",
-    "endTime": "10:30",
-    "venue": "Canal School",
-    "category": "Family & kids",
-    "admission": "paid",
-    "description": "Pancake breakfast with bacon or sausage. Adult tickets $5, child tickets $3; advance purchase encouraged, call 207-854-0840. Kids shop for and wrap family gifts in the gym (items $0.50-$12). Photo with Frosty for new, unused socks, underwear, jackets, toys, or a $5 donation.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Westbrook Festival of Trees (tree viewing)",
-    "date": "2026-12-12",
-    "startTime": "09:00",
-    "endTime": "",
-    "venue": "Westbrook-Warren Congregational Church, 810 Main Street, Westbrook, ME 04092",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Annual display of decorated trees at the church; viewing is free, with paid lunches and dinners during the festival. Viewing hours Saturday 9 am-6 pm.",
-    "sourceLink": "https://www.westbrookfestivaloftrees.com/"
-  },
-  {
-    "title": "Friends of the Library Annual Holiday Party",
-    "date": "2026-12-12",
-    "startTime": "12:00",
-    "endTime": "15:00",
-    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Holiday party hosted by the Friends of the Walker Memorial, 12:00-3:00 PM. Live music 12:30-1:30 PM. Santa 12:00-2:00 PM. Mrs. Claus 2:00-3:00 PM. Crafts. Each child gets a book and a surprise. Bring a can of food to donate to The Locker Project. The Friends will gift wrap your gifts for a donation.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Opus One Big Band \"Swing-O-Rama\" Fundraiser for Westbrook High School Chamber Singers",
-    "date": "2026-12-12",
-    "startTime": "18:00",
-    "endTime": "20:30",
-    "venue": "Westbrook Middle School",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Swing-O-Rama big band concert and silent auction hosted by Westbrook Music Boosters, supporting the WHS Chamber Singers' April 2027 tour. Doors open 6 PM with a swing dance lesson 6–6:30; band starts 6:30. Advance tickets $10 adults / $5 students ($12 / $8 at the door). Info: 207-318-6637.",
-    "sourceLink": "https://www.zeffy.com/en-US/ticketing/dec-2026-whs-chamber-singers-opus-one-big-band-swing-o-rama-fundraiser"
-  },
-  {
     "title": "Free Studio Access Day",
     "date": "2026-12-13",
     "startTime": "09:00",
