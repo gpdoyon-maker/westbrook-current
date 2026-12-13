@@ -286,6 +286,17 @@
     "sourceLink": "https://www.mainerollerderby.com/event/2026-wheelin-in-a-winter-wonderland-2/"
   },
   {
+    "title": "Holiday Kiss a Calf",
+    "date": "2026-12-20",
+    "startTime": "10:30",
+    "endTime": "13:00",
+    "venue": "Smiling Hill Farm hay barn",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Meet, pet and hug calves at a holiday farm event. Free; optional donations support animal care. No dogs permitted. The barn is unheated and the waiting line is outdoors.",
+    "sourceLink": ""
+  },
+  {
     "title": "Portland Ballet presents \"A Victorian Nutcracker\"",
     "date": "2026-12-20",
     "startTime": "14:00",
@@ -505,5 +516,38 @@
     "admission": "free",
     "description": "Make some crafts with us to celebrate the new year and then countdown with us to noon and celebrate!",
     "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3735"
+  },
+  {
+    "title": "Laughs and Drafts at Mast Landing Brewing Co. Westbrook",
+    "date": "2027-01-08",
+    "startTime": "19:00",
+    "endTime": "21:00",
+    "venue": "Mast Landing Westbrook Taproom",
+    "category": "Arts & music",
+    "admission": "paid",
+    "description": "AMIGOR Productions presents stand-up comedy featuring Zenobia Del Mar, Connor McGrath and host Uri Shatil. Doors open 6:30 PM. Tickets $20 advance, $25 at the door, fees included. Ages 21+.",
+    "sourceLink": ""
+  },
+  {
+    "title": "2027 Freshie Debut",
+    "date": "2027-01-16",
+    "startTime": "17:00",
+    "endTime": "19:30",
+    "venue": "Happy Wheels Skate Center",
+    "category": "Sports & recreation",
+    "admission": "paid",
+    "description": "Maine Roller Derby home teams season event. Adults $12.75 online or $12 cash at the door; kids 12 and under free. Online sales end 6:00 AM on event day. No refunds or exchanges. Contact pr@mainerollerderby.com.",
+    "sourceLink": "https://www.mainerollerderby.com/event/2027-freshie-debut/"
+  },
+  {
+    "title": "2027 Share the Love",
+    "date": "2027-02-13",
+    "startTime": "17:00",
+    "endTime": "19:30",
+    "venue": "Happy Wheels Skate Center",
+    "category": "Sports & recreation",
+    "admission": "paid",
+    "description": "Maine Roller Derby home teams season event. Adults $12.75 online or $12 cash at the door; kids 12 and under free. Online sales end 6:00 AM on event day. No refunds or exchanges. Contact pr@mainerollerderby.com.",
+    "sourceLink": "https://www.mainerollerderby.com/event/2027-share-the-love/"
   }
 ]
