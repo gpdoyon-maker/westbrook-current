@@ -97,7 +97,7 @@
   document.addEventListener('change', e => {
     const s = e.target;
     if (s.tagName === 'INPUT' && /^(radio|checkbox)$/.test(s.type)) {   // board choices on the Digest are radio buttons
-      const lab = cut((s.labels && s.labels[0] && s.labels[0].textContent) || s.value, 40);
+      const lab = cut((s.labels && s.labels[0] && s.labels[0].textContent) || s.value, 60).replace(/\s*\(?\d[\d,]*\s*(meetings?|items?)?\)?$/i, '').slice(0, 40);   // "School Committee 22 meetings" → "School Committee"
       if (s.checked) send('filter', (s.closest('#ds-boards, [aria-label="Board"]') ? 'board: ' : '') + lab);
       return;
     }
