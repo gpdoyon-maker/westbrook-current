@@ -100,5 +100,11 @@ const socialImageUrl = new URL(image ?? '/logo-desktop.png', siteUrl).href;
         if (new Date() > until) pill.remove();
       });
     </script>
+    {!privatePage && (
+      <Fragment>
+        <!-- Usage counter (2026-12-12): what readers use, searches with their words; anonymous, no cookies. Shared master: _Shared Tools/Usage Counter -->
+        <script is:inline defer src="/scripts/count.js"></script>
+      </Fragment>
+    )}
   </body>
 </html>
