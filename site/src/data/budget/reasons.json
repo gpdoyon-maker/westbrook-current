@@ -1,0 +1,27 @@
+{
+  "_readme": "Hand-written plain-English reasons for each department card. tag: documented (in a City record), stated (said at a meeting; give role + video time link), unexplained (City records don't say why). Every reason needs a source link. Use roles, never names.",
+  "Fire and Rescue": {
+    "summary": "Most of the increase is pay for firefighters, including one added position.",
+    "reasons": [
+      {"tag": "documented", "text": "The budget makes a 47th firefighter position permanent. The department had gone from 46 to 47 positions to hire a trained paramedic ahead of expected retirements. TIF money covered that at first, but TIF money can't pay for it long-term.", "src": "Mayor's budget message", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960"},
+      {"tag": "documented", "text": "Full-time salaries are up $482,753. The binder calls them contractual (set by the union contract).", "src": "Budget binder p. 95", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"},
+      {"tag": "documented", "text": "Overtime is up $35,000 because the last union contract raised wages.", "src": "Budget binder p. 95", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"},
+      {"tag": "documented", "text": "An equipment lease program ($45,443) ended, which lowers the total.", "src": "Budget binder p. 96", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=96"}
+    ]
+  },
+  "Employee Benefits": {
+    "summary": "Health insurance is the biggest reason. Benefits for all City departments are budgeted here, not on each department's card.",
+    "reasons": [
+      {"tag": "documented", "text": "Health insurance is up $451,764. The City expects premiums to rise 9% on January 1, 2027, after a 7.2% rise this year. The City pays 88% of the premium.", "src": "Budget binder p. 66", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"},
+      {"tag": "documented", "text": "Pension (MainePERS) contributions are up $126,726. The contribution rates did not change. The binder notes added positions (a firefighter and a Public Services supervisor).", "src": "Budget binder p. 66", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"},
+      {"tag": "documented", "text": "Separation pay doubles, from $100,000 to $200,000. This pays out saved-up vacation and sick time when employees leave or retire.", "src": "Budget binder p. 66", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"}
+    ]
+  },
+  "Legal and Risk Management": {
+    "summary": "This is the largest decrease of any department, mostly because of lower workers' compensation costs.",
+    "reasons": [
+      {"tag": "unexplained", "text": "Workers' compensation drops $247,180 (from $645,000 to $397,820). The binder explains how the premium is figured (payroll, job risk, claims history) but not why it dropped this year.", "src": "Budget binder p. 35", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"},
+      {"tag": "documented", "text": "Legal services are up $34,500 and property insurance is up $24,544.", "src": "Budget binder p. 35", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"}
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "_readme": "One entry per budget category. 'keys' name the tax_summary fields. Reasons are tagged documented (City record) or discussed (our TL;DW! summary of a public meeting). Every reason has a link. Roles, not names. Keep 'what' and 'why' to one sentence each.",
+  "state_note": "Maine has no state property tax. The State sends money to Westbrook instead, mainly school aid and revenue sharing, which lowers what property taxes must cover.",
+  "categories": [
+    {"id": "school", "name": "Schools", "color": "#2f5d7c",
+     "spend_keys": ["school_expenditures_prek12", "school_expenditures_adulted"], "revenue_key": "school_revenues", "tax_key": "school_tax_needs",
+     "what": "Westbrook's public schools, Pre-K through grade 12, plus adult education. About 2,350 students.",
+     "why": "It's the largest part of the budget and the only part voters approve directly, at the June referendum.",
+     "what_src": {"label": "School presentation, slide 20", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=20"},
+     "reasons": [
+       {"tag": "documented", "text": "Pay and benefits for 506 school employees rose $2,024,205. Union contracts are listed as a factor.", "links": [{"label": "School slide 15", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=15"}]},
+       {"tag": "documented", "text": "Ten positions, plus some summer school and special education placement costs, moved from federal grants into the local budget: $1,406,525 in total.", "links": [{"label": "School slide 18", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=18"}]},
+       {"tag": "documented", "text": "New positions include a public Pre-K program (2 teachers, 2 ed techs) and added special education staff.", "links": [{"label": "School slides 9-10", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=9"}, {"label": "Pre-K slide 23", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=23"}]},
+       {"tag": "documented", "text": "Cuts: 5 positions eliminated, 2 reduced to part time, plus smaller athletics, membership and maintenance budgets.", "links": [{"label": "School slide 11", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=11"}]},
+       {"tag": "documented", "text": "State school aid rose $2,399,287, which covers part of the increase.", "links": [{"label": "School slide 26", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=26"}]},
+       {"tag": "discussed", "text": "The first draft was a 9.88% increase. School Finance meetings cut it to 7.5%, helped by a smaller-than-expected health insurance increase.", "links": [{"label": "TL;DW! Mar 4", "url": "https://westbrookcurrents.com/tldw/2026-03-04-finance-committee/"}, {"label": "TL;DW! Apr 8", "url": "https://westbrookcurrents.com/tldw/2026-04-08-finance-committee/"}, {"label": "School slide 13", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991#page=13"}]},
+       {"tag": "discussed", "text": "The City took over the full cost of the two School Resource Officers, lowering the school budget by $136,295.", "links": [{"label": "TL;DW! Apr 29", "url": "https://westbrookcurrents.com/tldw/2026-04-29-school-committee/"}, {"label": "Packet p. 69", "url": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_04272026-1002#page=69"}]}
+     ]},
+    {"id": "city", "name": "City services", "color": "#07749b",
+     "spend_keys": ["municipal_expenditures"], "revenue_key": "municipal_revenues", "tax_key": "municipal_tax_needs",
+     "what": "Police, fire and rescue, streets and plowing, trash, library, recreation, and City offices, plus City debt payments and employee benefits.",
+     "why": "These are the day-to-day services residents use most, and they're mostly paid for with staff time.",
+     "what_src": {"label": "Budget binder", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135"},
+     "reasons": [
+       {"tag": "documented", "text": "Pay and benefits make up about 89% of the increase in the Mayor's proposal. Health insurance alone is up $451,764 (a 9% premium increase was expected).", "links": [{"label": "Binder p. 66", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"}]},
+       {"tag": "documented", "text": "A 47th firefighter position made permanent, and a new Public Services supervisor funded for 9 months. A request for an equipment operator was turned down.", "links": [{"label": "Mayor's message p. 2-3", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=2"}]},
+       {"tag": "documented", "text": "Higher costs for gas, diesel and electricity across departments.", "links": [{"label": "Mayor's message p. 2", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=2"}]},
+       {"tag": "documented", "text": "The City took on the full cost of the two School Resource Officers (about $136,295 moved from the school budget).", "links": [{"label": "Packet p. 69", "url": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_04272026-1002#page=69"}]},
+       {"tag": "documented", "text": "City income from sources other than property tax rose $583,300, which covers part of the increase.", "links": [{"label": "Tax calculation", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6297"}]},
+       {"tag": "discussed", "text": "Fire staffing was debated when the Mayor presented the budget. The Council cut $26,170 (a bus lease) at first reading.", "links": [{"label": "TL;DW! Apr 6", "url": "https://westbrookcurrents.com/tldw/2026-04-06-regular/"}, {"label": "TL;DW! Apr 27", "url": "https://westbrookcurrents.com/tldw/2026-04-27-special/"}]}
+     ]},
+    {"id": "tif", "name": "TIF districts", "color": "#2f7d5c",
+     "spend_keys": ["tif_transfer"], "tax_key": "tif_transfer",
+     "what": "Property tax from new growth in special development districts. State law requires this money to go into a separate account for projects in those districts.",
+     "why": "The City uses it for things like roads and utilities tied to new development, which general taxes would otherwise pay for.",
+     "what_src": {"label": "Mayor's message p. 4", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=4"},
+     "reasons": [
+       {"tag": "documented", "text": "Property values in TIF districts grew, so more tax is captured there. The final figure ($7.39M) is higher than the April estimate ($7.24M) because values were set in July.", "links": [{"label": "Mayor's message p. 4", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=4"}, {"label": "Tax calculation", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6297"}]}
+     ]},
+    {"id": "county", "name": "County tax", "color": "#7a5c8a",
+     "spend_keys": ["county_tax"], "tax_key": "county_tax",
+     "what": "Westbrook's share of Cumberland County government, including the County jail.",
+     "why": "The County sets the amount. Westbrook must collect it and pass it on, and can't change it.",
+     "what_src": {"label": "Mayor's message p. 4", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=4"},
+     "reasons": [
+       {"tag": "documented", "text": "Up 11.2%. The Mayor's message blames County jail costs, and federal money from a U.S. Marshals Service contract that can no longer be counted in the County budget.", "links": [{"label": "Mayor's message p. 4", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960#page=4"}]}
+     ]}
+  ],
+  "dept_presentations": {
+    "Assessing": 5969, "Planning and Code Enforcement": 5970, "Public Services Admin": 5972, "Streets": 5972, "Refuse": 5972, "Fleet": 5972,
+    "Cemeteries": 5972, "Buildings": 5972, "Library": 5977, "Economic Development": 5978, "Dispatch": 5979, "IT": 5980, "Police": 5981,
+    "Fire and Rescue": 5982, "City Clerk": 5983, "General Assistance": 5989, "Community Services": 5986, "Pool": 5986,
+    "Children's Programming": 5986, "Human Resources": 5987, "Finance": 5988, "Legal and Risk Management": 5990, "Public Transit": 5990, "Mayor": 5990
+  }
+}

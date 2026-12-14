@@ -1,0 +1,2084 @@
+{
+ "generated": "2026-12-14",
+ "practice": true,
+ "years": {
+  "cur": 2026,
+  "next": 2027
+ },
+ "sources": {
+  "tax_summary": {
+   "title": "Annual Budget & Tax Calculation FY 2026-2027 (final, updated July 13, 2026)",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6297"
+  },
+  "binder": {
+   "title": "Full Budget Binder 2026-2027 (Mayor's proposed)",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135"
+  },
+  "mayor_message": {
+   "title": "Mayor's Budget Message FY 2026-2027",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5960"
+  },
+  "school_presentation": {
+   "title": "School Department FY2027 budget presentation, April 15, 2026",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/5991"
+  },
+  "council_apr27_packet": {
+   "title": "Special City Council meeting packet, April 27, 2026 (Orders 2026-45, 2026-46)",
+   "url": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_04272026-1002"
+  },
+  "council_apr27_video": {
+   "title": "Special City Council meeting video, April 27, 2026",
+   "url": "https://vimeo.com/1187109692"
+  },
+  "council_may4_packet": {
+   "title": "Regular City Council meeting agenda, May 4, 2026",
+   "url": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_05042026-1003"
+  },
+  "referendum_results": {
+   "title": "June 9, 2026 official results (City Clerk)",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6088"
+  },
+  "budget_page": {
+   "title": "City of Westbrook FY 2026-2027 Budget page",
+   "url": "https://www.westbrookmaine.gov/823/FY-2026-2027-Budget"
+  }
+ },
+ "tax_summary": {
+  "source": "tax_summary",
+  "FY2026": {
+   "municipal_expenditures": 36709036,
+   "municipal_revenues": 21136463,
+   "overlay": 292316,
+   "municipal_tax_needs": 15864889,
+   "school_expenditures_prek12": 53350529,
+   "school_expenditures_adulted": 621956,
+   "school_revenues": 21478501,
+   "school_tax_needs": 32493984,
+   "tif_transfer": 6785598,
+   "county_tax": 2148200,
+   "total_tax_needs": 57292671,
+   "valuation": 3794216600,
+   "rate": {
+    "municipal": 4.18,
+    "school": 8.56,
+    "tif": 1.79,
+    "county": 0.57,
+    "total": 15.1
+   }
+  },
+  "FY2027": {
+   "municipal_expenditures": 39021807,
+   "municipal_revenues": 21719763,
+   "overlay": 417368,
+   "municipal_tax_needs": 17719412,
+   "school_expenditures_prek12": 57213026,
+   "school_expenditures_adulted": 659666,
+   "school_revenues": 23129659,
+   "school_tax_needs": 34743033,
+   "tif_transfer": 7392254,
+   "county_tax": 2388243,
+   "total_tax_needs": 62242942,
+   "valuation": 3866021240,
+   "rate": {
+    "municipal": 4.58,
+    "school": 8.99,
+    "tif": 1.91,
+    "county": 0.62,
+    "total": 16.1
+   }
+  }
+ },
+ "steps": [
+  {
+   "key": "mayor",
+   "label": "Mayor's proposed budget",
+   "date": "2026-04-06",
+   "status": "done",
+   "municipal_expenditures": 39088502,
+   "total_tax_needs": 62253369,
+   "note": "Estimated rate increase $1.30 per $1,000 (8.63%), before valuation was set.",
+   "source": "mayor_message"
+  },
+  {
+   "key": "finance_committee",
+   "label": "Finance Committee review",
+   "date": "2026-04-15",
+   "status": "done",
+   "municipal_expenditures": 39047977,
+   "note": "Four review meetings, April 6-15. Changes included moving 100% of the two School Resource Officers' pay and benefits to the City budget.",
+   "source": "council_apr27_packet",
+   "page": 62
+  },
+  {
+   "key": "first_reading",
+   "label": "Council first reading",
+   "date": "2026-04-27",
+   "status": "done",
+   "municipal_expenditures": 39021807,
+   "net_to_raise": 61666487,
+   "vote": "5-1",
+   "note": "Amended by $26,170: the Community Center bus lease was no longer needed after the Council voted to buy the bus outright (Order 2026-44).",
+   "source": "council_apr27_video"
+  },
+  {
+   "key": "adoption",
+   "label": "Council adoption (second reading)",
+   "date": "2026-05-04",
+   "status": "done",
+   "vote": "6-0",
+   "source": "council_may4_packet"
+  },
+  {
+   "key": "referendum",
+   "label": "School budget referendum",
+   "date": "2026-06-09",
+   "status": "done",
+   "yes": 3175,
+   "no": 1386,
+   "blank": 82,
+   "source": "referendum_results"
+  },
+  {
+   "key": "rate",
+   "label": "Valuation and tax rate set",
+   "date": "2026-07-13",
+   "status": "done",
+   "total_tax_needs": 62242942,
+   "rate_total": 16.1,
+   "note": "Final amounts include the overlay and the final County and TIF figures, so they differ slightly from the amounts the Council adopted in May.",
+   "source": "tax_summary"
+  }
+ ],
+ "school": {
+  "source": "council_apr27_packet",
+  "presentation_source": "school_presentation",
+  "FY2027_cost_centers": {
+   "Regular Education": 21576091.62,
+   "Special Education": 10633908.71,
+   "Career and Technical Education": 3433294.98,
+   "Other Instruction": 847790.41,
+   "Student and Staff Support": 4600998.09,
+   "System Administration": 2034810.2,
+   "School Administration": 2430076.55,
+   "Transportation and Buses": 2705330.37,
+   "Facilities and Maintenance": 4836685.98,
+   "Debt Service and other Commitments": 4114039.09,
+   "All Other Expenditures": 0.0
+  },
+  "FY2027_cost_centers_total": 57213026.0,
+  "timeline": [
+   {
+    "label": "Initial requests to Superintendent (January)",
+    "amount": 60598269.0
+   },
+   {
+    "label": "Budget presented to School Finance Committee (March 4)",
+    "amount": 58622146.34
+   },
+   {
+    "label": "Adopted by School Committee (April 8 and 13)",
+    "amount": 57349321.39
+   },
+   {
+    "label": "After School Resource Officer cost moved to City (Council, May 4)",
+    "amount": 57213026.0
+   }
+  ],
+  "facts": [
+   {
+    "text": "Salary and benefit increase across 506 school employees: +$2,024,205. The slide lists collective bargaining (union) agreements beside this figure.",
+    "source": "school_presentation",
+    "page": 15
+   },
+   {
+    "text": "Ten positions moved from federal grants (ESEA, IDEA) to the local budget: $585,806 + $820,719.",
+    "source": "school_presentation",
+    "page": 18
+   },
+   {
+    "text": "State education aid (EPS) rose $2,399,287, to $22,797,461.",
+    "source": "school_presentation",
+    "page": 26
+   }
+  ],
+  "page": 69
+ },
+ "causes": [
+  {
+   "label": "Wages",
+   "amount": 1277040.0
+  },
+  {
+   "label": "Benefits (health, pension, payroll taxes)",
+   "amount": 849326.0
+  },
+  {
+   "label": "Everything else",
+   "amount": 178337.0
+  },
+  {
+   "label": "Energy and fuel",
+   "amount": 96362.0
+  },
+  {
+   "label": "Debt payments",
+   "amount": -2565.0
+  }
+ ],
+ "causes_basis": "Mayor's proposed City spending vs. FY2026 budget, from budget-binder line items",
+ "departments": [
+  {
+   "name": "Assessing",
+   "cur": 241212.0,
+   "next": 241386.0,
+   "request": 253386.0,
+   "change": 174.0,
+   "pct": 0.1,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 0.0
+    },
+    {
+     "fy": 2023,
+     "budget": 0.0,
+     "actual": 47811.0
+    },
+    {
+     "fy": 2024,
+     "budget": 233811.0,
+     "actual": 196986.0
+    },
+    {
+     "fy": 2025,
+     "budget": 262712.0,
+     "actual": 238150.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Consultants",
+     "cur": 24000.0,
+     "next": 12000.0,
+     "change": -12000.0,
+     "request": 24000.0,
+     "why": "Outside Consultant fees, & Temporary Personal Property Appraiser. Used in spring of each year. Mayor's Adjustment FY 27: Reduce to $12,000",
+     "page": "55",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=55"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 206812.0,
+     "next": 218586.0,
+     "change": 11774.0,
+     "request": 218586.0,
+     "why": "1 Tax Assessor, 1 Assessing Technician, 0.5 Code & Assessing Specialist",
+     "page": "55",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=55"
+    }
+   ],
+   "first_page": 55,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=55"
+  },
+  {
+   "name": "Athletic Facilities",
+   "cur": 338338.0,
+   "next": 359847.0,
+   "request": 359847.0,
+   "change": 21509.0,
+   "pct": 6.4,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 242925.0
+    },
+    {
+     "fy": 2023,
+     "budget": 301829.0,
+     "actual": 257989.0
+    },
+    {
+     "fy": 2024,
+     "budget": 332155.0,
+     "actual": 310953.0
+    },
+    {
+     "fy": 2025,
+     "budget": 369745.0,
+     "actual": 335271.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Landscaping/Agri Supplies",
+     "cur": 44500.0,
+     "next": 62250.0,
+     "change": 17750.0,
+     "request": 62250.0,
+     "why": "Landscaping and agricultural products, supplies, and services used to maintain School Department and Municipal fields, including synthetic fertilizer, seed, sand, and baseball/softball infield material. This also includes supplies for the Dog Park, such as waste bags, as well as salt and sand required for winter maintenance. Increase is 50/50 cost share with the school for playground repairs and replenishment of playground chips. FY 27 - $17,750.",
+     "page": "179",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=179"
+    }
+   ],
+   "first_page": 179,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=179"
+  },
+  {
+   "name": "Buildings",
+   "cur": 1873705.0,
+   "next": 1922225.0,
+   "request": 1942225.0,
+   "change": 48520.0,
+   "pct": 2.6,
+   "transfer_group": false,
+   "doc_note": "The FY2026 final budget lists $1,873,705; the FY2027 budget binder lists $1,853,671 for FY2026. We use the final adopted figure.",
+   "cur_url": "https://www.westbrookmaine.gov/Archive.aspx?AMID=37",
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 1014213.0
+    },
+    {
+     "fy": 2023,
+     "budget": 1080117.0,
+     "actual": 1334577.0
+    },
+    {
+     "fy": 2024,
+     "budget": 1368231.0,
+     "actual": 1202428.0
+    },
+    {
+     "fy": 2025,
+     "budget": 1852059.0,
+     "actual": 1712939.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Building Service Agreements",
+     "cur": 114400.0,
+     "next": 165000.0,
+     "change": 50600.0,
+     "request": 165000.0,
+     "why": "Security Service $110,400 Snow Removal $40,000 Alarm Service $2,000 Elevator Service $2,000",
+     "page": "150",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=150"
+    },
+    {
+     "line": "Building Improvements",
+     "cur": 41037.0,
+     "next": 0.0,
+     "change": -41037.0,
+     "request": 0.0,
+     "why": "",
+     "page": "150",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=150"
+    },
+    {
+     "line": "Electricity",
+     "cur": 15966.0,
+     "next": 36000.0,
+     "change": 20034.0,
+     "request": 36000.0,
+     "why": "Power for library as well as heat for the historic section.",
+     "page": "145",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=145"
+    },
+    {
+     "line": "Cleaning Services",
+     "cur": 362208.0,
+     "next": 342208.0,
+     "change": -20000.0,
+     "request": 362208.0,
+     "why": "Services contracted with outside vendor for Custodial. Mayor's Adjustment FY 27: Reduce by $20,000.",
+     "page": "147",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=147"
+    },
+    {
+     "line": "Building Service Agreements",
+     "cur": 150000.0,
+     "next": 160000.0,
+     "change": 10000.0,
+     "request": 160000.0,
+     "why": "Service contracts for all City buildings - HVAC, Pest Control, Sprinklers, Plumbing, Electrical, Security, Elevator, etc. Increase is due to vendor increases.",
+     "page": "147",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=147"
+    },
+    {
+     "line": "Electricity",
+     "cur": 21000.0,
+     "next": 30000.0,
+     "change": 9000.0,
+     "request": 30000.0,
+     "why": "Electricity use for City Hall. This also includes the majority of heating expense with the new heat pump HVAC system.",
+     "page": "135",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=135"
+    }
+   ],
+   "first_page": 135,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=135"
+  },
+  {
+   "name": "Cemeteries",
+   "cur": 84850.0,
+   "next": 82100.0,
+   "request": 82100.0,
+   "change": -2750.0,
+   "pct": -3.2,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 52839.0
+    },
+    {
+     "fy": 2023,
+     "budget": 84350.0,
+     "actual": 76481.0
+    },
+    {
+     "fy": 2024,
+     "budget": 86350.0,
+     "actual": 70318.0
+    },
+    {
+     "fy": 2025,
+     "budget": 84850.0,
+     "actual": 73885.0
+    }
+   ],
+   "lines": [],
+   "first_page": 131,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=131"
+  },
+  {
+   "name": "Children's Programming",
+   "cur": 542988.0,
+   "next": 545138.0,
+   "request": 545138.0,
+   "change": 2150.0,
+   "pct": 0.4,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 325186.0
+    },
+    {
+     "fy": 2023,
+     "budget": 402877.0,
+     "actual": 399485.0
+    },
+    {
+     "fy": 2024,
+     "budget": 403994.0,
+     "actual": 427776.0
+    },
+    {
+     "fy": 2025,
+     "budget": 532139.0,
+     "actual": 451365.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Miscellaneous Expenditures",
+     "cur": 18000.0,
+     "next": 24000.0,
+     "change": 6000.0,
+     "request": 24000.0,
+     "why": "Credit card processing fee of 3% for all community services credit card transactions includes Aquatics, Rentals, and Adult & Children's programs.",
+     "page": "172",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=172"
+    }
+   ],
+   "first_page": 172,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=172"
+  },
+  {
+   "name": "City Clerk",
+   "cur": 266274.0,
+   "next": 342479.0,
+   "request": 342479.0,
+   "change": 76205.0,
+   "pct": 28.6,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 156755.0
+    },
+    {
+     "fy": 2023,
+     "budget": 228930.0,
+     "actual": 195217.0
+    },
+    {
+     "fy": 2024,
+     "budget": 253440.0,
+     "actual": 271022.0
+    },
+    {
+     "fy": 2025,
+     "budget": 276197.0,
+     "actual": 261984.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 167524.0,
+     "next": 252429.0,
+     "change": 84905.0,
+     "request": 252429.0,
+     "why": "1 City Clerk, 1 Deputy City Clerk and 1 Assistant Clerk/License Admin. FY27 includes the funding for the filled Deputy Clerk position.",
+     "page": "46",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=46"
+    },
+    {
+     "line": "Equipment",
+     "cur": 20000.0,
+     "next": 10000.0,
+     "change": -10000.0,
+     "request": 10000.0,
+     "why": "Rental of (1) ballot tabulator from State under reduced pricing schedule, rental of (3) ballot tabulators directly from ES&S, rental of accessible ramp for gym access, rental of light tower for November election. FY 27 - Decrease budget line $10,000. $800 transferred to Dues & Memberships to cover Adobe Pro subscriptions and National Association of Parliamentarians, and new rental agreement with election vendor secured.",
+     "page": "46",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=46"
+    }
+   ],
+   "first_page": 46,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=46"
+  },
+  {
+   "name": "Community Services",
+   "cur": 388466.0,
+   "next": 423105.0,
+   "request": 423105.0,
+   "change": 34639.0,
+   "pct": 8.9,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 306636.0
+    },
+    {
+     "fy": 2023,
+     "budget": 342034.0,
+     "actual": 420520.0
+    },
+    {
+     "fy": 2025,
+     "budget": 362989.0,
+     "actual": 382939.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Equipment & Vehicle Lease",
+     "cur": 0.0,
+     "next": 26170.0,
+     "change": 26170.0,
+     "request": 26170.0,
+     "why": "Bus 5 year lease",
+     "page": "165",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=165"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 280466.0,
+     "next": 291325.0,
+     "change": 10859.0,
+     "request": 291325.0,
+     "why": "1 Director, 1 Deputy Director, 1 Building Supervisor and 1 Receptionist",
+     "page": "165",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=165"
+    }
+   ],
+   "first_page": 165,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=165"
+  },
+  {
+   "name": "Debt Service, County Taxes & Transfers",
+   "cur": 42634199.0,
+   "next": 46257342.0,
+   "request": 47013822.0,
+   "change": 3623143.0,
+   "pct": 8.5,
+   "transfer_group": true,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 32189243.0
+    },
+    {
+     "fy": 2023,
+     "budget": 31804531.0,
+     "actual": 34302647.0
+    },
+    {
+     "fy": 2024,
+     "budget": 35599806.0,
+     "actual": 37126591.0
+    },
+    {
+     "fy": 2025,
+     "budget": 40641421.0,
+     "actual": 42900961.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Transfer to Adult Ed (WSD)",
+     "cur": 32493984.0,
+     "next": 35404516.0,
+     "change": 2910532.0,
+     "request": 36160996.0,
+     "why": "School amount as of 4/2/26.",
+     "page": "190",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+    },
+    {
+     "line": "Transfer to Tax Increment Dist",
+     "cur": 6785598.0,
+     "next": 7235128.0,
+     "change": 449530.0,
+     "request": 7235128.0,
+     "why": "Conservative FY27 estimate based on information currently available to the Assessor.",
+     "page": "190",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+    },
+    {
+     "line": "Assessed Taxes",
+     "cur": 2148200.0,
+     "next": 2413846.0,
+     "change": 265646.0,
+     "request": 2413846.0,
+     "why": "Westbrook's FY27 County Tax assessment is $2,260,117, an increase of 13.3%. In addition, the County converted from a Calendar Year to Fiscal Year in FY24, and the City chose to pay the shift differential over 5 years instead of in one lump sum. That annual payment is $153,729, for a grand total in FY27 of $2,413,846.",
+     "page": "190",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+    },
+    {
+     "line": "Debt - Principal",
+     "cur": 920448.0,
+     "next": 880448.0,
+     "change": -40000.0,
+     "request": 880448.0,
+     "why": "Per the Bond Schedule: Debt Service Principal for General Fund $880,448",
+     "page": "190",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+    },
+    {
+     "line": "Debt - Interest",
+     "cur": 285969.0,
+     "next": 323404.0,
+     "change": 37435.0,
+     "request": 323404.0,
+     "why": "Per the Bond Schedule: Debt Service Interest for General Fund $323,404",
+     "page": "190",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+    }
+   ],
+   "first_page": 190,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+  },
+  {
+   "name": "Dispatch",
+   "cur": 856837.0,
+   "next": 921213.0,
+   "request": 921213.0,
+   "change": 64376.0,
+   "pct": 7.5,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 697263.0
+    },
+    {
+     "fy": 2023,
+     "budget": 799873.0,
+     "actual": 761339.0
+    },
+    {
+     "fy": 2024,
+     "budget": 805408.0,
+     "actual": 728260.0
+    },
+    {
+     "fy": 2025,
+     "budget": 791008.0,
+     "actual": 785872.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Per Diem Dispatch",
+     "cur": 17000.0,
+     "next": 90000.0,
+     "change": 73000.0,
+     "request": 90000.0,
+     "why": "This line covers the pay for per diem dispatchers.",
+     "page": "91",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=91"
+    },
+    {
+     "line": "Salaries - Overtime",
+     "cur": 114000.0,
+     "next": 80000.0,
+     "change": -34000.0,
+     "request": 80000.0,
+     "why": "This line supports the contractually obligated overtime pay costs associated with shift vacancies due to discretionary and non-discretionary leave. A 20% increase over current fiscal year was factored; consistent with the most recent executed CBA.",
+     "page": "91",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=91"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 697312.0,
+     "next": 722313.0,
+     "change": 25001.0,
+     "request": 722313.0,
+     "why": "9 Certified Dispatchers, 1 Dispatch Supervisor, 0.5 Director of Communications/IT",
+     "page": "91",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=91"
+    }
+   ],
+   "first_page": 91,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=91"
+  },
+  {
+   "name": "Economic Development",
+   "cur": 676848.0,
+   "next": 674572.0,
+   "request": 674572.0,
+   "change": -2276.0,
+   "pct": -0.3,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 372913.0
+    },
+    {
+     "fy": 2023,
+     "budget": 540938.0,
+     "actual": 555809.0
+    },
+    {
+     "fy": 2024,
+     "budget": 534944.0,
+     "actual": 556719.0
+    },
+    {
+     "fy": 2025,
+     "budget": 677074.0,
+     "actual": 609926.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 449098.0,
+     "next": 462572.0,
+     "change": 13474.0,
+     "request": 462572.0,
+     "why": "1 Director, 1 Economic Development Specialist, 1 Project Manager, 1 Digital Creative Services Administrator, 0.25 City Administrator and 0.5 Administrative Assistant",
+     "page": "37",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+    },
+    {
+     "line": "Consultants",
+     "cur": 20000.0,
+     "next": 10000.0,
+     "change": -10000.0,
+     "request": 10000.0,
+     "why": "These funds are for miscellaneous Consulting fees: i.e. non-brownfields eligible work.",
+     "page": "37",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+    },
+    {
+     "line": "Dues & Fees",
+     "cur": 61750.0,
+     "next": 68500.0,
+     "change": 6750.0,
+     "request": 68500.0,
+     "why": "$65,000.00 Discover Downtown Westbrook $900.00 Vimeo $750.00 Maine Development Foundation $850.00 Adobe Subscription (Robyn, Barry, Mo, Chance) $550.00 IEDC Annual Membership $300.00 MEREDA Annual Membership $150.00 EDCM Annual Membership",
+     "page": "37",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+    },
+    {
+     "line": "Advertising",
+     "cur": 60000.0,
+     "next": 54500.0,
+     "change": -5500.0,
+     "request": 54500.0,
+     "why": "$15,000.00 TV Campaign (3-4) $12,500.00 Promo Items $8,000.00 Print Ads (2-3 Maine Biz) $7,500.00 BluDot $4,000.00 Booth Exhibit Redesign $1,000.00 Digital Ad Campaigns $3,300.00 GoBo (5-6) $2,000.00 Citizen Engagement $1,200.00 MEREDA Exhibit",
+     "page": "37",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+    },
+    {
+     "line": "Salaries -Temp Employees",
+     "cur": 20000.0,
+     "next": 15000.0,
+     "change": -5000.0,
+     "request": 15000.0,
+     "why": "Funds to be used for the downtown Clean Team, per diem employees, and interns. Clean Team is an affordable, necessary investment that complements Public Services keeping our downtown clean of trash and debris daily and assisting with clean up after public events.",
+     "page": "37",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+    }
+   ],
+   "first_page": 37,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=37"
+  },
+  {
+   "name": "Employee Benefits",
+   "cur": 6825866.0,
+   "next": 7675192.0,
+   "request": 7623756.0,
+   "change": 849326.0,
+   "pct": 12.4,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 4720884.0
+    },
+    {
+     "fy": 2023,
+     "budget": 5341819.0,
+     "actual": 5178607.0
+    },
+    {
+     "fy": 2024,
+     "budget": 5748003.0,
+     "actual": 5600373.0
+    },
+    {
+     "fy": 2025,
+     "budget": 6127221.0,
+     "actual": 6190092.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Health Insurance",
+     "cur": 3576176.0,
+     "next": 4027940.0,
+     "change": 451764.0,
+     "request": 3989900.0,
+     "why": "Funding for the City\u2019s contribution to employee health insurance, covering 88% of the total premium. It reflects a projected 9% increase in premiums, effective January 1, 2027. The 9% increase follows an 7.2% rise in premiums for the current year, driven by claims experience and the loss ratio. Mayor's Adjustment FY 27 for additional Firefighter & Public Services Operations Supervisor.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    },
+    {
+     "line": "MPERS",
+     "cur": 1704312.0,
+     "next": 1831038.0,
+     "change": 126726.0,
+     "request": 1825732.0,
+     "why": "Funding for contributions to the MainePERS Pension Plan (Defined Benefit Plan). The contribution rates for the upcoming year are as follows: Police: No change, the employer contribution is 14.1% of gross earnings. Fire and Dispatch: No change, the employer contribution is 13.2% of gross earnings. All Other Employees: No change, the employer contribution is 10.2% of gross earnings. Mayor's Adjustment FY 27 for additional Firefighter & Public Services Operations Supervisor.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    },
+    {
+     "line": "Social Security/Medicare",
+     "cur": 763514.0,
+     "next": 869255.0,
+     "change": 105741.0,
+     "request": 864700.0,
+     "why": "Funding for Social Security and Medicare taxes. The Social Security tax rate is 6.2%, and the Medicare tax rate is 1.45%. Please note that Firefighters and Police Officers are exempt from paying Social Security taxes, but they are still subject to the Medicare tax. Mayor's Adjustment FY 27 for additional Firefighter & Public Services Operations Supervisor.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    },
+    {
+     "line": "Separation Pay",
+     "cur": 100000.0,
+     "next": 200000.0,
+     "change": 100000.0,
+     "request": 200000.0,
+     "why": "Funding for payments made to employees who have left employment through termination, retirement, or under a separation agreement. These payouts cover employees with significant accrued vacation or sick leave balances, as specified in their collective bargaining agreements or HR policies. This allocation ensures that these payouts are coded separately to avoid any impact on the department's operating budget.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    },
+    {
+     "line": "HRA Contribution",
+     "cur": 100000.0,
+     "next": 138550.0,
+     "change": 38550.0,
+     "request": 137200.0,
+     "why": "Funding for the Health Reimbursement Account (HRA), which reimburses employees and dependents 75% of the out-of-pocket deductible and co-insurance expenses, up to a maximum of $1,500 for individual or $3,000 for families. Current utilization is approximately 30%. Mayor's Adjustment FY 27 for additional Firefighter & Public Services Operations Supervisor.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    },
+    {
+     "line": "Paid Family & Medical Leave",
+     "cur": 76085.0,
+     "next": 88325.0,
+     "change": 12240.0,
+     "request": 88325.0,
+     "why": "Funding for the Maine Paid Family and Medical Leave Program. Both employers and employees will contribute to a fund that provides eligible workers with up to 12 weeks of paid family and medical leave starting in 2026. The total premium for this program will not exceed 1% of wages, with the City contributing 0.5% and employees contributing the remaining 0.5%.",
+     "page": "66",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+    }
+   ],
+   "first_page": 66,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=66"
+  },
+  {
+   "name": "Finance",
+   "cur": 799489.0,
+   "next": 815390.0,
+   "request": 815390.0,
+   "change": 15901.0,
+   "pct": 2.0,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 918116.0
+    },
+    {
+     "fy": 2023,
+     "budget": 1020279.0,
+     "actual": 884613.0
+    },
+    {
+     "fy": 2024,
+     "budget": 740640.0,
+     "actual": 734458.0
+    },
+    {
+     "fy": 2025,
+     "budget": 785996.0,
+     "actual": 750210.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Auditor & Financial Advisor",
+     "cur": 41400.0,
+     "next": 47750.0,
+     "change": 6350.0,
+     "request": 47750.0,
+     "why": "Per FY24 RFP, annual auditing services $42,750 plus $3-5k for each major Federal Grant Program.",
+     "page": "50",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=50"
+    }
+   ],
+   "first_page": 50,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=50"
+  },
+  {
+   "name": "Fire and Rescue",
+   "cur": 4859861.0,
+   "next": 5404578.0,
+   "request": 5366078.0,
+   "change": 544717.0,
+   "pct": 11.2,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 3887699.0
+    },
+    {
+     "fy": 2023,
+     "budget": 3922319.0,
+     "actual": 4390746.0
+    },
+    {
+     "fy": 2024,
+     "budget": 4251488.0,
+     "actual": 4221234.0
+    },
+    {
+     "fy": 2025,
+     "budget": 4585953.0,
+     "actual": 4515728.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 3731669.0,
+     "next": 4214422.0,
+     "change": 482753.0,
+     "request": 4174422.0,
+     "why": "Salaries for FT staff. Contractual. Full Time Staff includes: 1- Fire Chief 1- Assistant Fire Chief 1- Deputy Chief of EMS and Training 0.5 Principal Financial Officer 0.5 Fire Inspector 4 - Fire Captains 4 - Fire Lieutenants 39* - Firefighter EMT/Paramedics *Mayor authorized temporary increase of staffing on 1/16/25 from 46 (4 Fire Captains, 4 Lieutenants, 38 FF EMT/Paramedics) to 48 in anticipation of two retirements. 1 qualified applicant was hired. Total number of FF EMT/Paramedics temporarily increased to 39, will return to authorized force of 38 upon anticipated retirement within workforce. Update - Mayor's Adjustment FY 27: Include funds for permanent increase of 1 additional FF EMT/Paramedic position. Total authorized force is now 39 FF EMT/Paramedics.",
+     "page": "95",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"
+    },
+    {
+     "line": "Other Rented Equipment",
+     "cur": 45443.0,
+     "next": 0.0,
+     "change": -45443.0,
+     "request": 0.0,
+     "why": "This program ended in FY 26",
+     "page": "96",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=96"
+    },
+    {
+     "line": "Salaries - Overtime",
+     "cur": 250000.0,
+     "next": 285000.0,
+     "change": 35000.0,
+     "request": 285000.0,
+     "why": "Due to the wage increase that was done in this last CBA, we were required to increase our overtime line accordingly. The department is required to pay overtime for any work that is outside the normal working hours. Additionally, we provide 40 hours of overtime pay to employees to maintain their training and EMS license. Two vacancies in FY 26 influenced OT actuals. Positions now filled.",
+     "page": "95",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"
+    },
+    {
+     "line": "Salaries - Call Fire",
+     "cur": 30000.0,
+     "next": 17920.0,
+     "change": -12080.0,
+     "request": 17920.0,
+     "why": "Covers salaries for paid on-call Fire Police personnel, including training. This line can fluctuate due to changes in staffing levels and the associate training needs.",
+     "page": "95",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"
+    },
+    {
+     "line": "Other Equipment",
+     "cur": 23000.0,
+     "next": 35000.0,
+     "change": 12000.0,
+     "request": 35000.0,
+     "why": "This line covers the cost of new and replacement training equipment, Ipads and cases for our mobile data terminals, fire hose replacement and technical rescue equipment (Hazmat, water rescue and rope rescue). Fire Hose small diameter- $9,000 Fire Hose Large Diameter (moved from CIP to Annual Operating Budget)-$11,000 IPads and Cases-$5,000 Technical Rescue -$5,000",
+     "page": "97",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=97"
+    },
+    {
+     "line": "Hydrant Fees",
+     "cur": 183302.0,
+     "next": 195125.0,
+     "change": 11823.0,
+     "request": 195125.0,
+     "why": "This line covers the rental and service agreement for all public fire hydrants. Each time a hydrant is added to a development, and the street for the development becomes a public street, so do the fire hydrants resulting in additional costs for the fire department. We have seen the actual cost approximately $4,000 higher that the estimate that we receive from the Portland Water District. In order to account for this overage each year, $4,000 has been added to this line in addition to the 5% increase estimate",
+     "page": "95",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"
+    }
+   ],
+   "first_page": 95,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=95"
+  },
+  {
+   "name": "Fleet",
+   "cur": 847697.0,
+   "next": 911708.0,
+   "request": 911708.0,
+   "change": 64011.0,
+   "pct": 7.6,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 645770.0
+    },
+    {
+     "fy": 2023,
+     "budget": 764119.0,
+     "actual": 702802.0
+    },
+    {
+     "fy": 2024,
+     "budget": 814327.0,
+     "actual": 676068.0
+    },
+    {
+     "fy": 2025,
+     "budget": 825429.0,
+     "actual": 848654.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Fuel, Diesel",
+     "cur": 84500.0,
+     "next": 123500.0,
+     "change": 39000.0,
+     "request": 123500.0,
+     "why": "Diesel fuel for Public Services 26,000 gal at $4.75/gal.",
+     "page": "127",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+    },
+    {
+     "line": "Construction Supplies",
+     "cur": 28000.0,
+     "next": 40000.0,
+     "change": 12000.0,
+     "request": 40000.0,
+     "why": "Steel cutting edges for snow plow. Brooms for street sweeping. Increase due to higher supply costs.",
+     "page": "127",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+    },
+    {
+     "line": "Salaries - Overtime",
+     "cur": 55000.0,
+     "next": 65000.0,
+     "change": 10000.0,
+     "request": 65000.0,
+     "why": "Overtime for equipment maintenance staff. This includes being on duty during plow events. Increase is due to hourly salary increases and historic trends.",
+     "page": "127",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+    },
+    {
+     "line": "Repairs & Maintenance",
+     "cur": 140000.0,
+     "next": 130000.0,
+     "change": -10000.0,
+     "request": 130000.0,
+     "why": "Outsourced repair for Public Services equipment, body and paint maintenance, springs, major engine and transmission repairs.",
+     "page": "127",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+    },
+    {
+     "line": "Fuel, Gas",
+     "cur": 41325.0,
+     "next": 47125.0,
+     "change": 5800.0,
+     "request": 47125.0,
+     "why": "14,500 gallons for Public Services Department at $3.25/gallon. Note the School Dept. fuel usage is credited/paid by them.",
+     "page": "127",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+    }
+   ],
+   "first_page": 127,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=127"
+  },
+  {
+   "name": "General Assistance",
+   "cur": 578421.0,
+   "next": 506957.0,
+   "request": 506957.0,
+   "change": -71464.0,
+   "pct": -12.4,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 491150.0
+    },
+    {
+     "fy": 2023,
+     "budget": 526967.0,
+     "actual": 582678.0
+    },
+    {
+     "fy": 2024,
+     "budget": 539571.0,
+     "actual": 893229.0
+    },
+    {
+     "fy": 2025,
+     "budget": 978755.0,
+     "actual": 475473.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "GA Rent",
+     "cur": 350000.0,
+     "next": 300000.0,
+     "change": -50000.0,
+     "request": 300000.0,
+     "why": "Rental Assistance for permanent housing",
+     "page": "156",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=156"
+    },
+    {
+     "line": "GA Shelter",
+     "cur": 10000.0,
+     "next": 0.0,
+     "change": -10000.0,
+     "request": 0.0,
+     "why": "Emergency assistance for temporary housing",
+     "page": "156",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=156"
+    },
+    {
+     "line": "GA Food",
+     "cur": 20000.0,
+     "next": 10000.0,
+     "change": -10000.0,
+     "request": 10000.0,
+     "why": "Food vouchers",
+     "page": "156",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=156"
+    },
+    {
+     "line": "GA Non Food Items",
+     "cur": 16000.0,
+     "next": 10000.0,
+     "change": -6000.0,
+     "request": 10000.0,
+     "why": "Hygiene products, cleaning supplies, laundry detergent, etc.",
+     "page": "156",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=156"
+    }
+   ],
+   "first_page": 156,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=156"
+  },
+  {
+   "name": "Human Resources",
+   "cur": 310854.0,
+   "next": 326844.0,
+   "request": 326844.0,
+   "change": 15990.0,
+   "pct": 5.1,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 213632.0
+    },
+    {
+     "fy": 2023,
+     "budget": 263037.0,
+     "actual": 286647.0
+    },
+    {
+     "fy": 2024,
+     "budget": 300293.0,
+     "actual": 276680.0
+    },
+    {
+     "fy": 2025,
+     "budget": 293509.0,
+     "actual": 286277.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 276999.0,
+     "next": 288994.0,
+     "change": 11995.0,
+     "request": 288994.0,
+     "why": "1 Director, 1 Deputy Director and 1 HR Generalist",
+     "page": "61",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=61"
+    },
+    {
+     "line": "Contractual Services",
+     "cur": 4000.0,
+     "next": 10000.0,
+     "change": 6000.0,
+     "request": 10000.0,
+     "why": "Funding for consultant services to review and evaluate the non-union compensation pay plan. This investment will ensure a fair and transparent pay structure by aligning policies with industry best practices.",
+     "page": "61",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=61"
+    }
+   ],
+   "first_page": 61,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=61"
+  },
+  {
+   "name": "IT",
+   "cur": 960684.0,
+   "next": 1029943.0,
+   "request": 1029943.0,
+   "change": 69259.0,
+   "pct": 7.2,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 603521.0
+    },
+    {
+     "fy": 2023,
+     "budget": 740819.0,
+     "actual": 654940.0
+    },
+    {
+     "fy": 2024,
+     "budget": 768469.0,
+     "actual": 765372.0
+    },
+    {
+     "fy": 2025,
+     "budget": 885538.0,
+     "actual": 876896.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "IT Repairs & Maintenance - Sof",
+     "cur": 502925.0,
+     "next": 583862.0,
+     "change": 80937.0,
+     "request": 583862.0,
+     "why": "This line covers all ongoing software and hardware support for the City's entire IT infrastructure. This includes firewalls, ant-virus, and fiber connectivity well.",
+     "page": "58",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=58"
+    },
+    {
+     "line": "Capital Technology Hardware",
+     "cur": 57000.0,
+     "next": 45500.0,
+     "change": -11500.0,
+     "request": 45500.0,
+     "why": "This line funds replacement of aged out and unusable IT hardware for the entire City. This year's focus will be as follows... Replacement Laptops Replacement Desktops Replacement ToughBooks Enterprise Licensing for Host Servers and Virtual",
+     "page": "58",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=58"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 136429.0,
+     "next": 142581.0,
+     "change": 6152.0,
+     "request": 142581.0,
+     "why": "This line covers salary for IT Specialist and 50% Director.",
+     "page": "58",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=58"
+    }
+   ],
+   "first_page": 58,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=58"
+  },
+  {
+   "name": "Legal and Risk Management",
+   "cur": 1275668.0,
+   "next": 1087532.0,
+   "request": 1082207.0,
+   "change": -188136.0,
+   "pct": -14.7,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 1052849.0
+    },
+    {
+     "fy": 2023,
+     "budget": 1103380.0,
+     "actual": 1151714.0
+    },
+    {
+     "fy": 2024,
+     "budget": 1254841.0,
+     "actual": 1154930.0
+    },
+    {
+     "fy": 2025,
+     "budget": 1358073.0,
+     "actual": 1103603.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Workers Compensation",
+     "cur": 645000.0,
+     "next": 397820.0,
+     "change": -247180.0,
+     "request": 392495.0,
+     "why": "Funding for Workers' Compensation premiums, which are calculated based on the total payroll and the risk classification of each department, with adjustments made for our experience modification (MOD) rating. This MOD rating reflects our claims history and directly impacts our premium rates. Additionally, we receive a 10% discount on our premiums through the Workers' Compensation Fund Safety Incentive Program, which rewards organizations for maintaining safe work environments and reducing the frequency of workplace injuries. Mayor's Adjustment FY 27 for additional Firefighter & Public Services Operations Supervisor.",
+     "page": "35",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"
+    },
+    {
+     "line": "Legal Services",
+     "cur": 168100.0,
+     "next": 202600.0,
+     "change": 34500.0,
+     "request": 202600.0,
+     "why": "",
+     "page": "35",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"
+    },
+    {
+     "line": "Insurance",
+     "cur": 412568.0,
+     "next": 437112.0,
+     "change": 24544.0,
+     "request": 437112.0,
+     "why": "Property, Crime & Inland",
+     "page": "35",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"
+    }
+   ],
+   "first_page": 35,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=35"
+  },
+  {
+   "name": "Library",
+   "cur": 627816.0,
+   "next": 671916.0,
+   "request": 671916.0,
+   "change": 44100.0,
+   "pct": 7.0,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 461746.0
+    },
+    {
+     "fy": 2023,
+     "budget": 576326.0,
+     "actual": 515357.0
+    },
+    {
+     "fy": 2024,
+     "budget": 578805.0,
+     "actual": 558273.0
+    },
+    {
+     "fy": 2025,
+     "budget": 610551.0,
+     "actual": 589677.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 482474.0,
+     "next": 526293.0,
+     "change": 43819.0,
+     "request": 526293.0,
+     "why": "1 Director, 1 Senior Librarian, 1 Librarian, 1 Administrative Assistant and 6 Part-time Library Assistants",
+     "page": "159,184",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=159"
+    }
+   ],
+   "first_page": 159,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=159"
+  },
+  {
+   "name": "Mayor",
+   "cur": 762495.0,
+   "next": 946432.0,
+   "request": 996432.0,
+   "change": 183937.0,
+   "pct": 24.1,
+   "transfer_group": false,
+   "doc_note": "The FY2026 final budget lists $762,495; the FY2027 budget binder lists $763,495 for FY2026. We use the final adopted figure.",
+   "cur_url": "https://www.westbrookmaine.gov/Archive.aspx?AMID=37",
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 466867.0
+    },
+    {
+     "fy": 2023,
+     "budget": 785238.0,
+     "actual": 602115.0
+    },
+    {
+     "fy": 2024,
+     "budget": 534803.0,
+     "actual": 519444.0
+    },
+    {
+     "fy": 2025,
+     "budget": 681142.0,
+     "actual": 667248.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Contingency",
+     "cur": 100000.0,
+     "next": 208000.0,
+     "change": 108000.0,
+     "request": 258000.0,
+     "why": "Appropriation for emergency and unplanned expenses. Includes General Unit wage adjustments, non-union wage adjustments. Mayor's Adjustment FY 27: Cut $50,000",
+     "page": "29",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=29"
+    },
+    {
+     "line": "Senior Property Tax Asst. Prog",
+     "cur": 130000.0,
+     "next": 160000.0,
+     "change": 30000.0,
+     "request": 160000.0,
+     "why": "Program provides homestead tax abatement. Eligibility: must be age 65+ and at least a 8-year Westbrook resident, either renter or property owner. Program will match State Property Tax Fairness Act credit in an amount of up to $1,000 annually. State expanded eligibility in FY 25. FY 23 - 76 applicants, 75 received refunds totaling $52,585 FY 24 - 92 applicants, 87 received refunds totaling $67,075 FY 25 - 189 applicants, 179 received refunds totaling $131,939 ($4,524 from 02173) FY 26 (as of 3/23/26) - 177 applicants, 168 received funds totaling $160,655",
+     "page": "29",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=29"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 270158.0,
+     "next": 293262.0,
+     "change": 23104.0,
+     "request": 293262.0,
+     "why": "0.75 City Administrator, 1 Assistant City Administrator, 0.5 Administrative Assistant",
+     "page": "28",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=28"
+    },
+    {
+     "line": "Dues & Fees",
+     "cur": 115600.0,
+     "next": 132600.0,
+     "change": 17000.0,
+     "request": 132600.0,
+     "why": "Maine Municipal Association, Animal Refuge League of Greater Portland, Greater Portland Council of Governments, ASCAP, Portland Regional Chamber of Commerce, Maine Development Foundation, BMI, International City/County Management Association, PACTS Unified Planning Work Program. Also includes: $4,500 to support Westbrook City Band $7,500 to support Westbrook Historical Society ($5,000 to offset rent & $2,500 donation)",
+     "page": "28",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=28"
+    }
+   ],
+   "first_page": 28,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=28"
+  },
+  {
+   "name": "Planning and Code Enforcement",
+   "cur": 617933.0,
+   "next": 698585.0,
+   "request": 711545.0,
+   "change": 80652.0,
+   "pct": 13.1,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 578730.0
+    },
+    {
+     "fy": 2023,
+     "budget": 578026.0,
+     "actual": 549242.0
+    },
+    {
+     "fy": 2024,
+     "budget": 593371.0,
+     "actual": 562012.0
+    },
+    {
+     "fy": 2025,
+     "budget": 598433.0,
+     "actual": 562221.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Transfer to Reserve Funds",
+     "cur": 0.0,
+     "next": 71540.0,
+     "change": 71540.0,
+     "request": 71540.0,
+     "why": "Transfer to Comp Plan reserve",
+     "page": "73",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=73"
+    },
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 479963.0,
+     "next": 497169.0,
+     "change": 17206.0,
+     "request": 497169.0,
+     "why": "1 Director of Planning & Code, 1 Senior Planner, 1 Master Code Enforcement Officer, 1 Asst Code Enforcement Officer, 1 Office Specialist, and 50% of 1 Code & Assessing Specialist",
+     "page": "72",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=72"
+    },
+    {
+     "line": "Salaries -Temp Employees",
+     "cur": 24960.0,
+     "next": 12000.0,
+     "change": -12960.0,
+     "request": 24960.0,
+     "why": "Part time Code Enforcement Officer due to surge in housing permits Mayor's Adjustment FY 27: Reduce to $12,000",
+     "page": "72",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=72"
+    }
+   ],
+   "first_page": 72,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=72"
+  },
+  {
+   "name": "Police",
+   "cur": 5317822.0,
+   "next": 5678532.0,
+   "request": 5688532.0,
+   "change": 360710.0,
+   "pct": 6.8,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 3773284.0
+    },
+    {
+     "fy": 2023,
+     "budget": 4039911.0,
+     "actual": 4296651.0
+    },
+    {
+     "fy": 2024,
+     "budget": 4558579.0,
+     "actual": 4571248.0
+    },
+    {
+     "fy": 2025,
+     "budget": 4882976.0,
+     "actual": 4940499.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 4382053.0,
+     "next": 4633767.0,
+     "change": 251714.0,
+     "request": 4633767.0,
+     "why": "Salaries Regular FT/PT line is comprised of the following positions: 1 Chief 2 Captains 1 Detective Sergeant 1 Training and Professional Standards Sergeant 6 Patrol Sergeants 5 Patrol Corporals 18 Patrol Officers 3 Detectives 2 SROs 1 Traffic Officer 1 Court Officer 1 FBI Safe Streets Task Force Officer 1 Evidence Technician 1 Domestic Violence Investigator 1 PACO (34%) Civilians 1 Records Administrator 1 Principal Financial Officer (50%) 1 Community Policing Coordinator 1 Mental Health Liaison 1 Recovery Liaison 1 Police Vehicle Technician Staff covered under another line: 1 MDEA (covered by the state) 2 Patrol Officers (COPS grant)",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    },
+    {
+     "line": "Salaries - Overtime",
+     "cur": 346500.0,
+     "next": 385000.0,
+     "change": 38500.0,
+     "request": 385000.0,
+     "why": "Back fill expenses related to time off for vacation, holidays, sick, vacancies, and training. Additional expenses related to special investigations, community events, hold overs, call backs, criminal investigations, and comp cash ins.",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    },
+    {
+     "line": "Sal - Holiday OT",
+     "cur": 90000.0,
+     "next": 115000.0,
+     "change": 25000.0,
+     "request": 115000.0,
+     "why": "Contractual expenses for additional pay related to employees working holidays. Pay rates have gone up significantly with the new contract. The estimated cost is approx. $9600.00 per month.",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    },
+    {
+     "line": "Unused Comp Absences",
+     "cur": 100000.0,
+     "next": 115000.0,
+     "change": 15000.0,
+     "request": 125000.0,
+     "why": "Contractual vacation and sick cash outs. The increase in this line is due to COLA and other stipend increases through CBA. This line has over expended for 4 straight years and contractual pay raises will have an impact on this line in FY27. Mayor's Adjustment FY 27: Cut $10,000",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    },
+    {
+     "line": "Professional EE TrainingTravel",
+     "cur": 68000.0,
+     "next": 80000.0,
+     "change": 12000.0,
+     "request": 80000.0,
+     "why": "Training: Supports annual state-mandated in-service training and elective training for all sworn officers. DOL mandated requirements, Dirigo Safety LLC online training memberships (54 for sworn and non-sworn staff); recertification costs to include DRE, Intox Op, EVOC, Accident reconstruction, Spike Mat, Taser, Canine officers, Pepper ball etc. Professional development and instructor training. In-house training related to community resources, policy review/understanding, officer safety, and internal PD status updates. New officer training at the Maine Criminal Justice Academy for 18 weeks = $4,000/officer. Anticipate sending 2 to 3 officers to BLETP during FY '26 Additional training to note: Firearms instructor, specialized positions & use of equipment, Evidence Tech, and Leadership. Supports Maine Law Enforcement Accreditation Certification for the agency. Also includes employee wellness training/programs. Implicit Bias de-escalation-Duty to intervene training/refresher training. Recovery Liaison and MH Liaisons: $100 per month for clinician supervision to maintain credentials. Ammunition for annual rifle/pistol quals, Taser, Less lethal, etc. Ammo for regional ESU members. Travel: Travel expenses and meals for training, Maine Criminal Justice Academy, professional development conferences, court, trans pass for travel, car rentals, parking fees, and employee reimbursement for mileage. Need to provide training to specialty positions for State Accreditation. Detectives, drug investigators, firearms instructors, evidence technician, accident reconstructionist, etc. Occasionally, specialty training and conferences connected to these positions are not held locally, requiring officers to travel throughout New England and beyond to obtain and maintain the training and certifications needed for the Department to operate effectively. Reimbursement to area agencies for hiring certified officers with less than 5 years experience. Up to $48k per officer.",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    },
+    {
+     "line": "Vehicle Repairs",
+     "cur": 45000.0,
+     "next": 55000.0,
+     "change": 10000.0,
+     "request": 55000.0,
+     "why": "All fleet supplies, parts, and outside labor not related to accidents. Trans pass fees for fleet. Patrol vehicles sustain significant wear and tear, given 24/7 use. Inflation continues to drive up costs throughout the automotive industry. Parts and repairs cost more and take longer to obtain. With a fleet of over 30 vehicles, it is critical to maintain the fleet with a realistic budget. Pays for contractual tool purchase and clothing allowance for vehicle tech.",
+     "page": "79",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+    }
+   ],
+   "first_page": 79,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=79"
+  },
+  {
+   "name": "Pool",
+   "cur": 202307.0,
+   "next": 208107.0,
+   "request": 208107.0,
+   "change": 5800.0,
+   "pct": 2.9,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 124211.0
+    },
+    {
+     "fy": 2023,
+     "budget": 125951.0,
+     "actual": 149469.0
+    },
+    {
+     "fy": 2024,
+     "budget": 149903.0,
+     "actual": 185798.0
+    },
+    {
+     "fy": 2025,
+     "budget": 183614.0,
+     "actual": 187346.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries -Temp Employees",
+     "cur": 110000.0,
+     "next": 115000.0,
+     "change": 5000.0,
+     "request": 115000.0,
+     "why": "Lifeguards, Swim Lesson Instructors & Aquatics Fitness Instructor. Use of the Sling App for scheduling and time-tracking has improved efficiency and allowed for better management of staff hours.",
+     "page": "176",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=176"
+    }
+   ],
+   "first_page": 176,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=176"
+  },
+  {
+   "name": "Public Services Admin",
+   "cur": 351768.0,
+   "next": 354949.0,
+   "request": 354949.0,
+   "change": 3181.0,
+   "pct": 0.9,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 269563.0
+    },
+    {
+     "fy": 2023,
+     "budget": 288277.0,
+     "actual": 296654.0
+    },
+    {
+     "fy": 2024,
+     "budget": 307201.0,
+     "actual": 289838.0
+    },
+    {
+     "fy": 2025,
+     "budget": 337614.0,
+     "actual": 330420.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 283848.0,
+     "next": 292194.0,
+     "change": 8346.0,
+     "request": 292194.0,
+     "why": "1 Office Coordinator, 1 Public Services Manager, 0.75 Director of Public Services",
+     "page": "111",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=111"
+    }
+   ],
+   "first_page": 111,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=111"
+  },
+  {
+   "name": "Public Transit",
+   "cur": 1015466.0,
+   "next": 929665.0,
+   "request": 929665.0,
+   "change": -85801.0,
+   "pct": -8.4,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 723285.0
+    },
+    {
+     "fy": 2023,
+     "budget": 840537.0,
+     "actual": 842470.0
+    },
+    {
+     "fy": 2024,
+     "budget": 866280.0,
+     "actual": 868350.0
+    },
+    {
+     "fy": 2025,
+     "budget": 964566.0,
+     "actual": 964945.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Greater Portland Transit Dist",
+     "cur": 995466.0,
+     "next": 908665.0,
+     "change": -86801.0,
+     "request": 908665.0,
+     "why": "Per the METRO Budget $908,655 Offset with estimated cost associated with the TIF see revenue line 10001340-49102",
+     "page": "44",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=44"
+    }
+   ],
+   "first_page": 44,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=44"
+  },
+  {
+   "name": "Refuse",
+   "cur": 1757176.0,
+   "next": 1809944.0,
+   "request": 1844944.0,
+   "change": 52768.0,
+   "pct": 3.0,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 1560073.0
+    },
+    {
+     "fy": 2023,
+     "budget": 1601611.0,
+     "actual": 1582385.0
+    },
+    {
+     "fy": 2024,
+     "budget": 1709683.0,
+     "actual": 1652415.0
+    },
+    {
+     "fy": 2025,
+     "budget": 1693343.0,
+     "actual": 1703534.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Tipping Fees",
+     "cur": 618300.0,
+     "next": 671925.0,
+     "change": 53625.0,
+     "request": 671925.0,
+     "why": "Contract with EcoMaine for disposal of municipal solid waste (curbside collection by Casella). Estimate of 3900 tons at $110.75. Recycling Costs of 1600 Tons at $150/ton. Increase is due to increased MSW tipping fees.",
+     "page": "123",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=123"
+    },
+    {
+     "line": "Transfer to Reserve Funds",
+     "cur": 35000.0,
+     "next": 0.0,
+     "change": -35000.0,
+     "request": 0.0,
+     "why": "Funds disposal of street sweeping and catch basin debris.",
+     "page": "123",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=123"
+    },
+    {
+     "line": "Refuse Collection",
+     "cur": 972232.0,
+     "next": 1001399.0,
+     "change": 29167.0,
+     "request": 1001399.0,
+     "why": "Contract with Casella for collection for curbside refuse and recycling, available to residential properties (6 units or less).",
+     "page": "123",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=123"
+    }
+   ],
+   "first_page": 123,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=123"
+  },
+  {
+   "name": "Streets",
+   "cur": 3121778.0,
+   "next": 3316311.0,
+   "request": 3259286.0,
+   "change": 194533.0,
+   "pct": 6.2,
+   "transfer_group": false,
+   "doc_note": null,
+   "cur_url": null,
+   "track": [
+    {
+     "fy": 2022,
+     "budget": null,
+     "actual": 2503917.0
+    },
+    {
+     "fy": 2023,
+     "budget": 3333656.0,
+     "actual": 2869942.0
+    },
+    {
+     "fy": 2024,
+     "budget": 3072712.0,
+     "actual": 2842345.0
+    },
+    {
+     "fy": 2025,
+     "budget": 3114853.0,
+     "actual": 2852153.0
+    }
+   ],
+   "lines": [
+    {
+     "line": "Salaries - Regular FT/PT",
+     "cur": 1170178.0,
+     "next": 1321711.0,
+     "change": 151533.0,
+     "request": 1269686.0,
+     "why": "Increase in this line is due to union contractual pay obligations. Mayor's adjustment for FY 27: Added one Operations Supervisor starting Oct 2026 ($52,025 for 9 months instead of full year) to meet the demand for service in our growing community. Denied request for one additional Equipment Operator 1 ($55,000).",
+     "page": "115",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=115"
+    },
+    {
+     "line": "Road Salt/Calcium",
+     "cur": 180000.0,
+     "next": 200000.0,
+     "change": 20000.0,
+     "request": 200000.0,
+     "why": "Winter de-icing chemicals: Road salt @ $80/ton: Calcium Chloride @ $3.10/gallon. Increase due to price of salt increasing.",
+     "page": "116",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=116"
+    },
+    {
+     "line": "Traffic Paint/Striping",
+     "cur": 100000.0,
+     "next": 80000.0,
+     "change": -20000.0,
+     "request": 80000.0,
+     "why": "Safety lines, crosswalks, double yellows, fog lines, turn arrows, etc.",
+     "page": "116",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=116"
+    },
+    {
+     "line": "Salaries - Overtime",
+     "cur": 130000.0,
+     "next": 145000.0,
+     "change": 15000.0,
+     "request": 145000.0,
+     "why": "Overtime for all division operations including snow plowing and removal, weekend festivals, emergency calls, etc. This line is being increased due to high employee salaries.",
+     "page": "115",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=115"
+    },
+    {
+     "line": "Other Repairs & Maint.",
+     "cur": 100000.0,
+     "next": 115000.0,
+     "change": 15000.0,
+     "request": 115000.0,
+     "why": "Repair and maintenance of city traffic signals, ped signals, etc. Due to OSHA standards, much of this work is contracted out. Costs include lamps, batteries, controllers, fixtures, etc. As the sophistication and number of signals increase, the need has increased year over year. Increase is due to a change in contractors and an attempt to provide preventative maintenance. Additionally, the added expense will pay for the City's share of PACTS Regional Traffic Signal System (RTMS) and traffic signal server maintenance and software charges.",
+     "page": "115",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=115"
+    },
+    {
+     "line": "Uniforms",
+     "cur": 32000.0,
+     "next": 40000.0,
+     "change": 8000.0,
+     "request": 40000.0,
+     "why": "Uniforms for 26 AFSCME and Teamster employees as per contract. Increase due to high prices in current",
+     "page": "115",
+     "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=115"
+    }
+   ],
+   "first_page": 115,
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=115"
+  }
+ ],
+ "debt": {
+  "name": "Debt payments (City bonds)",
+  "cur": 1206417.0,
+  "next": 1203852.0,
+  "request": 1203852.0,
+  "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190",
+  "lines": [
+   {
+    "line": "Debt - Principal",
+    "cur": 920448.0,
+    "next": 880448.0,
+    "change": -40000.0,
+    "why": "Per the Bond Schedule: Debt Service Principal for General Fund $880,448",
+    "page": "190",
+    "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+   },
+   {
+    "line": "Debt - Interest",
+    "cur": 285969.0,
+    "next": 323404.0,
+    "change": 37435.0,
+    "why": "Per the Bond Schedule: Debt Service Interest for General Fund $323,404",
+    "page": "190",
+    "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135#page=190"
+   }
+  ],
+  "change": -2565.0,
+  "pct": -0.2
+ },
+ "binder_url": "https://www.westbrookmaine.gov/DocumentCenter/View/6135"
+}
