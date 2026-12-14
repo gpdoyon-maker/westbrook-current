@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Westbrook's Budget, in Plain English | Westbrook Currents</title>
+<meta name="description" content="Westbrook's city budget in plain English: where it is in the process, what it pays for, and why it's changing, with links to City documents.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00243d">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Westbrook's Budget, in Plain English">
+<meta property="og:description" content="Where Westbrook's budget is in the process, what it pays for, and why it's changing.">
+<meta property="og:url" content="https://westbrookcurrents.com/budget/">
+<meta property="og:image" content="https://westbrookcurrents.com/logo-desktop.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout modeled on WIT Control (rail + header + tiles + table cards + side panel). Colors: Westbrook Currents tokens. */
+:root{--bg:#f3f5f7;--card:#fff;--line:#e1e7ec;--text:#00243d;--muted:#536875;--blue:#07749b;--blue-soft:#e6f2f7;
+--green:#2f7d5c;--green-soft:#e6f3ec;--amber:#9a5b00;--amber-soft:#fdf1dc;--grey-soft:#eef1f4;--side:#00243d;--side-text:#c6d5df}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);display:flex;min-height:100vh}
+a{color:var(--blue)}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:30}
+:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+nav.rail{width:78px;background:var(--side);display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;flex-shrink:0;position:sticky;top:0;height:100vh}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:12px;font-size:13px;text-decoration:none}
+.rail a.nav{width:64px;color:var(--side-text);padding:8px 0;border-radius:8px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+.rail a.nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.rail a.nav[aria-current="page"]{background:#173e5a;color:#fff}
+main{flex:1;min-width:0;display:flex;flex-direction:column}
+.pin{position:sticky;top:0;z-index:4;background:var(--card);border-bottom:1px solid var(--line)}
+header.top{height:52px;display:flex;align-items:center;padding:0 22px;gap:12px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:17px;margin:0;font-weight:700}
+.crumb{color:var(--muted);font-size:14px}
+.mock{margin-left:auto;background:var(--amber-soft);color:var(--amber);font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.tl{padding:10px 22px 12px}
+.tl .cap{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;margin-bottom:8px}
+.tl .cap b{font-size:14.5px}
+.tl .cap .now{color:var(--amber);font-weight:700}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.tl li{position:relative;padding-top:12px;font-size:12px;line-height:1.25;color:var(--muted)}
+.tl li::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:3px;background:var(--line)}
+.tl li.done::before{background:var(--blue)}
+.tl li.cur::before{background:#f0a500}
+.tl li.cur{color:var(--text);font-weight:700}
+.tl li .lbl{display:block}
+.tl li .w{display:block;font-weight:400;color:var(--muted)}
+.tl li .here{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;background:var(--amber-soft);color:var(--amber);padding:0 6px;border-radius:8px}
+.practice{background:var(--amber-soft);color:#5c3a00;font-size:13px;padding:7px 22px;border-bottom:1px solid #f0dcb4}
+.wrap{padding:18px 22px 40px;display:flex;flex-direction:column;gap:16px;max-width:1100px;width:100%}
+.view[hidden]{display:none}
+.view{display:flex;flex-direction:column;gap:16px}
+h2.vt{font-size:19px;margin:0}
+.sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit}
+.tile:hover{border-color:var(--blue)}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font-size:22px;font-weight:700;margin-top:2px}
+.tile .s{font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card .ch{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card .ch h3{margin:0;font-size:16px}
+.card .ch .small{margin-left:auto}
+.card .cb{padding:12px 16px}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:600;padding:9px 14px;border-bottom:1px solid var(--line);background:#fafbfc}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th.num,.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover,tbody tr.click:focus-within{background:var(--blue-soft)}
+tr.tot td{font-weight:700;background:#fafbfc}
+.what{color:var(--muted);font-size:13.5px;font-weight:400}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.go{font-size:13px;font-weight:600;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:20px;white-space:nowrap}
+.up{color:#0b3d57;background:var(--blue-soft)} .down{color:#2c4a3a;background:var(--green-soft)} .flat{color:var(--muted);background:var(--grey-soft)}
+.small{font-size:13px;color:var(--muted)}
+.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:4px 0 10px}
+.stack span{display:block;height:100%}
+.statenote{font-size:13.5px;background:var(--grey-soft);border-radius:6px;padding:8px 10px;margin:10px 0 0}
+ul.notes{list-style:none;margin:0;padding:0}
+ul.notes li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
+ul.notes li:last-child{border-bottom:0}
+ul.notes time{color:var(--muted);font-size:13.5px;white-space:nowrap}
+ul.notes .t{font-weight:700}
+ul.notes .x{font-size:14px;margin:2px 0 4px}
+.chip{white-space:nowrap;font-size:11.5px;font-weight:600;background:var(--grey-soft);color:#3b4f5c;padding:1px 7px;border-radius:9px;margin-left:6px}
+.links{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}
+.tldw{font-size:10.5px;font-weight:700;background:#fde7f0;color:#a0144d;padding:0 5px;border-radius:4px;margin-right:5px;text-decoration:none;display:inline-block}
+.yearhead{padding:8px 16px;background:var(--blue-soft);color:#0b3d57;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;border-bottom:1px solid var(--line);border-left:4px solid var(--blue)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.step{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.step.cur{border:2px solid #f0a500;background:#fffaf0}
+.step .n{font-size:12px;font-weight:700;color:var(--muted)}
+.step .t{font-weight:700;margin:2px 0}
+.step .w{font-size:13px}
+.step .ly{font-size:12.5px;color:var(--muted)}
+.step p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+aside.panel{position:fixed;top:0;right:0;width:540px;max-width:100%;height:100vh;background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.1);transform:translateX(100%);transition:transform .2s;display:flex;flex-direction:column;z-index:10;visibility:hidden}
+aside.panel.open{transform:none;visibility:visible}
+.ph{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:10px}
+.ph h2{margin:0;font-size:19px}
+.xbtn{margin-left:auto;border:0;background:none;font-size:26px;cursor:pointer;color:var(--muted);line-height:1}
+.pb{padding:14px 18px 30px;overflow:auto;display:flex;flex-direction:column;gap:16px}
+.pb h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 6px}
+.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.ww p{margin:0 0 6px;font-size:14.5px}
+.pnums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pnums div{background:var(--grey-soft);border-radius:8px;padding:8px 10px}
+.pnums .k{font-size:12px;color:var(--muted)} .pnums .v{font-size:17px;font-weight:700}
+ul.reasons{list-style:none;margin:0;padding:0}
+ul.reasons li{padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
+ul.reasons li:last-child{border:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:0 6px;border-radius:4px;margin-right:6px}
+.tag.documented{background:#e3eef5;color:#0b3b57}.tag.discussed{background:#fde7f0;color:#8a1142}.tag.unexplained{background:var(--amber-soft);color:var(--amber)}
+details.dept{border-top:1px solid var(--line)}
+details.dept summary{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:8px;padding:8px 4px 8px 20px;cursor:pointer;position:relative;list-style:none;font-size:14px}
+details.dept summary::-webkit-details-marker{display:none}
+details.dept summary::before{content:"";position:absolute;left:5px;top:50%;width:6px;height:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(-45deg)}
+details.dept[open] summary::before{transform:translateY(-70%) rotate(45deg)}
+details.dept summary:hover{background:var(--blue-soft)}
+.dhead{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:8px;padding:0 4px 4px 20px;font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase}
+.dbody{padding:4px 4px 12px 20px;font-size:13.5px}
+.dbody table td,.dbody table th{padding:5px 6px;font-size:13px}
+.calc input{font:inherit;padding:8px 10px;border:1.5px solid var(--muted);border-radius:6px;width:220px;margin-top:4px}
+dl.terms{margin:0}
+dl.terms div{padding:10px 16px;border-bottom:1px solid var(--line)}
+dl.terms div:last-child{border:0}
+dl.terms dt{font-weight:700}
+dl.terms dd{margin:2px 0 0;font-size:14px}
+.foot{font-size:13px;color:var(--muted);margin:0}
+@media (max-width:900px){
+  .tiles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))} .crumb{display:none}
+  .tl li .lbl,.tl li .w{display:none}
+  .hide-sm{display:none}
+}
+@media (max-width:700px){
+  body{flex-direction:column;padding-bottom:64px}
+  nav.rail{position:fixed;bottom:0;top:auto;left:0;right:0;width:auto;height:62px;flex-direction:row;justify-content:space-around;padding:4px;z-index:6}
+  nav.rail .logo{display:none}
+  .rail a.nav{width:auto;flex:1;font-size:10.5px;padding:4px 0}
+  header.top{padding:0 14px}.tl{padding:8px 14px 10px}.practice{padding:6px 14px}.wrap{padding:14px}
+  ul.notes li{grid-template-columns:1fr;gap:2px}
+  td,th{padding:9px 8px}
+  .pill{font-size:12px;padding:1px 6px}
+  details.dept summary,.dhead{grid-template-columns:minmax(0,1fr) 70px 84px}
+  .pill .amt{display:none}
+  .tl li .here{display:none}
+  .tl .cap{margin-bottom:6px}
+  header.top{height:46px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="rail" aria-label="Budget sections">
+  <a class="logo" href="/" aria-label="Westbrook Currents home">WC</a>
+  <a class="nav" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</a>
+  <a class="nav" href="#notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3"/></svg>Notes</a>
+  <a class="nav" href="#budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Budget</a>
+  <a class="nav" href="#bill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9H3zM10 20v-6h4v6"/></svg>Your bill</a>
+  <a class="nav" href="#terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-4a2 2 0 00-2 2v13"/></svg>Terms</a>
+</nav>
+<main>
+  <div class="pin">
+    <header class="top"><h1>Westbrook's Budget</h1><span class="crumb">in plain English · Westbrook Currents</span><span class="mock">Draft for review</span></header>
+    <div class="tl" id="tl" role="region" aria-label="Budget timeline"></div>
+  </div>
+  <div class="practice" id="practiceBar"></div>
+  <div class="wrap" id="content">
+
+    <section class="view" id="v-overview" aria-labelledby="h-ov">
+      <div><h2 class="vt" id="h-ov">Overview</h2><p class="sub" id="ovsub"></p></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="card"><div class="ch"><h3>Latest notes</h3><a class="small" href="#notes">All notes →</a></div><ul class="notes" id="latest"></ul></div>
+      <div class="card"><div class="ch"><h3>The 8 steps, and when they happen</h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
+    </section>
+
+    <section class="view" id="v-notes" aria-labelledby="h-notes" hidden>
+      <div><h2 class="vt" id="h-notes">Budget notes</h2><p class="sub">Newest first. <span class="tldw">TL;DW!</span> links go to our meeting summaries. Other links go to City documents.</p></div>
+      <div class="card" id="allnotes"></div>
+    </section>
+
+    <section class="view" id="v-budget" aria-labelledby="h-budget" hidden>
+      <div><h2 class="vt" id="h-budget">What the budget pays for</h2><p class="sub" id="budsub"></p></div>
+      <div class="card"><div class="ch"><h3>Where the money goes</h3><span class="small" id="mkyear"></span></div><div class="cb">
+        <div class="stack" id="stack" role="img"></div>
+        <table><thead><tr><th>Category</th><th class="num">Amount</th><th class="num">Share</th></tr></thead><tbody id="makeup"></tbody></table>
+        <p class="statenote" id="statenote"></p></div></div>
+      <div class="card"><div class="ch"><h3 id="cmpTitle"></h3><span class="small">Tap a category for details</span></div>
+        <table><thead><tr><th>Category</th><th class="num" id="cy1"></th><th class="num" id="cy2"></th><th class="num">Change</th><th class="hide-sm"><span class="skip">Details</span></th></tr></thead><tbody id="compare"></tbody></table></div>
+      <p class="small" id="cmpsrc" style="margin:0"></p>
+    </section>
+
+    <section class="view" id="v-bill" aria-labelledby="h-bill" hidden>
+      <div><h2 class="vt" id="h-bill">What it means for your tax bill</h2><p class="sub">Enter the Net Assessment from your Westbrook tax bill. That's your value after exemptions.</p></div>
+      <div class="card"><div class="cb calc"><label for="tv"><b>Net Assessment</b></label><br><input id="tv" inputmode="numeric" placeholder="for example 300,000"><div id="calcOut" aria-live="polite" style="margin-top:12px"></div></div></div>
+    </section>
+
+    <section class="view" id="v-terms" aria-labelledby="h-terms" hidden>
+      <div><h2 class="vt" id="h-terms">Terms</h2><p class="sub">Words used more than once on this page.</p></div>
+      <div class="card"><dl class="terms" id="termlist"></dl></div>
+    </section>
+
+    <p class="foot">Westbrook Currents is independent and not part of the City of Westbrook. Every figure links to the City document it came from. <a href="fy2027-departments.csv">Download department figures (CSV)</a>. <a href="/">Westbrook Currents home</a>. Updated <span id="gen"></span>.</p>
+  </div>
+</main>
+<aside class="panel" id="panel" aria-labelledby="pTitle"><div class="ph"><div><h2 id="pTitle"></h2><div class="small" id="pSub"></div></div><button class="xbtn" id="pClose" aria-label="Close details">×</button></div><div class="pb" id="pBody"></div></aside>
+
+<script id="d-budget" type="application/json">/*DATA*/</script>
+<script id="d-reasons" type="application/json">/*REASONS*/</script>
+<script id="d-cats" type="application/json">/*CATS*/</script>
+<script id="d-tl" type="application/json">/*TL*/</script>
+<script>
+const J = id => JSON.parse(document.getElementById(id).textContent);
+const D = J('d-budget'), R = J('d-reasons'), C = J('d-cats'), TL = J('d-tl');
+const S = D.sources, CUR = D.years.cur, NXT = D.years.next, A = D.tax_summary['FY'+CUR], B = D.tax_summary['FY'+NXT];
+const $ = id => document.getElementById(id);
+const money = n => (n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const mshort = n => { const a=Math.abs(n); const s=a>=1e9?'$'+(a/1e9).toFixed(2)+' billion':a>=1e6?'$'+(a/1e6).toFixed(a>=1e7?1:2)+'M':a>=1e3?'$'+Math.round(a/1e3)+'K':'$'+Math.round(a); return (n<0?'−':'')+s; };
+const pct = (a,b) => (b-a)/a*100;
+const fdate = (d,o={month:'short',day:'numeric',year:'numeric'}) => new Date(d+'T12:00').toLocaleDateString('en-US',o);
+const pill = (d,p,label) => { const cls=d>0?'up':d<0?'down':'flat', ar=d>0?'▲':d<0?'▼':'●', w=d>0?'up':d<0?'down':'no change';
+  return `<span class="pill ${cls}" aria-label="${w} ${label}, ${Math.abs(p).toFixed(1)} percent">${ar} <span class="amt">${label} · </span>${Math.abs(p).toFixed(1)}%</span>`; };
+const chgPill = (a,b) => pill(b-a, pct(a,b), mshort(Math.abs(b-a)));
+const sum = (o,keys) => keys.reduce((s,k)=>s+o[k],0);
+const isOurs = l => l.ours || /westbrookcurrents\.com\/tldw/.test(l.url);
+const lk = l => `<a href="${l.url}">${isOurs(l)?'<span class="tldw" aria-label="Our TL;DW! summary:">TL;DW!</span>':''}${l.label.replace(/^TL;DW! /,'')}</a>`;
+$('gen').textContent = D.generated;
+
+// ---- pinned timeline
+const cur = TL.current_step, cs = TL.steps[cur-1];
+$('tl').innerHTML = `<div class="cap"><b>${TL.budget_year} budget</b><span class="small">${TL.budget_year_span}</span><span class="now">Step ${cur} of ${TL.steps.length}: ${cs.short} (${cs.when})</span></div>
+<ol>${TL.steps.map(s=>`<li class="${s.n<cur?'done':s.n===cur?'cur':''}"><span class="lbl">${s.n}. ${s.short}</span><span class="w">${s.when}</span>${s.n===cur?'<span class="here">We are here</span>':''}<span class="skip">${s.n<cur?'done':s.n===cur?'current step':'not started'}</span></li>`).join('')}</ol>`;
+$('practiceBar').innerHTML = `<b>Practice numbers:</b> the ${TL.budget_year} budget isn't published yet, so the figures below are last year's (FY${CUR} vs. FY${NXT}).`;
+
+// ---- overview
+$('ovsub').textContent = `Where the ${TL.budget_year} budget stands, as of ${fdate(TL.as_of,{month:'long',day:'numeric',year:'numeric'})}.`;
+const cats = C.categories.map(c=>({...c, a:sum(A,c.spend_keys), b:sum(B,c.spend_keys)}));
+const totA = cats.reduce((s,c)=>s+c.a,0), totB = cats.reduce((s,c)=>s+c.b,0);
+$('tiles').innerHTML = [
+  ['Where we are', `Step ${cur} of 8`, cs.title, '#overview'],
+  [`Total budget, FY${NXT}`, mshort(totB), `▲ ${pct(totA,totB).toFixed(1)}% from FY${CUR}`, '#budget'],
+  [`From property taxes, FY${NXT}`, mshort(B.total_tax_needs), `▲ ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}% from FY${CUR}`, '#budget'],
+  [`Tax rate per $1,000`, '$'+B.rate.total.toFixed(2), `▲ $${(B.rate.total-A.rate.total).toFixed(2)} from FY${CUR}`, '#bill'],
+].map(t=>`<a class="tile" href="${t[3]}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></a>`).join('');
+$('stepsrc').innerHTML = `From the <a href="${TL.steps_source.url}">City's budget page</a>. "Last year" dates are from City records.`;
+$('steps').innerHTML = TL.steps.map(s=>`<div class="step ${s.n===cur?'cur':''}"><div class="n">Step ${s.n}${s.n===cur?' · We are here':s.n<cur?' · Done':''}</div><div class="t">${s.title}</div><div class="w"><b>${s.when}</b></div><div class="ly">Last year: ${s.last_year}</div><p>${s.what}</p></div>`).join('');
+
+// ---- notes (newest first)
+const notes = TL.notes.slice().sort((a,b)=>b.date.localeCompare(a.date));
+const noteLi = n => `<li><time datetime="${n.date}">${fdate(n.date)}</time><div><span class="t">${n.title}</span><span class="chip">${n.year} · Step ${n.step}</span>${n.text?`<p class="x">${n.text}</p>`:''}<div class="links">${n.links.map(lk).join('')}</div></div></li>`;
+$('latest').innerHTML = notes.slice(0,3).map(noteLi).join('');
+const years = [...new Set(notes.map(n=>n.year))].sort().reverse();
+$('allnotes').innerHTML = years.map(y=>`<div class="yearhead">${y} budget${y===TL.budget_year?' (now)':' (last year)'}</div><ul class="notes">${notes.filter(n=>n.year===y).map(noteLi).join('')}</ul>`).join('');
+
+// ---- budget: makeup + compare
+$('budsub').textContent = `Everything the budget pays for, by category. FY${NXT} final figures.`;
+$('mkyear').textContent = `FY${NXT} total: ${money(totB)}`;
+$('stack').setAttribute('aria-label', cats.map(c=>`${c.name} ${(c.b/totB*100).toFixed(1)}%`).join(', '));
+$('stack').innerHTML = cats.map(c=>`<span style="width:${c.b/totB*100}%;background:${c.color}"></span>`).join('');
+$('makeup').innerHTML = cats.map(c=>`<tr><td><span class="dot" style="background:${c.color}"></span><b>${c.name}</b><div class="what">${c.what}</div></td><td class="num">${mshort(c.b)}</td><td class="num"><b>${(c.b/totB*100).toFixed(1)}%</b></td></tr>`).join('')
+  + `<tr class="tot"><td>Total</td><td class="num">${mshort(totB)}</td><td class="num">100%</td></tr>`;
+$('statenote').textContent = C.state_note;
+$('cmpTitle').textContent = `This year vs. next: FY${CUR} → FY${NXT}`; $('cy1').textContent = `FY${CUR}`; $('cy2').textContent = `FY${NXT}`;
+const oA = A.municipal_revenues + A.school_revenues, oB = B.municipal_revenues + B.school_revenues;
+const ratePill = pill(B.rate.total-A.rate.total, pct(A.rate.total,B.rate.total), '$'+(B.rate.total-A.rate.total).toFixed(2));
+$('compare').innerHTML = cats.map(c=>`<tr class="click" data-cat="${c.id}"><td><span class="dot" style="background:${c.color}"></span><a href="#budget/${c.id}"><b>${c.name}</b></a></td><td class="num">${mshort(c.a)}</td><td class="num">${mshort(c.b)}</td><td class="num">${chgPill(c.a,c.b)}</td><td class="hide-sm go"><a href="#budget/${c.id}" tabindex="-1" aria-hidden="true">Details →</a></td></tr>`).join('')
+ + `<tr class="tot"><td>Total spending</td><td class="num">${mshort(totA)}</td><td class="num">${mshort(totB)}</td><td class="num">${chgPill(totA,totB)}</td><td class="hide-sm"></td></tr>`
+ + `<tr><td>Minus state aid, fees and other income</td><td class="num">−${mshort(oA)}</td><td class="num">−${mshort(oB)}</td><td class="num">${chgPill(oA,oB)}</td><td class="hide-sm"></td></tr>`
+ + `<tr class="tot"><td>Raised from property taxes <span class="what">(includes overlay)</span></td><td class="num">${mshort(A.total_tax_needs)}</td><td class="num">${mshort(B.total_tax_needs)}</td><td class="num">${chgPill(A.total_tax_needs,B.total_tax_needs)}</td><td class="hide-sm"></td></tr>`
+ + `<tr><td>Tax rate per $1,000 of value</td><td class="num">$${A.rate.total.toFixed(2)}</td><td class="num">$${B.rate.total.toFixed(2)}</td><td class="num">${ratePill}</td><td class="hide-sm"></td></tr>`;
+document.querySelectorAll('#compare tr.click').forEach(tr=>tr.addEventListener('click',e=>{ if(e.target.closest('a')) return; location.hash='budget/'+tr.dataset.cat; }));
+$('cmpsrc').innerHTML = `Source: <a href="${S.tax_summary.url}">${S.tax_summary.title}</a>.`;
+
+// ---- category detail panel
+const P = C.dept_presentations;
+function deptRows(){
+  const list = D.departments.filter(d=>!d.transfer_group).concat([D.debt]).sort((a,b)=>b.change-a.change);
+  return `<div class="dhead"><span>Department</span><span class="num">FY${NXT}</span><span class="num">Change</span></div>` + list.map(d=>{
+    const r = R[d.name], pres = P[d.name];
+    const lines = (d.lines||[]).slice(0,5).map(l=>`<tr><td>${l.line}</td><td class="num">${l.change>0?'▲':'▼'} ${money(Math.abs(l.change))}</td><td><a href="${l.url}">p. ${String(l.page).split(/[,-]/)[0]}</a></td></tr>`).join('');
+    return `<details class="dept"><summary><span>${d.name}${r?' <span class="tag documented" style="margin-left:4px">explained</span>':''}</span><span class="num">${mshort(d.next)}</span><span class="num">${d.change>0?'▲':d.change<0?'▼':''} ${mshort(Math.abs(d.change))}</span></summary><div class="dbody">
+      <div class="small">FY${CUR} adopted ${money(d.cur)} → Mayor's FY${NXT} proposal ${money(d.next)} (${d.pct>0?'+':''}${d.pct}%)</div>
+      ${r?`<p style="margin:6px 0 4px">${r.summary}</p><ul class="reasons">${r.reasons.map(x=>`<li><span class="tag ${x.tag}">${x.tag==='unexplained'?'Not explained':x.tag}</span>${x.text} <a href="${x.url}">${x.src}</a></li>`).join('')}</ul>`:''}
+      ${d.doc_note?`<p class="small">Two City documents differ: ${d.doc_note}</p>`:''}
+      ${lines?`<table><thead><tr><th>Biggest line changes</th><th class="num">Change</th><th>Binder</th></tr></thead><tbody>${lines}</tbody></table>`:''}
+      <div class="links" style="margin-top:6px"><a href="${d.url}">Budget binder pages</a>${pres?`<a href="https://www.westbrookmaine.gov/DocumentCenter/View/${pres}">Department presentation</a>`:''}</div></div></details>`;}).join('');
+}
+let lastFocus = null;
+function openCat(id){
+  const c = cats.find(x=>x.id===id); if(!c) return;
+  lastFocus = document.activeElement;
+  $('pTitle').textContent = c.name;
+  $('pSub').textContent = `FY${CUR} vs. FY${NXT} · ${(c.b/totB*100).toFixed(1)}% of the budget`;
+  let extra = '';
+  if(id==='city') extra = `<div><h3>Departments, biggest increase first</h3><p class="small" style="margin:0 0 6px">Tap a department for details. Figures are the Mayor's proposal; the Council's final total was $66,695 lower and wasn't published by department.</p>${deptRows()}</div>`;
+  if(id==='school'){ const sc=D.school; extra = `<div><h3>FY${NXT} school spending by area</h3><table>${Object.entries(sc.FY2027_cost_centers).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map(e=>`<tr><td>${e[0]}</td><td class="num">${mshort(e[1])}</td></tr>`).join('')}</table><p class="small"><a href="${S.council_apr27_packet.url}#page=69">Referendum notice, packet p. 69</a></p></div>
+     <div><h3>How the school budget moved</h3><table>${sc.timeline.map(t=>`<tr><td>${t.label}</td><td class="num">${mshort(t.amount)}</td></tr>`).join('')}</table><p class="small"><a href="${S.school_presentation.url}#page=13">School slide 13</a></p></div>`; }
+  $('pBody').innerHTML = `<div class="box ww"><p><b>What it is:</b> ${c.what}</p><p><b>Why it matters:</b> ${c.why}</p><a class="small" href="${c.what_src.url}">${c.what_src.label}</a></div>
+   <div class="pnums"><div><div class="k">FY${CUR}</div><div class="v">${mshort(c.a)}</div></div><div><div class="k">FY${NXT}</div><div class="v">${mshort(c.b)}</div></div><div><div class="k">Change</div><div class="v">${pct(c.a,c.b)>0?'▲':'▼'} ${Math.abs(pct(c.a,c.b)).toFixed(1)}%</div></div></div>
+   ${c.revenue_key?`<p class="small" style="margin:0">In FY${NXT}, other income covers ${mshort(B[c.revenue_key])} of this and property taxes cover ${mshort(B[c.tax_key])}.</p>`:''}
+   <div><h3>Why it changed</h3><ul class="reasons">${c.reasons.map(r=>`<li><span class="tag ${r.tag}">${r.tag}</span>${r.text}<div class="links" style="margin-top:3px">${r.links.map(lk).join('')}</div></li>`).join('')}</ul></div>${extra}`;
+  $('panel').classList.add('open'); $('pClose').focus();
+}
+function closeCat(){ if($('panel').classList.contains('open')){ $('panel').classList.remove('open'); if(lastFocus) lastFocus.focus(); } }
+$('pClose').addEventListener('click',()=>{ location.hash='budget'; });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('panel').classList.contains('open')) location.hash='budget'; });
+
+// ---- your bill
+function calc(){
+  const v = parseFloat(($('tv').value||'').replace(/[^0-9.]/g,'')); if(!v){ $('calcOut').innerHTML=''; return; }
+  const a=v*A.rate.total/1000, b=v*B.rate.total/1000, sc=[4,6,8].map(g=>b*(1+g/100));
+  $('calcOut').innerHTML = `<table><tr><td>FY${CUR} at $${A.rate.total.toFixed(2)}</td><td class="num">${money(a)}</td></tr><tr><td>FY${NXT} at $${B.rate.total.toFixed(2)}</td><td class="num">${money(b)}</td></tr><tr class="tot"><td>Change</td><td class="num">▲ ${money(b-a)} a year (about ${money((b-a)/12)} a month)</td></tr></table>
+   <p class="small" style="margin:12px 0 6px"><b>${TL.budget_year}: what if?</b> The bill <i>if</i> the amount raised by property taxes grows 4%, 6% or 8% and total property value stays the same. These are assumptions, not predictions. Last year it grew ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}%.</p>
+   <table>${sc.map((s,i)=>`<tr><td>If it grows ${[4,6,8][i]}%</td><td class="num">${money(s)} (${money(s-b)} more)</td></tr>`).join('')}</table>
+   <p class="small">Rates from the <a href="${S.tax_summary.url}">City tax calculation</a>. Your bill = Net Assessment × tax rate ÷ 1,000.</p>`;
+}
+$('tv').addEventListener('input',calc);
+
+// ---- terms: only those used 2+ times across the page's words
+const TERMS = [
+  ['Tax rate (mill rate)', /tax rate|mill rate|per \$1,000/gi, 'Dollars of property tax per $1,000 of your Net Assessment. FY2027: $16.10.'],
+  ['Fiscal year (FY)', /\bFY\d{4}|fiscal year/gi, 'Westbrook names a budget year for the June it ends in. FY2028 runs July 1, 2027 to June 30, 2028.'],
+  ['TIF (Tax Increment Financing)', /\bTIF\b/g, 'Property tax from growth in special development districts, set aside by state law for projects in those districts.'],
+  ['Net Assessment', /net assessment/gi, 'Your property value after exemptions, as printed on your tax bill. Your bill is this times the tax rate, divided by 1,000.'],
+  ['Overlay', /overlay/gi, 'A small extra amount on top of the taxes needed, to cover abatements (tax reductions) and rounding.'],
+  ['Referendum', /referendum/gi, 'A citywide vote. Westbrook voters approve or reject the school budget each June.'],
+  ['First and second reading', /\breading/gi, 'The City Council votes on the budget twice, at two meetings. The second vote makes it final.'],
+  ['Finance Committee', /(?<!school )finance committee/gi, 'A group of City Councilors that reviews the budget before the full Council votes.'],
+  ['School Finance Subcommittee', /school finance/gi, 'School Committee members who review the school budget before the full School Committee votes.'],
+  ['School Resource Officer', /school resource officer/gi, 'A Westbrook police officer assigned to the schools.'],
+  ['State aid (EPS)', /state (school )?aid|\bEPS\b/gi, 'Money the State gives toward school costs. The amount comes from a formula called Essential Programs and Services (EPS).'],
+  ['Revenue sharing', /revenue sharing/gi, 'A share of state sales and income taxes that Maine sends to cities and towns.'],
+];
+const words = [document.querySelector('main').textContent, ...C.categories.flatMap(c=>[c.what,c.why,...c.reasons.map(r=>r.text)]), C.state_note,
+  ...TL.notes.flatMap(n=>[n.title,n.text]), ...TL.steps.flatMap(s=>[s.title,s.what]), ...Object.values(R).filter(r=>r.reasons).flatMap(r=>[r.summary,...r.reasons.map(x=>x.text)])].join(' ');
+const used = TERMS.map(t=>({t, n:(words.match(t[1])||[]).length})).filter(x=>x.n>=2).sort((a,b)=>a.t[0].localeCompare(b.t[0]));
+$('termlist').innerHTML = used.map(x=>`<div><dt>${x.t[0]}</dt><dd>${x.t[2]}</dd></div>`).join('');
+
+// ---- routing: #overview #notes #budget #budget/<category> #bill #terms
+function route(){
+  const [v, sub] = (location.hash||'#overview').slice(1).split('/');
+  const view = ['overview','notes','budget','bill','terms'].includes(v)?v:'overview';
+  document.querySelectorAll('.view').forEach(s=>s.hidden = s.id!=='v-'+view);
+  document.querySelectorAll('.rail a.nav').forEach(a=>{ if(a.getAttribute('href')==='#'+view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(view==='budget' && sub) openCat(sub); else { closeCat(); window.scrollTo(0,0); }
+}
+addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
