@@ -237,7 +237,7 @@ $('gen').textContent = D.generated;
 const cur = TL.current_step, cs = TL.steps[cur-1];
 $('tl').innerHTML = `<div class="cap"><b>${TL.budget_year} budget</b><span class="small">${TL.budget_year_span}</span><span class="now">Step ${cur} of ${TL.steps.length}: ${cs.short} (${cs.when})</span></div>
 <ol>${TL.steps.map(s=>`<li class="${s.n<cur?'done':s.n===cur?'cur':''}"><span class="lbl">${s.n}. ${s.short}</span><span class="w">${s.when}</span>${s.n===cur?'<span class="here">We are here</span>':''}<span class="skip">${s.n<cur?'done':s.n===cur?'current step':'not started'}</span></li>`).join('')}</ol>`;
-$('practiceBar').innerHTML = `<b>Practice numbers:</b> the ${TL.budget_year} budget isn't published yet, so the figures below are last year's (FY${CUR} vs. FY${NXT}).`;
+$('practiceBar').innerHTML = `<b>Showing last year's budget:</b> these are the City's final FY${CUR} and FY${NXT} figures. The page will switch to the ${TL.budget_year} budget when the Mayor presents it in the spring.`;
 
 // ---- overview
 $('ovsub').textContent = `Where the ${TL.budget_year} budget stands, as of ${fdate(TL.as_of,{month:'long',day:'numeric',year:'numeric'})}.`;
