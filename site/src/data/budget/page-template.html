@@ -75,13 +75,14 @@ tbody tr.click{cursor:pointer}
 tbody tr.click:hover,tbody tr.click:focus-within{background:var(--blue-soft)}
 tr.tot td{font-weight:700;background:#fafbfc}
 .what{color:var(--muted);font-size:13.5px;font-weight:400}
-.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
 .go{font-size:13px;font-weight:600;white-space:nowrap}
 .pill{display:inline-flex;align-items:center;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:20px;white-space:nowrap}
 .up{color:#0b3d57;background:var(--blue-soft)} .down{color:#2c4a3a;background:var(--green-soft)} .flat{color:var(--muted);background:var(--grey-soft)}
 .small{font-size:13px;color:var(--muted)}
-.stack{display:flex;height:30px;border-radius:6px;overflow:hidden;margin:4px 0 10px}
-.stack span{display:block;height:100%}
+.stack{display:flex;gap:2px;height:36px;border-radius:6px;overflow:hidden;margin:4px 0 10px;background:#fff}
+.stack span{display:flex;align-items:center;height:100%;min-width:4px;padding:0 6px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
+.stack span.nolbl{color:transparent;padding:0}
 .statenote{font-size:13.5px;background:var(--grey-soft);border-radius:6px;padding:8px 10px;margin:10px 0 0}
 ul.notes{list-style:none;margin:0;padding:0}
 ul.notes li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
@@ -263,7 +264,9 @@ $('allnotes').innerHTML = years.map(y=>`<div class="yearhead">${y} budget${y===T
 $('budsub').textContent = `Everything the budget pays for, by category. FY${NXT} final figures.`;
 $('mkyear').textContent = `FY${NXT} total: ${money(totB)}`;
 $('stack').setAttribute('aria-label', cats.map(c=>`${c.name} ${(c.b/totB*100).toFixed(1)}%`).join(', '));
-$('stack').innerHTML = cats.map(c=>`<span style="width:${c.b/totB*100}%;background:${c.color}"></span>`).join('');
+$('stack').innerHTML = cats.map(c=>`<span aria-hidden="true" style="width:${c.b/totB*100}%;background:${c.color}">${c.name.split(' ')[0]} ${Math.round(c.b/totB*100)}%</span>`).join('');
+const fitStack = () => document.querySelectorAll('#stack span').forEach(s=>{ s.classList.remove('nolbl'); if(s.scrollWidth>s.clientWidth+1) s.classList.add('nolbl'); });
+addEventListener('resize', fitStack);
 $('makeup').innerHTML = cats.map(c=>`<tr><td><span class="dot" style="background:${c.color}"></span><b>${c.name}</b><div class="what">${c.what}</div></td><td class="num">${mshort(c.b)}</td><td class="num"><b>${(c.b/totB*100).toFixed(1)}%</b></td></tr>`).join('')
   + `<tr class="tot"><td>Total</td><td class="num">${mshort(totB)}</td><td class="num">100%</td></tr>`;
 $('statenote').textContent = C.state_note;
@@ -349,6 +352,7 @@ function route(){
   const view = ['overview','notes','budget','bill','terms'].includes(v)?v:'overview';
   document.querySelectorAll('.view').forEach(s=>s.hidden = s.id!=='v-'+view);
   document.querySelectorAll('.rail a.nav').forEach(a=>{ if(a.getAttribute('href')==='#'+view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(view==='budget') fitStack();
   if(view==='budget' && sub) openCat(sub); else { closeCat(); window.scrollTo(0,0); }
 }
 addEventListener('hashchange',route); route();

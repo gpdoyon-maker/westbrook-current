@@ -2,7 +2,7 @@
   "_readme": "One entry per budget category. 'keys' name the tax_summary fields. Reasons are tagged documented (City record) or discussed (our TL;DW! summary of a public meeting). Every reason has a link. Roles, not names. Keep 'what' and 'why' to one sentence each.",
   "state_note": "Maine has no state property tax. The State sends money to Westbrook instead, mainly school aid and revenue sharing, which lowers what property taxes must cover.",
   "categories": [
-    {"id": "school", "name": "Schools", "color": "#2f5d7c",
+    {"id": "school", "name": "Schools", "color": "#00243d",
      "spend_keys": ["school_expenditures_prek12", "school_expenditures_adulted"], "revenue_key": "school_revenues", "tax_key": "school_tax_needs",
      "what": "Westbrook's public schools, Pre-K through grade 12, plus adult education. About 2,350 students.",
      "why": "It's the largest part of the budget and the only part voters approve directly, at the June referendum.",
@@ -29,7 +29,7 @@
        {"tag": "documented", "text": "City income from sources other than property tax rose $583,300, which covers part of the increase.", "links": [{"label": "Tax calculation", "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6297"}]},
        {"tag": "discussed", "text": "Fire staffing was debated when the Mayor presented the budget. The Council cut $26,170 (a bus lease) at first reading.", "links": [{"label": "TL;DW! Apr 6", "url": "https://westbrookcurrents.com/tldw/2026-04-06-regular/"}, {"label": "TL;DW! Apr 27", "url": "https://westbrookcurrents.com/tldw/2026-04-27-special/"}]}
      ]},
-    {"id": "tif", "name": "TIF districts", "color": "#2f7d5c",
+    {"id": "tif", "name": "TIF districts", "color": "#b45309",
      "spend_keys": ["tif_transfer"], "tax_key": "tif_transfer",
      "what": "Property tax from new growth in special development districts. State law requires this money to go into a separate account for projects in those districts.",
      "why": "The City uses it for things like roads and utilities tied to new development, which general taxes would otherwise pay for.",
