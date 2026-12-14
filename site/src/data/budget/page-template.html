@@ -155,6 +155,7 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
   .tl .cap{margin-bottom:6px}
   header.top{height:46px}
 }
+.practice .fyline{display:block;margin-top:4px}
 </style>
 </head>
 <body>
@@ -238,7 +239,8 @@ $('gen').textContent = D.generated;
 const cur = TL.current_step, cs = TL.steps[cur-1];
 $('tl').innerHTML = `<div class="cap"><b>${TL.budget_year} budget</b><span class="small">${TL.budget_year_span}</span><span class="now">Step ${cur} of ${TL.steps.length}: ${cs.short} (${cs.when})</span></div>
 <ol>${TL.steps.map(s=>`<li class="${s.n<cur?'done':s.n===cur?'cur':''}"><span class="lbl">${s.n}. ${s.short}</span><span class="w">${s.when}</span>${s.n===cur?'<span class="here">We are here</span>':''}<span class="skip">${s.n<cur?'done':s.n===cur?'current step':'not started'}</span></li>`).join('')}</ol>`;
-$('practiceBar').innerHTML = `<b>No ${TL.budget_year} budget has been proposed yet.</b> The Mayor presents it in early April. Until then, the figures below compare <b>this year's budget</b> (FY${NXT}, July 2026 – June 2027, final) with <b>last year's</b> (FY${CUR}).`;
+$('practiceBar').innerHTML = `<b>No ${TL.budget_year} budget has been proposed yet.</b> The Mayor presents it in early April. Until then, the figures below compare <b>this year's budget</b> (FY${NXT}, July 2026 – June 2027, final) with <b>last year's</b> (FY${CUR}).`
+  + `<span class="fyline">Each budget year runs July 1 to June 30 and is named for the year it ends: FY2026 ran July 1, 2025 – June 30, 2026; FY2027 runs July 1, 2026 – June 30, 2027; FY2028 will run July 1, 2027 – June 30, 2028.</span>`;   // Gerry 2026-12-14: say plainly when each budget year starts and ends
 
 // ---- overview
 $('ovsub').textContent = `Where the ${TL.budget_year} budget stands, as of ${fdate(TL.as_of,{month:'long',day:'numeric',year:'numeric'})}.`;
@@ -356,6 +358,21 @@ function route(){
   if(view==='budget' && sub) openCat(sub); else { closeCat(); window.scrollTo(0,0); }
 }
 addEventListener('hashchange',route); route();
+
+// Bold every budget year (FY2027, FY 2026) wherever the page writes it, now and after each view change (Gerry 2026-12-14).
+(function boldYears(){
+  const RE=/\bFY ?\d{4}\b/g, SKIP=new Set(['B','STRONG','SCRIPT','STYLE','TEXTAREA','OPTION','TITLE']);
+  function run(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{RE.lastIndex=0;
+      if(!RE.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+      for(let e=n.parentElement;e&&e!==document.body;e=e.parentElement){ if(SKIP.has(e.tagName)) return NodeFilter.FILTER_REJECT; }
+      return NodeFilter.FILTER_ACCEPT;}});
+    const hits=[]; while(w.nextNode()) hits.push(w.currentNode);
+    hits.forEach(n=>{ const f=document.createDocumentFragment(); let last=0; const s=n.nodeValue; s.replace(RE,(m,i)=>{ f.append(s.slice(last,i)); const b=document.createElement('strong'); b.textContent=m; f.append(b); last=i+m.length; }); f.append(s.slice(last)); n.replaceWith(f); });
+  }
+  run(document.body);
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1) run(n); else if(n.nodeType===3&&n.parentElement) run(n.parentElement); }))).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
