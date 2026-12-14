@@ -7,13 +7,29 @@
 //   a link's site), p = the page address, and for searches only q = the words typed and n = how many results came back.
 // What it never sends: no cookies, no id, nothing typed except the words in a search box. The worker keeps no internet address.
 // It counts only on the two live sites, never on staging or this Mac. A device can opt out: open any page with
-// ?dontcountme=1 (undo with ?dontcountme=0). WIT Control's Traffic section gives Gerry those links.
+// ?dontcountme=1 (undo with ?dontcountme=0). WIT Control's Traffic section gives Gerry those links. An opted-out device is
+// left out of Cloudflare's page counts too, because this script is what loads Cloudflare's counter (2026-12-14).
 (() => {
   const LIVE = ['wellinformedtown.com', 'westbrookcurrents.com', 'www.westbrookcurrents.com'];
   const URL_ = window.WIT_COUNT_URL || 'https://wellinformedtown.com/api/count';   // a test page may set WIT_COUNT_URL
   const qs = new URLSearchParams(location.search);
   try { if (qs.has('dontcountme')) localStorage.setItem('wit-nocount', qs.get('dontcountme') === '0' ? '' : '1'); } catch (e) {}
   let off = false; try { off = localStorage.getItem('wit-nocount') === '1'; } catch (e) {}
+
+  // Cloudflare page counts (2026-12-14, Gerry: "Yes, build it"): this script loads Cloudflare's counter itself, so an
+  // opted-out device is left out of the page counts too. Each site's own page must NOT also load beacon.min.js, and
+  // Cloudflare's "automatic setup" must be OFF for wellinformedtown.com, or every page would be counted twice.
+  const CF_TOKEN = window.WIT_CF_TOKEN || {   // a test page may set WIT_CF_TOKEN
+    'wellinformedtown.com': '8aab78e40db3430a8c1495029f50e446',
+    'westbrookcurrents.com': 'ad6d6fc1ad494d2faefb8ebe0b3de46c', 'www.westbrookcurrents.com': 'ad6d6fc1ad494d2faefb8ebe0b3de46c',
+  }[location.hostname];
+  if (!off && CF_TOKEN && !document.querySelector('script[data-cf-beacon]')) {
+    const s = document.createElement('script');
+    s.defer = true; s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_TOKEN }));
+    document.head.appendChild(s);
+  }
+
   if (off || !(LIVE.includes(location.hostname) || window.WIT_COUNT_URL)) { window.witCount = () => {}; return; }
 
   const cut = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n);
