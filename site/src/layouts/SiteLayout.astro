@@ -49,12 +49,8 @@ const socialImageUrl = new URL(image ?? '/logo-desktop.png', siteUrl).href;
     <meta name="twitter:url" content={canonicalUrl} />
     <meta name="twitter:image" content={socialImageUrl} />
     <meta name="twitter:image:alt" content={imageAlt} />
-    {!privatePage && (
-      <Fragment>
-        <!-- Cloudflare Web Analytics: page counts only, no cookies (replaced Google Analytics 2026-12-07) -->
-        <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ad6d6fc1ad494d2faefb8ebe0b3de46c"}'></script>
-      </Fragment>
-    )}
+    <!-- Cloudflare Web Analytics (page counts, no cookies) is loaded by /scripts/count.js at the end of the page (2026-12-14),
+         so a device opened with ?dontcountme=1 is left out of the page counts too. Do not add beacon.min.js here. -->
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
