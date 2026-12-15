@@ -61,6 +61,9 @@ h2.vt{font-size:19px;margin:0}
 .tile .k{font-size:13px;color:var(--muted)}
 .tile .v{font-size:22px;font-weight:700;margin-top:2px}
 .tile .s{font-size:13px;color:var(--muted)}
+.paid{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+.paid .eq{font-size:16px}
+.paid p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .card .ch{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .card .ch h3{margin:0;font-size:16px}
@@ -179,7 +182,7 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
     <section class="view" id="v-overview" aria-labelledby="h-ov">
       <div><h2 class="vt" id="h-ov">Overview</h2><p class="sub" id="ovsub"></p></div>
       <div class="tiles" id="tiles"></div>
-      <div class="card"><div class="ch"><h3>Latest notes</h3><a class="small" href="#notes">All notes →</a></div><ul class="notes" id="latest"></ul></div>
+      <div class="paid" id="paid"></div>
       <div class="card"><div class="ch"><h3>The 8 steps, and when they happen</h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
     </section>
 
@@ -252,13 +255,20 @@ $('tiles').innerHTML = [
   [`From property taxes this year`, mshort(B.total_tax_needs), `▲ ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}% from FY${CUR}`, '#budget'],
   [`Tax rate this year, per $1,000`, '$'+B.rate.total.toFixed(2), `▲ $${(B.rate.total-A.rate.total).toFixed(2)} from FY${CUR}`, '#bill'],
 ].map(t=>`<a class="tile" href="${t[3]}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></a>`).join('');
+// Gerry 2026-12-14: say where the money that is not property taxes comes from, and make it total out to the dollar
+{ const OI = D.other_income, oNow = B.municipal_revenues + B.school_revenues, taxForBudget = B.total_tax_needs - B.overlay;
+  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+  $('paid').innerHTML = `<div class="eq"><b>How this year's ${usd(totB)} is paid:</b> ${usd(taxForBudget)} from property taxes + ${usd(oNow)} from state aid, excise tax, fees and other income = <b>${usd(totB)}</b>. <a class="small" href="${S.tax_summary.url}">City tax sheet</a></div>`
+   + `<p><b>Where the ${usd(oNow)} comes from.</b> Schools: ${usd(B.school_revenues)}, mostly ${usd(OI.school_state_aid)} in state school aid (<a href="${S.school_presentation.url}#page=${OI.school_state_aid_page}">School slide ${OI.school_state_aid_page}</a>). City: ${usd(B.municipal_revenues)}. Its largest pieces in the Mayor's proposal: ${OI.city_pieces.map(c=>`${c.label} ${usd(c.amount)} (<a href="${D.binder_url}#page=${c.page}">binder p. ${c.page}</a>)`).join(', ')}. The rest is fees, permits, interest and transfers.</p>`
+   + `<p>The property-tax figure above (${mshort(B.total_tax_needs)}) is ${usd(B.total_tax_needs)}. It includes ${usd(B.overlay)} of overlay: money raised on top of the budget to cover tax abatements (reductions).</p>`;
+}
 $('stepsrc').innerHTML = `From the <a href="${TL.steps_source.url}">City's budget page</a>. "Last year" dates are from City records.`;
 $('steps').innerHTML = TL.steps.map(s=>`<div class="step ${s.n===cur?'cur':''}"><div class="n">Step ${s.n}${s.n===cur?' · We are here':s.n<cur?' · Done':''}</div><div class="t">${s.title}</div><div class="w"><b>${s.when}</b></div><div class="ly">Last year: ${s.last_year}</div><p>${s.what}</p></div>`).join('');
 
 // ---- notes (newest first)
 const notes = TL.notes.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const noteLi = n => `<li><time datetime="${n.date}">${fdate(n.date)}</time><div><span class="t">${n.title}</span><span class="chip">${n.year} · Step ${n.step}</span>${n.text?`<p class="x">${n.text}</p>`:''}<div class="links">${n.links.map(lk).join('')}</div></div></li>`;
-$('latest').innerHTML = notes.slice(0,3).map(noteLi).join('');
+// Gerry 2026-12-14: no notes on the Overview; they live in the Notes view
 const years = [...new Set(notes.map(n=>n.year))].sort().reverse();
 $('allnotes').innerHTML = years.map(y=>`<div class="yearhead">${y} budget${y===TL.budget_year?' (now)':' (last year)'}</div><ul class="notes">${notes.filter(n=>n.year===y).map(noteLi).join('')}</ul>`).join('');
 

@@ -203,6 +203,37 @@
   ],
   "page": 69
  },
+ "other_income": {
+  "school_state_aid": 22797461,
+  "school_state_aid_page": 26,
+  "city_pieces": [
+   {
+    "label": "vehicle excise tax",
+    "amount": 4300000.0,
+    "page": 9
+   },
+   {
+    "label": "state revenue sharing",
+    "amount": 3801723.0,
+    "page": 8
+   },
+   {
+    "label": "State repayment for business-equipment tax breaks (BETE)",
+    "amount": 2981140.0,
+    "page": 8
+   },
+   {
+    "label": "ambulance billing",
+    "amount": 1625000.0,
+    "page": 11
+   },
+   {
+    "label": "State repayment for the homestead exemption",
+    "amount": 1008359.0,
+    "page": 8
+   }
+  ]
+ },
  "causes": [
   {
    "label": "Wages",
