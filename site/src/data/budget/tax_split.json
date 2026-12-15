@@ -1,0 +1,47 @@
+{
+ "fy": 2027,
+ "total": 62242943,
+ "bills": 7798,
+ "groups": {
+  "residential": {
+   "tax": 35334942,
+   "bills": 6574
+  },
+  "commercial": {
+   "tax": 14907496,
+   "bills": 416
+  },
+  "industrial": {
+   "tax": 9787283,
+   "bills": 164
+  },
+  "equipment": {
+   "tax": 2213222,
+   "bills": 644
+  }
+ },
+ "residential_kinds": [
+  {
+   "label": "Single-family houses",
+   "tax": 24109166
+  },
+  {
+   "label": "Condos",
+   "tax": 4919540
+  },
+  {
+   "label": "Two- and three-family houses",
+   "tax": 4670063
+  },
+  {
+   "label": "Four-unit buildings and lots with several houses",
+   "tax": 1157088
+  },
+  {
+   "label": "Mobile homes, vacant home lots and woodland",
+   "tax": 479085
+  }
+ ],
+ "re_url": "https://www.westbrookmaine.gov/DocumentCenter/View/6289/FY-2027-RE-COMMITMENT-BOOK",
+ "pp_url": "https://www.westbrookmaine.gov/DocumentCenter/View/6288/FY-2027-PP-COMMITMENT-BOOK-"
+}
