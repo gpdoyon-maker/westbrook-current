@@ -55,13 +55,20 @@ header.top h1{font-size:17px;margin:0;font-weight:700}
 .view{display:flex;flex-direction:column;gap:16px}
 h2.vt{font-size:19px;margin:0}
 .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
-.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.tiles .op{align-self:center;font-size:30px;font-weight:700;color:var(--muted);text-align:center;min-width:18px}
+.tile.sum{border:2px solid var(--blue);background:var(--blue-soft)}
+.rate{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;background:var(--amber-soft);border:2px solid var(--amber);border-radius:10px;padding:12px 16px;text-decoration:none;color:inherit}
+.rate .v{font-size:24px;font-weight:700;color:var(--amber)}
+.rate .k{font-size:13px;color:var(--muted)}
+.rate .how{font-size:15px;line-height:1.5}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit}
 .tile:hover{border-color:var(--blue)}
 .tile .k{font-size:13px;color:var(--muted)}
 .tile .v{font-size:22px;font-weight:700;margin-top:2px}
 .tile .s{font-size:13px;color:var(--muted)}
-.paid{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
+.paid p:first-child{margin-top:0}
+.paid{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5}
 .paid .eq{font-size:16px}
 .paid p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -139,7 +146,8 @@ dl.terms dt{font-weight:700}
 dl.terms dd{margin:2px 0 0;font-size:14px}
 .foot{font-size:13px;color:var(--muted);margin:0}
 @media (max-width:900px){
-  .tiles,.steps{grid-template-columns:repeat(2,minmax(0,1fr))} .crumb{display:none}
+  .tiles{grid-template-columns:1fr} .tiles .op{font-size:24px;line-height:1}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))} .crumb{display:none}
   .tl li .lbl,.tl li .w{display:none}
   .hide-sm{display:none}
 }
@@ -181,7 +189,8 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
 
     <section class="view" id="v-overview" aria-labelledby="h-ov">
       <div><h2 class="vt" id="h-ov">Overview</h2><p class="sub" id="ovsub"></p></div>
-      <div class="tiles" id="tiles"></div>
+      <div class="tiles" id="tiles" role="group" aria-label="How this year's budget adds up"></div>
+      <a class="rate" id="rate" href="#bill"></a>
       <div class="paid" id="paid"></div>
       <div class="card"><div class="ch"><h3>The 8 steps, and when they happen</h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
     </section>
@@ -249,18 +258,24 @@ $('practiceBar').innerHTML = `<b>No ${TL.budget_year} budget has been proposed y
 $('ovsub').textContent = `Where the ${TL.budget_year} budget stands, as of ${fdate(TL.as_of,{month:'long',day:'numeric',year:'numeric'})}.`;
 const cats = C.categories.map(c=>({...c, a:sum(A,c.spend_keys), b:sum(B,c.spend_keys)}));
 const totA = cats.reduce((s,c)=>s+c.a,0), totB = cats.reduce((s,c)=>s+c.b,0);
-$('tiles').innerHTML = [
-  ['Where we are', `Step ${cur} of 8`, cs.title, '#overview'],
-  [`This year's budget (FY${NXT})`, mshort(totB), `▲ ${pct(totA,totB).toFixed(1)}% from FY${CUR}`, '#budget'],
-  [`From property taxes this year`, mshort(B.total_tax_needs), `▲ ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}% from FY${CUR}`, '#budget'],
-  [`Tax rate this year, per $1,000`, '$'+B.rate.total.toFixed(2), `▲ $${(B.rate.total-A.rate.total).toFixed(2)} from FY${CUR}`, '#bill'],
-].map(t=>`<a class="tile" href="${t[3]}"><div class="k">${t[0]}</div><div class="v">${t[1]}</div><div class="s">${t[2]}</div></a>`).join('');
+// Gerry 2026-12-14: show X + Y = Z so it visibly adds up (whole dollars, so the parts total exactly), tax rate as the result
+const usd = n => '$' + Math.round(n).toLocaleString('en-US');
+const taxA = A.total_tax_needs - A.overlay, taxB = B.total_tax_needs - B.overlay;
+const othA = A.municipal_revenues + A.school_revenues, othB = B.municipal_revenues + B.school_revenues;
+const up = (a,b) => `${b>=a?'▲':'▼'} ${Math.abs(pct(a,b)).toFixed(1)}% from FY${CUR}`;
+const tile = (k,v,sub,href,cls='') => `<a class="tile ${cls}" href="${href}"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${sub}</div></a>`;
+$('tiles').innerHTML = tile('Property taxes for the budget', usd(taxB), up(taxA,taxB), '#bill')
+  + `<div class="op" aria-hidden="true">+</div>`
+  + tile('State aid, excise tax, fees and other income', usd(othB), up(othA,othB), '#budget')
+  + `<div class="op" aria-hidden="true">=</div>`
+  + tile(`This year's budget (FY${NXT})`, usd(totB), up(totA,totB), '#budget', 'sum');
+$('rate').innerHTML = `<div><div class="k">Tax rate this year</div><div class="v">$${B.rate.total.toFixed(2)} per $1,000</div><div class="k">▲ $${(B.rate.total-A.rate.total).toFixed(2)} from FY${CUR}</div></div>`
+  + `<div class="how">${usd(B.total_tax_needs)} property taxes <span class="k">(${usd(taxB)} + ${usd(B.overlay)} overlay)</span><br>÷ ${usd(B.valuation)} total taxable property value × 1,000 = <b>$${B.rate.total.toFixed(2)}</b></div>`;
 // Gerry 2026-12-14: say where the money that is not property taxes comes from, and make it total out to the dollar
-{ const OI = D.other_income, oNow = B.municipal_revenues + B.school_revenues, taxForBudget = B.total_tax_needs - B.overlay;
-  const usd = n => '$' + Math.round(n).toLocaleString('en-US');
-  $('paid').innerHTML = `<div class="eq"><b>How this year's ${usd(totB)} is paid:</b> ${usd(taxForBudget)} from property taxes + ${usd(oNow)} from state aid, excise tax, fees and other income = <b>${usd(totB)}</b>. <a class="small" href="${S.tax_summary.url}">City tax sheet</a></div>`
+{ const OI = D.other_income, oNow = othB;
+  $('paid').innerHTML = ``
    + `<p><b>Where the ${usd(oNow)} comes from.</b> Schools: ${usd(B.school_revenues)}, mostly ${usd(OI.school_state_aid)} in state school aid (<a href="${S.school_presentation.url}#page=${OI.school_state_aid_page}">School slide ${OI.school_state_aid_page}</a>). City: ${usd(B.municipal_revenues)}. Its largest pieces in the Mayor's proposal: ${OI.city_pieces.map(c=>`${c.label} ${usd(c.amount)} (<a href="${D.binder_url}#page=${c.page}">binder p. ${c.page}</a>)`).join(', ')}. The rest is fees, permits, interest and transfers.</p>`
-   + `<p>The property-tax figure above (${mshort(B.total_tax_needs)}) is ${usd(B.total_tax_needs)}. It includes ${usd(B.overlay)} of overlay: money raised on top of the budget to cover tax abatements (reductions).</p>`;
+   + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}.</p>`;
 }
 $('stepsrc').innerHTML = `From the <a href="${TL.steps_source.url}">City's budget page</a>. "Last year" dates are from City records.`;
 $('steps').innerHTML = TL.steps.map(s=>`<div class="step ${s.n===cur?'cur':''}"><div class="n">Step ${s.n}${s.n===cur?' · We are here':s.n<cur?' · Done':''}</div><div class="t">${s.title}</div><div class="w"><b>${s.when}</b></div><div class="ly">Last year: ${s.last_year}</div><p>${s.what}</p></div>`).join('');
