@@ -169,6 +169,23 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
 details.more{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
 details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue)}
 details.more table{margin-top:6px}
+/* Detail panel takes the category's color from the bar chart (--cat, set in openCat) */
+aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:color-mix(in srgb,var(--cat) 30%,#fff)}
+.panel .ph{background:var(--cat);color:#fff;border-bottom:0}
+.panel .ph .small,.panel .xbtn{color:#fff}
+.panel .xbtn:focus-visible{outline-color:#fff}
+.panel .pb h3{color:var(--cat);font-size:14px;letter-spacing:.03em;border-bottom:2px solid var(--edge);padding-bottom:4px}
+.panel .box.ww{background:var(--tint);border-color:var(--edge);border-left:5px solid var(--cat)}
+.panel .pnums div div{background:transparent;padding:0}
+.panel .pnums>div{background:var(--tint);border:1px solid var(--edge)}
+.panel .pnums .k{color:var(--text)}
+.panel .pnums>div:last-child{background:var(--cat);border-color:var(--cat)}
+.panel .pnums>div:last-child .k,.panel .pnums>div:last-child .v{color:#fff}
+.panel .pb>div>table tr:nth-child(odd) td{background:var(--tint)}
+.panel details.dept:nth-of-type(odd) summary{background:var(--tint)}
+.panel details.dept summary:hover{background:var(--edge)}
+.panel details.dept summary:focus-visible,.panel details.dept[open] summary{background:var(--tint)}
+.panel details.dept[open] summary{font-weight:700}
 .practice .fyline{display:block;margin-top:4px}
 </style>
 </head>
@@ -339,6 +356,7 @@ let lastFocus = null;
 function openCat(id){
   const c = cats.find(x=>x.id===id); if(!c) return;
   lastFocus = document.activeElement;
+  $('panel').style.setProperty('--cat', c.color);
   $('pTitle').textContent = c.name;
   $('pSub').textContent = `FY${CUR} vs. FY${NXT} · ${(c.b/totB*100).toFixed(1)}% of the budget`;
   let extra = '';
