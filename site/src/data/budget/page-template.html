@@ -166,6 +166,9 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
   .tl .cap{margin-bottom:6px}
   header.top{height:46px}
 }
+details.more{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px}
+details.more summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue)}
+details.more table{margin-top:6px}
 .practice .fyline{display:block;margin-top:4px}
 </style>
 </head>
@@ -214,6 +217,14 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
     <section class="view" id="v-bill" aria-labelledby="h-bill" hidden>
       <div><h2 class="vt" id="h-bill">What it means for your tax bill</h2><p class="sub">Enter the Net Assessment from your Westbrook tax bill. That's your value after exemptions.</p></div>
       <div class="card"><div class="cb calc"><label for="tv"><b>Net Assessment</b></label><br><input id="tv" inputmode="numeric" placeholder="for example 300,000"><div id="calcOut" aria-live="polite" style="margin-top:12px"></div></div></div>
+      <div class="card" id="whopays"><div class="ch"><h3>Who pays the property taxes?</h3><span class="small" id="wpyear"></span></div><div class="cb">
+        <p style="margin:0 0 10px" id="wplead"></p>
+        <div class="stack" id="wpstack" role="img"></div>
+        <table><thead><tr><th>Type of property</th><th class="num">Tax billed</th><th class="num">Share</th></tr></thead><tbody id="wprows"></tbody></table>
+        <details class="more"><summary>What's in the residential share</summary><table><tbody id="wpkinds"></tbody></table>
+          <p class="small">The tax books don't say who lives in a home, so rented houses are counted here too. One apartment complex is coded by the City as a single-family house.</p></details>
+        <details class="more"><summary>How we counted</summary><p class="small" id="wphow"></p></details>
+      </div></div>
     </section>
 
     <section class="view" id="v-terms" aria-labelledby="h-terms" hidden>
@@ -229,6 +240,7 @@ dl.terms dd{margin:2px 0 0;font-size:14px}
 <script id="d-budget" type="application/json">/*DATA*/</script>
 <script id="d-reasons" type="application/json">/*REASONS*/</script>
 <script id="d-cats" type="application/json">/*CATS*/</script>
+<script id="d-split" type="application/json">/*SPLIT*/</script>
 <script id="d-tl" type="application/json">/*TL*/</script>
 <script>
 const J = id => JSON.parse(document.getElementById(id).textContent);
@@ -275,7 +287,8 @@ $('rate').innerHTML = `<div><div class="k">Tax rate this year</div><div class="v
 { const OI = D.other_income, oNow = othB;
   $('paid').innerHTML = ``
    + `<p><b>Where the ${usd(oNow)} comes from.</b> Schools: ${usd(B.school_revenues)}, mostly ${usd(OI.school_state_aid)} in state school aid (<a href="${S.school_presentation.url}#page=${OI.school_state_aid_page}">School slide ${OI.school_state_aid_page}</a>). City: ${usd(B.municipal_revenues)}. Its largest pieces in the Mayor's proposal: ${OI.city_pieces.map(c=>`${c.label} ${usd(c.amount)} (<a href="${D.binder_url}#page=${c.page}">binder p. ${c.page}</a>)`).join(', ')}. The rest is fees, permits, interest and transfers.</p>`
-   + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}.</p>`;
+   + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}.</p>`
+   + `<p><b>Who pays the property taxes:</b> about ${Math.round(J('d-split').groups.residential.tax/J('d-split').total*100)}% comes from residential property and the rest from business. <a href="#bill">See the split</a>.</p>`;
 }
 $('stepsrc').innerHTML = `From the <a href="${TL.steps_source.url}">City's budget page</a>. "Last year" dates are from City records.`;
 $('steps').innerHTML = TL.steps.map(s=>`<div class="step ${s.n===cur?'cur':''}"><div class="n">Step ${s.n}${s.n===cur?' · We are here':s.n<cur?' · Done':''}</div><div class="t">${s.title}</div><div class="w"><b>${s.when}</b></div><div class="ly">Last year: ${s.last_year}</div><p>${s.what}</p></div>`).join('');
@@ -292,7 +305,7 @@ $('budsub').textContent = `This year's budget (FY${NXT}, final), by category.`;
 $('mkyear').textContent = `FY${NXT} total: ${money(totB)}`;
 $('stack').setAttribute('aria-label', cats.map(c=>`${c.name} ${(c.b/totB*100).toFixed(1)}%`).join(', '));
 $('stack').innerHTML = cats.map(c=>`<span aria-hidden="true" style="width:${c.b/totB*100}%;background:${c.color}">${c.name.split(' ')[0]} ${Math.round(c.b/totB*100)}%</span>`).join('');
-const fitStack = () => document.querySelectorAll('#stack span').forEach(s=>{ s.classList.remove('nolbl'); if(s.scrollWidth>s.clientWidth+1) s.classList.add('nolbl'); });
+const fitStack = () => document.querySelectorAll('.stack span').forEach(s=>{ s.classList.remove('nolbl'); if(s.scrollWidth>s.clientWidth+1) s.classList.add('nolbl'); });
 addEventListener('resize', fitStack);
 $('makeup').innerHTML = cats.map(c=>`<tr><td><span class="dot" style="background:${c.color}"></span><b>${c.name}</b><div class="what">${c.what}</div></td><td class="num">${mshort(c.b)}</td><td class="num"><b>${(c.b/totB*100).toFixed(1)}%</b></td></tr>`).join('')
   + `<tr class="tot"><td>Total</td><td class="num">${mshort(totB)}</td><td class="num">100%</td></tr>`;
@@ -353,6 +366,29 @@ function calc(){
 }
 $('tv').addEventListener('input',calc);
 
+// ---- who pays the property taxes (our tally of the City's tax commitment books; tax_split.py checks the totals)
+{ const W = J('d-split'), G = W.groups;
+  const rows = [
+    ['residential','Residential','Houses, condos, small apartment buildings and home lots','#07749b'],
+    ['commercial','Commercial','Stores, offices, medical buildings, nursing homes, child care','#00243d'],
+    ['industrial','Industrial and utilities','Factories, warehouses, the power plant, power lines, gas pipeline','#b45309'],
+    ['equipment','Business equipment','Machinery, computers, furniture and fixtures. The City calls this "personal property"','#7a5c8a']
+  ].map(([id,name,what,color])=>({id,name,what,color,tax:G[id].tax,p:G[id].tax/W.total*100}));
+  // shares to one decimal that add up to exactly 100.0
+  rows.forEach(r=>r.t=Math.floor(r.p*10));
+  const left = 1000-rows.reduce((s,r)=>s+r.t,0);
+  rows.slice().sort((a,b)=>(b.p*10%1)-(a.p*10%1)).slice(0,left).forEach(r=>r.t++);
+  const home = Math.round(rows[0].p);
+  $('wpyear').textContent = `FY${W.fy} tax bills: ${usd(W.total)}`;
+  $('wplead').innerHTML = `<b>About ${home}% comes from residential property and ${100-home}% from business.</b> Everyone pays the same tax rate. The City's budget shows property taxes as one total, so we added up the tax bills by type.`;
+  $('wpstack').setAttribute('aria-label', rows.map(r=>`${r.name} ${(r.t/10).toFixed(1)}%`).join(', '));
+  $('wpstack').innerHTML = rows.map(r=>`<span aria-hidden="true" style="width:${r.p}%;background:${r.color}">${r.name.split(' ')[0]} ${(r.t/10).toFixed(1)}%</span>`).join('');
+  $('wprows').innerHTML = rows.map(r=>`<tr><td><span class="dot" style="background:${r.color}"></span><b>${r.name}</b><div class="what">${r.what}</div></td><td class="num">${usd(r.tax)}</td><td class="num"><b>${(r.t/10).toFixed(1)}%</b></td></tr>`).join('')
+    + `<tr class="tot"><td>Total</td><td class="num">${usd(W.total)}</td><td class="num">100%</td></tr>`;
+  $('wpkinds').innerHTML = W.residential_kinds.map(k=>`<tr><td>${k.label}</td><td class="num">${usd(k.tax)}</td></tr>`).join('') + `<tr class="tot"><td>Residential total</td><td class="num">${usd(G.residential.tax)}</td></tr>`;
+  $('wphow').innerHTML = `This is our count, not a City figure. We added up all ${W.bills.toLocaleString('en-US')} bills in the City's FY${W.fy} <a href="${W.re_url}">real estate</a> and <a href="${W.pp_url}">personal property</a> tax books, using the type code the City gives each property. The total is $${W.total-B.total_tax_needs} more than the <a href="${S.tax_summary.url}">City's tax calculation</a> because each bill is rounded to the cent. Some codes are a judgment call: nursing homes count as commercial, for example.`;
+}
+
 // ---- terms: only those used 2+ times across the page's words
 const TERMS = [
   ['Tax rate (mill rate)', /tax rate|mill rate|per \$1,000/gi, 'Dollars of property tax per $1,000 of your Net Assessment. FY2027: $16.10.'],
@@ -379,7 +415,7 @@ function route(){
   const view = ['overview','notes','budget','bill','terms'].includes(v)?v:'overview';
   document.querySelectorAll('.view').forEach(s=>s.hidden = s.id!=='v-'+view);
   document.querySelectorAll('.rail a.nav').forEach(a=>{ if(a.getAttribute('href')==='#'+view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-  if(view==='budget') fitStack();
+  if(view==='budget'||view==='bill') fitStack();
   if(view==='budget' && sub) openCat(sub); else { closeCat(); window.scrollTo(0,0); }
 }
 addEventListener('hashchange',route); route();
