@@ -63,6 +63,11 @@ h2.vt{font-size:19px;margin:0}
 .rate .k{font-size:13px;color:var(--muted)}
 .rate .how{font-size:15px;line-height:1.5}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit}
+.browse{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blue);border:2px solid var(--blue);border-radius:10px;padding:12px 16px;text-decoration:none;color:#fff}
+.browse:hover{background:#055d7d;border-color:#055d7d}
+.browse .t{display:block;font-size:18px;font-weight:700}
+.browse .d{display:block;font-size:14px}
+.browse svg{width:26px;height:26px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .tile:hover{border-color:var(--blue)}
 .tile .k{font-size:13px;color:var(--muted)}
 .tile .v{font-size:22px;font-weight:700;margin-top:2px}
@@ -211,6 +216,7 @@ aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:co
       <div><h2 class="vt" id="h-ov">Overview</h2><p class="sub" id="ovsub"></p></div>
       <div class="tiles" id="tiles" role="group" aria-label="How this year's budget adds up"></div>
       <a class="rate" id="rate" href="#bill"></a>
+      <a class="browse" href="#overview/departments"><span><span class="t">Browse City departments</span><span class="d">See the budget for Police, Fire and Rescue, Streets, the Library and more, and what changed from last year.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <div class="paid" id="paid"></div>
       <div class="card"><div class="ch"><h3>The 8 steps, and when they happen</h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
     </section>
@@ -353,25 +359,29 @@ function deptRows(){
       <div class="links" style="margin-top:6px"><a href="${d.url}">Budget binder pages</a>${pres?`<a href="https://www.westbrookmaine.gov/DocumentCenter/View/${pres}">Department presentation</a>`:''}</div></div></details>`;}).join('');
 }
 let lastFocus = null;
-function openCat(id){
+function openCat(id, toDepts){
   const c = cats.find(x=>x.id===id); if(!c) return;
   lastFocus = document.activeElement;
   $('panel').style.setProperty('--cat', c.color);
   $('pTitle').textContent = c.name;
   $('pSub').textContent = `FY${CUR} vs. FY${NXT} · ${(c.b/totB*100).toFixed(1)}% of the budget`;
   let extra = '';
-  if(id==='city') extra = `<div><h3>Departments, biggest increase first</h3><p class="small" style="margin:0 0 6px">Tap a department for details. Figures are the Mayor's proposal; the Council's final total was $66,695 lower and wasn't published by department.</p>${deptRows()}</div>`;
+  if(id==='city') extra = `<div><h3 id="deptHead" tabindex="-1">Departments, biggest increase first</h3><p class="small" style="margin:0 0 6px">Tap a department for details. Figures are the Mayor's proposal; the Council's final total was $66,695 lower and wasn't published by department.</p>${deptRows()}</div>`;
   if(id==='school'){ const sc=D.school; extra = `<div><h3>FY${NXT} school spending by area</h3><table>${Object.entries(sc.FY2027_cost_centers).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]).map(e=>`<tr><td>${e[0]}</td><td class="num">${mshort(e[1])}</td></tr>`).join('')}</table><p class="small"><a href="${S.council_apr27_packet.url}#page=69">Referendum notice, packet p. 69</a></p></div>
      <div><h3>How the school budget moved</h3><table>${sc.timeline.map(t=>`<tr><td>${t.label}</td><td class="num">${mshort(t.amount)}</td></tr>`).join('')}</table><p class="small"><a href="${S.school_presentation.url}#page=13">School slide 13</a></p></div>`; }
   $('pBody').innerHTML = `<div class="box ww"><p><b>What it is:</b> ${c.what}</p><p><b>Why it matters:</b> ${c.why}</p><a class="small" href="${c.what_src.url}">${c.what_src.label}</a></div>
    <div class="pnums"><div><div class="k">FY${CUR}</div><div class="v">${mshort(c.a)}</div></div><div><div class="k">FY${NXT}</div><div class="v">${mshort(c.b)}</div></div><div><div class="k">Change</div><div class="v">${pct(c.a,c.b)>0?'▲':'▼'} ${Math.abs(pct(c.a,c.b)).toFixed(1)}%</div></div></div>
    ${c.revenue_key?`<p class="small" style="margin:0">In FY${NXT}, other income covers ${mshort(B[c.revenue_key])} of this and property taxes cover ${mshort(B[c.tax_key])}.</p>`:''}
    <div><h3>Why it changed</h3><ul class="reasons">${c.reasons.map(r=>`<li><span class="tag ${r.tag}">${r.tag}</span>${r.text}<div class="links" style="margin-top:3px">${r.links.map(lk).join('')}</div></li>`).join('')}</ul></div>${extra}`;
-  $('panel').classList.add('open'); $('pClose').focus();
+  $('panel').classList.add('open'); $('pBody').scrollTop = 0; $('pClose').focus();
+  // Overview's "Browse City departments" lands on the department list, not the top of the panel
+  if(toDepts){ const h=$('deptHead'), b=$('pBody'); b.scrollTop = h.getBoundingClientRect().top - b.getBoundingClientRect().top - 12; h.focus({preventScroll:true}); }
 }
 function closeCat(){ if($('panel').classList.contains('open')){ $('panel').classList.remove('open'); if(lastFocus) lastFocus.focus(); } }
-$('pClose').addEventListener('click',()=>{ location.hash='budget'; });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('panel').classList.contains('open')) location.hash='budget'; });
+// closing returns to the view the panel was opened from (Overview or Budget)
+const panelHome = () => location.hash.startsWith('#overview') ? 'overview' : 'budget';
+$('pClose').addEventListener('click',()=>{ location.hash=panelHome(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('panel').classList.contains('open')) location.hash=panelHome(); });
 
 // ---- your bill
 function calc(){
@@ -427,14 +437,17 @@ const words = [document.querySelector('main').textContent, ...C.categories.flatM
 const used = TERMS.map(t=>({t, n:(words.match(t[1])||[]).length})).filter(x=>x.n>=2).sort((a,b)=>a.t[0].localeCompare(b.t[0]));
 $('termlist').innerHTML = used.map(x=>`<div><dt>${x.t[0]}</dt><dd>${x.t[2]}</dd></div>`).join('');
 
-// ---- routing: #overview #notes #budget #budget/<category> #bill #terms
+// ---- routing: #overview #overview/departments #notes #budget #budget/<category> #bill #terms
 function route(){
   const [v, sub] = (location.hash||'#overview').slice(1).split('/');
   const view = ['overview','notes','budget','bill','terms'].includes(v)?v:'overview';
   document.querySelectorAll('.view').forEach(s=>s.hidden = s.id!=='v-'+view);
   document.querySelectorAll('.rail a.nav').forEach(a=>{ if(a.getAttribute('href')==='#'+view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(view==='budget'||view==='bill') fitStack();
-  if(view==='budget' && sub) openCat(sub); else { closeCat(); window.scrollTo(0,0); }
+  if(view==='budget' && sub) openCat(sub);
+  else if(view==='overview' && sub==='departments') openCat('city', true);
+  else if(view==='overview' && $('panel').classList.contains('open') && lastFocus && lastFocus.closest('#v-overview')) closeCat(); // back to the button, not the top of the page
+  else { closeCat(); window.scrollTo(0,0); }
 }
 addEventListener('hashchange',route); route();
 
