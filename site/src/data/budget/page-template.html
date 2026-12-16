@@ -50,6 +50,13 @@ header.top h1{font-size:17px;margin:0;font-weight:700}
 .tl li .w{display:block;font-weight:400;color:var(--muted)}
 .tl li .here{display:inline-block;margin-top:3px;font-size:11px;font-weight:700;background:var(--amber-soft);color:var(--amber);padding:0 6px;border-radius:8px}
 .practice{background:var(--amber-soft);color:#5c3a00;font-size:13px;padding:7px 22px;border-bottom:1px solid #f0dcb4}
+/* Gerry 2026-12-16: hard line between next year's process (above) and this year's budget (below) */
+.yearnow{border-top:6px solid var(--side);padding:18px 22px 0;text-align:center}
+.yearnow[hidden]{display:none}
+.yearnow h2{font-size:30px;line-height:1.2;margin:0}
+.yearnow .eff{font-size:17px;font-weight:700;color:var(--blue);margin:4px 0 0}
+.yearnow .cmp{font-size:14px;color:var(--muted);margin:4px 0 0}
+@media (max-width:700px){.yearnow{padding:14px 14px 0}.yearnow h2{font-size:25px}.yearnow .eff{font-size:16px}}
 .wrap{padding:18px 22px 40px;display:flex;flex-direction:column;gap:16px;max-width:1100px;width:100%}
 .view[hidden]{display:none}
 .view{display:flex;flex-direction:column;gap:16px}
@@ -210,15 +217,16 @@ aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:co
     <div class="tl" id="tl" role="region" aria-label="Budget timeline"></div>
   </div>
   <div class="practice" id="practiceBar"></div>
+  <div class="yearnow" id="yearNow"><h2>2026–2027 Budget</h2><p class="eff">This year's current budget, in effect now</p><p class="cmp" id="yearCmp"></p></div>
   <div class="wrap" id="content">
 
     <section class="view" id="v-overview" aria-labelledby="h-ov">
-      <div><h2 class="vt" id="h-ov">Overview</h2><p class="sub" id="ovsub"></p></div>
+      <div><h2 class="vt" id="h-ov">This year's current budget at a glance</h2><p class="sub" id="ovsub"></p></div>
       <div class="tiles" id="tiles" role="group" aria-label="How this year's budget adds up"></div>
       <a class="rate" id="rate" href="#bill"></a>
       <a class="browse" href="#overview/departments"><span><span class="t">Browse City departments</span><span class="d">See the budget for Police, Fire and Rescue, Streets, the Library and more, and what changed from last year.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <div class="paid" id="paid"></div>
-      <div class="card"><div class="ch"><h3>The 8 steps, and when they happen</h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
+      <div class="card"><div class="ch"><h3 id="stepsTitle"></h3><span class="small" id="stepsrc"></span></div><div class="cb"><div class="steps" id="steps"></div></div></div>
     </section>
 
     <section class="view" id="v-notes" aria-labelledby="h-notes" hidden>
@@ -284,13 +292,14 @@ $('gen').textContent = D.generated;
 
 // ---- pinned timeline
 const cur = TL.current_step, cs = TL.steps[cur-1];
-$('tl').innerHTML = `<div class="cap"><b>${TL.budget_year} budget</b><span class="small">${TL.budget_year_span}</span><span class="now">Step ${cur} of ${TL.steps.length}: ${cs.short} (${cs.when})</span></div>
+$('tl').innerHTML = `<div class="cap"><b>Next year's budget (${TL.budget_year})</b><span class="small">${TL.budget_year_span}</span><span class="now">Step ${cur} of ${TL.steps.length}: ${cs.short} (${cs.when})</span></div>
 <ol>${TL.steps.map(s=>`<li class="${s.n<cur?'done':s.n===cur?'cur':''}"><span class="lbl">${s.n}. ${s.short}</span><span class="w">${s.when}</span>${s.n===cur?'<span class="here">We are here</span>':''}<span class="skip">${s.n<cur?'done':s.n===cur?'current step':'not started'}</span></li>`).join('')}</ol>`;
-$('practiceBar').innerHTML = `<b>No ${TL.budget_year} budget has been proposed yet.</b> The Mayor presents it in early April. Until then, the figures below compare <b>this year's budget</b> (FY${NXT}, July 2026 – June 2027, final) with <b>last year's</b> (FY${CUR}).`
-  + `<span class="fyline">Each budget year runs July 1 to June 30 and is named for the year it ends: FY2026 ran July 1, 2025 – June 30, 2026; FY2027 runs July 1, 2026 – June 30, 2027; FY2028 will run July 1, 2027 – June 30, 2028.</span>`;   // Gerry 2026-12-14: say plainly when each budget year starts and ends
+$('practiceBar').innerHTML = `<b>No ${TL.budget_year} budget has been proposed or approved yet.</b> All we have for next year is the timeline above, and it's at step ${cur} of ${TL.steps.length}. The Mayor presents a proposed budget in early April.`;
+// Gerry 2026-12-14: say plainly when each budget year starts and ends
+$('yearCmp').textContent = `It runs July 1, 2026 – June 30, 2027. The City calls it FY${NXT}, for the year it ends. We compare it with last year's budget, FY${CUR} (July 1, 2025 – June 30, 2026).`;
 
 // ---- overview
-$('ovsub').textContent = `Where the ${TL.budget_year} budget stands, as of ${fdate(TL.as_of,{month:'long',day:'numeric',year:'numeric'})}.`;
+$('ovsub').textContent = `The approved 2026–2027 totals, compared with last year's.`;
 const cats = C.categories.map(c=>({...c, a:sum(A,c.spend_keys), b:sum(B,c.spend_keys)}));
 const totA = cats.reduce((s,c)=>s+c.a,0), totB = cats.reduce((s,c)=>s+c.b,0);
 // Gerry 2026-12-14: show X + Y = Z so it visibly adds up (whole dollars, so the parts total exactly), tax rate as the result
@@ -313,6 +322,7 @@ $('rate').innerHTML = `<div><div class="k">Tax rate this year</div><div class="v
    + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}.</p>`
    + `<p><b>Who pays the property taxes:</b> about ${Math.round(J('d-split').groups.residential.tax/J('d-split').total*100)}% comes from residential property and the rest from business. <a href="#bill">See the split</a>.</p>`;
 }
+$('stepsTitle').textContent = `Next year's budget (${TL.budget_year}): the 8 steps, and when they happen`;
 $('stepsrc').innerHTML = `From the <a href="${TL.steps_source.url}">City's budget page</a>. "Last year" dates are from City records.`;
 $('steps').innerHTML = TL.steps.map(s=>`<div class="step ${s.n===cur?'cur':''}"><div class="n">Step ${s.n}${s.n===cur?' · We are here':s.n<cur?' · Done':''}</div><div class="t">${s.title}</div><div class="w"><b>${s.when}</b></div><div class="ly">Last year: ${s.last_year}</div><p>${s.what}</p></div>`).join('');
 
@@ -443,6 +453,7 @@ function route(){
   const view = ['overview','notes','budget','bill','terms'].includes(v)?v:'overview';
   document.querySelectorAll('.view').forEach(s=>s.hidden = s.id!=='v-'+view);
   document.querySelectorAll('.rail a.nav').forEach(a=>{ if(a.getAttribute('href')==='#'+view) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $('yearNow').hidden = view==='notes'||view==='terms';   // only where this year's figures are shown
   if(view==='budget'||view==='bill') fitStack();
   if(view==='budget' && sub) openCat(sub);
   else if(view==='overview' && sub==='departments') openCat('city', true);
