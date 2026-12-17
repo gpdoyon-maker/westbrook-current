@@ -2,7 +2,7 @@
   "slug": "food",
   "title": "Help Getting Food",
   "intro": "If money is tight, you do not have to go hungry. Some help is free for anyone. Some depends on your income. Start with the step that fits you.",
-  "lastChecked": "2026-10-16",
+  "lastChecked": "2026-12-17",
   "emergency": {
     "title": "Need food today?",
     "text": "Dial 211 any time to find food near you, or text your ZIP code to 898-211.",
@@ -99,12 +99,12 @@
       "name": "The Locker Project at Walker Memorial Library",
       "chip": "First Thursday, 11 a.m. to noon",
       "chipKind": "none",
-      "summary": "Free fresh food for anyone to take home, on the first Thursday of each month in the library’s Youth Program Room. Next visits: Nov. 5 and Dec. 3.",
+      "summary": "Free fresh food for anyone to take home, on the first Thursday of each month in the library’s Youth Program Room. Next visits: Jan. 7, Feb. 4 and March 4, 2027.",
       "know": "Bring a bag or box if you can. Dates can change, so check the City calendar or call the Locker Project.",
       "phone": "(207) 899-9540",
       "phoneHref": "tel:+12078999540",
       "sourceLabel": "westbrookmaine.gov: Locker Project event",
-      "sourceUrl": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3650"
+      "sourceUrl": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3742"
     },
     {
       "id": "foodmap",
@@ -112,10 +112,10 @@
       "name": "Good Shepherd Food Bank: Food Map",
       "chip": "Open to anyone",
       "chipKind": "none",
-      "summary": "A map of pantries, meal sites and other food help across Maine. It includes a mobile pantry called the Food Mobile.",
-      "know": "Open the official page and choose the Food Map. Check hours with each place before you go.",
-      "sourceLabel": "gsfb.org: get help",
-      "sourceUrl": "https://www.gsfb.org/get-help/"
+      "summary": "A map of pantries, meal sites and other food help across Maine.",
+      "know": "Type in your town or ZIP code. Check hours with each place before you go.",
+      "sourceLabel": "gsfb.org: Food Map",
+      "sourceUrl": "https://www.gsfb.org/food-map/"
     },
     {
       "id": "211",
@@ -128,7 +128,7 @@
       "phone": "211",
       "phoneHref": "tel:211",
       "sourceLabel": "211maine.org",
-      "sourceUrl": "https://211maine.org/?p=1431"
+      "sourceUrl": "https://211maine.org/"
     },
     {
       "id": "snap",
@@ -160,14 +160,14 @@
       "id": "mow",
       "tag": "For seniors",
       "name": "Meals on Wheels",
-      "chip": "No income limit",
-      "chipKind": "none",
-      "summary": "Meals brought to your home by the Southern Maine Agency on Aging. It is for people age 60 and older who are mostly homebound and cannot easily make meals.",
-      "know": "A $3.50 gift per meal is suggested. No one is turned away if they cannot pay. Fill out the online form or call. The page says it serves York and Cumberland counties.",
-      "phone": "1-800-427-7411",
-      "phoneHref": "tel:+18004277411",
-      "sourceLabel": "smaaa.org: Meals on Wheels",
-      "sourceUrl": "https://smaaa.org/services-for-older-adults/nutrition/meals-on-wheels/"
+      "chip": "Waitlist for new people",
+      "chipKind": "limit",
+      "summary": "Meals brought to your home by AgeMaine, which used to be the Southern Maine Agency on Aging. It is for people age 60 and older, or under 60 and getting Social Security Disability Insurance (SSDI), who have trouble leaving home or making meals.",
+      "know": "New people go on a waitlist right now, but you can still sign up by phone or with the online form. Ask about other food help while you wait. There is no income limit. A $3.50 gift per meal is suggested, and no one is turned away if they cannot pay.",
+      "phone": "207-396-6500",
+      "phoneHref": "tel:+12073966500",
+      "sourceLabel": "agemaine.org: Meals on Wheels",
+      "sourceUrl": "https://www.agemaine.org/get-help/nutrition/meals-on-wheels/"
     },
     {
       "id": "csfp",
@@ -186,14 +186,14 @@
       "id": "cafe",
       "tag": "For seniors",
       "name": "Community Cafes",
-      "chip": "Call to ask who can come",
+      "chip": "Age 60+, reserve ahead",
       "chipKind": "info",
-      "summary": "Lunches with other people, run by the Southern Maine Agency on Aging in York and Cumberland counties.",
-      "know": "Ask which cafes are close to Westbrook, and what days they meet.",
-      "phone": "1-800-427-7411",
-      "phoneHref": "tel:+18004277411",
-      "sourceLabel": "smaaa.org: nutrition",
-      "sourceUrl": "https://smaaa.org/services-for-older-adults/nutrition/"
+      "summary": "Meals with other people, run by AgeMaine in York and Cumberland counties.",
+      "know": "None of the cafes listed are in Westbrook, but there are some in Portland, South Portland and Scarborough. Reserve 48 hours ahead. A $9 gift per meal is suggested. People under 60 can come and pay full price.",
+      "phone": "207-396-6500",
+      "phoneHref": "tel:+12073966500",
+      "sourceLabel": "agemaine.org: Community Cafés",
+      "sourceUrl": "https://www.agemaine.org/get-help/nutrition/community-cafes/"
     },
     {
       "id": "ga",

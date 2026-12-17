@@ -2,12 +2,12 @@
   "slug": "heating",
   "title": "Help Paying for Heat",
   "intro": "Heating costs a lot in Maine winters. Help comes from a few places. Check your income, then follow the steps in order.",
-  "lastChecked": "2026-10-14",
+  "lastChecked": "2026-12-17",
   "emergency": {
     "lowFuelTitle": "Almost out of fuel?",
     "lowFuelText": "Call the local agency now to book an appointment:",
-    "phone": "(207) 553-5800",
-    "phoneHref": "tel:+12075535800",
+    "phone": "(207) 553-5900",
+    "phoneHref": "tel:+12075535900",
     "dangerTitle": "Life-threatening emergency?",
     "dangerText": "Call 911. For help finding fuel funds any time, dial 211."
   },
@@ -58,7 +58,8 @@
       "Proof of income for everyone in your home, and your other money records",
       "Recent heating and electric bills",
       "Your fuel type and your fuel dealer's name",
-      "Names and birth dates for everyone in your home"
+      "Names, birth dates and Social Security numbers for everyone in your home",
+      "Proof of citizenship or legal status for everyone in your home"
     ],
     "note": "Bring all of your financial records to your appointment. Each program may ask for more, so check its official page."
   },
@@ -116,9 +117,9 @@
       "id": "toa",
       "tag": "Your local agency",
       "name": "The Opportunity Alliance",
-      "summary": "Takes heating applications for Cumberland County, which includes Westbrook. Call first to make an appointment. Please do not walk in.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "summary": "Takes heating applications for Cumberland County, which includes Westbrook. Apply online at mainehousing.org/heap, or call for an appointment. Please do not walk in.",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
       "sourceLabel": "opportunityalliance.org/heap",
       "sourceUrl": "https://www.opportunityalliance.org/heap"
     },
@@ -129,9 +130,9 @@
       "chip": "Income limit applies",
       "chipKind": "limit",
       "summary": "Help paying part of your heating bill. The money goes to your fuel dealer. It does not cover the whole winter.",
-      "know": "Homeowners and renters under the income limit. Apply from August through May.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "know": "Homeowners and renters under the income limit. Applications are open until May 29, 2027, or until the money runs out. You can apply online or by phone.",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
       "sourceLabel": "mainehousing.org/heap",
       "sourceUrl": "https://www.mainehousing.org/heap"
     },
@@ -139,12 +140,12 @@
       "id": "ecip",
       "tag": "Emergency fuel",
       "name": "Energy Crisis Intervention Program (ECIP)",
-      "chip": "Waiting on funding, expected in November",
+      "chip": "November through April",
       "chipKind": "limit",
-      "summary": "Emergency fuel when you are almost out. You need an approved HEAP application first. It usually opens November 1.",
-      "know": "This year the agency is waiting to hear about funding, which it expects sometime in November 2026. The start date and amount will be shared when they are announced. Until then, call to ask.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "summary": "Emergency fuel when you are almost out. You need an approved HEAP application first. It runs from November 1 to April 30.",
+      "know": "You may qualify with less than a quarter tank of oil, kerosene or propane, or 7 days or less of other fuel, and no HEAP money left. Amounts can change, so ask when you call.",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
       "sourceLabel": "opportunityalliance.org/ecip",
       "sourceUrl": "https://www.opportunityalliance.org/ecip"
     },
@@ -155,11 +156,11 @@
       "chip": "Income limit applies",
       "chipKind": "limit",
       "summary": "Money to repair or replace a heating system. Homes with no heat come first.",
-      "know": "Some households pay part of the cost.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "know": "Community Concepts runs this program for Cumberland County. Some households pay part of the cost.",
+      "phone": "(207) 795-4065",
+      "phoneHref": "tel:+12077954065",
       "sourceLabel": "mainehousing.org: CHIP",
-      "sourceUrl": "https://mainehousing.org/programs-services/energy/energydetails/CHIP"
+      "sourceUrl": "https://mainehousing.org/programs-services/HomeImprovement/homeimprovementdetail/Central-Heating-Improvement-Program"
     },
     {
       "id": "weatherization",
@@ -168,9 +169,9 @@
       "chip": "Income limit applies",
       "chipKind": "limit",
       "summary": "A free home energy check, then work like sealing air leaks and adding insulation.",
-      "know": "Renters need the landlord to agree to the work.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "know": "Community Concepts runs this program for Cumberland County. Renters need the landlord to agree to the work.",
+      "phone": "(207) 795-4065",
+      "phoneHref": "tel:+12077954065",
       "sourceLabel": "mainehousing.org: Weatherization",
       "sourceUrl": "https://mainehousing.org/programs-services/HomeImprovement/homeimprovementdetail/weatherization"
     },
@@ -196,21 +197,20 @@
       "phone": "(866) 376-2463",
       "phoneHref": "tel:+18663762463",
       "sourceLabel": "efficiencymaine.com: Mobile Home Initiative",
-      "sourceUrl": "https://www.efficiencymaine.com/at-home/mobile-home-initiative/",
-      "checked": "2026-10-23"
+      "sourceUrl": "https://www.efficiencymaine.com/at-home/mobile-home-initiative/"
     },
     {
       "id": "vefa",
       "tag": "Veterans",
-      "name": "Veterans’ Emergency Financial Assistance",
+      "name": "Veterans’ Emergency Financial Assistance Program (VEFAP)",
       "chip": "Based on need, not a set income limit",
       "chipKind": "info",
-      "summary": "One-time emergency money for Maine veterans with no savings or other help.",
-      "know": "Ask if heating costs count. Contact Easterseals Maine.",
-      "phone": "(207) 828-0754 ext. 1004",
-      "phoneHref": "tel:+12078280754,1004",
-      "sourceLabel": "maine.gov/veterans: VEFA",
-      "sourceUrl": "https://www.maine.gov/veterans/benefits/tax-finance-benefits/vefa.html"
+      "summary": "Emergency money, up to $2,000, for Maine veterans with no savings or other help.",
+      "know": "The state says it can help with utilities and other urgent costs, so ask if heating fuel counts. Fedcap’s Veterans Forward program takes the applications. There is an online form on the official page.",
+      "phone": "(844) 653-0316",
+      "phoneHref": "tel:+18446530316",
+      "sourceLabel": "maine.gov/veterans: assistance for veterans",
+      "sourceUrl": "https://www.maine.gov/veterans/maine-veterans-assistance"
     },
     {
       "id": "211",
@@ -223,7 +223,7 @@
       "phone": "211",
       "phoneHref": "tel:211",
       "sourceLabel": "211maine.org",
-      "sourceUrl": "https://211maine.org/?p=1431"
+      "sourceUrl": "https://211maine.org/"
     },
     {
       "id": "ga",
