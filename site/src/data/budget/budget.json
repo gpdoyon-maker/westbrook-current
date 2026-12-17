@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-17",
  "practice": true,
  "years": {
   "cur": 2026,
@@ -9,6 +9,25 @@
   "tax_summary": {
    "title": "Annual Budget & Tax Calculation FY 2026-2027 (final, updated July 13, 2026)",
    "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6297"
+  },
+  "tax_due": {
+   "title": "Real Estate & Personal Property Taxes: FY 2026-2027 quarterly due dates",
+   "url": "https://www.westbrookmaine.gov/177/Real-Estate-Personal-Property-Taxes",
+   "dates": "August 17 and November 16, 2026, and February 15 and May 17, 2027"
+  },
+  "assessment_lookup": {
+   "title": "City of Westbrook Assessing Online Database (search by address; value before exemptions)",
+   "url": "https://gis.vgsi.com/westbrookme/Search.aspx"
+  },
+  "tax_bills": {
+   "title": "City of Westbrook FY 2026-2027 real estate tax bills, by owner name",
+   "url": "https://www.westbrookmaine.gov/196/Tax-Bills"
+  },
+  "re_book": {
+   "title": "FY 2027 Real Estate Commitment Book (total value, exemptions, net value for every property)",
+   "url": "https://www.westbrookmaine.gov/DocumentCenter/View/6289",
+   "fy": 2027,
+   "homestead": 21000
   },
   "binder": {
    "title": "Full Budget Binder 2026-2027 (Mayor's proposed)",
