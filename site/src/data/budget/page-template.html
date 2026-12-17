@@ -104,7 +104,7 @@ tr.tot td{font-weight:700;background:#fafbfc}
 .small{font-size:13px;color:var(--muted)}
 .stack{display:flex;gap:2px;height:36px;border-radius:6px;overflow:hidden;margin:4px 0 10px;background:#fff}
 .stack span{display:flex;align-items:center;height:100%;min-width:4px;padding:0 6px;color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden}
-.stack span.nolbl{color:transparent;padding:0}
+.stack span.nolbl{padding:0}
 .statenote{font-size:13.5px;background:var(--grey-soft);border-radius:6px;padding:8px 10px;margin:10px 0 0}
 ul.notes{list-style:none;margin:0;padding:0}
 ul.notes li{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line)}
@@ -342,7 +342,7 @@ $('budsub').textContent = `This year's budget (FY${NXT}, final), by category.`;
 $('mkyear').textContent = `FY${NXT} total: ${money(totB)}`;
 $('stack').setAttribute('aria-label', cats.map(c=>`${c.name} ${(c.b/totB*100).toFixed(1)}%`).join(', '));
 $('stack').innerHTML = cats.map(c=>`<span aria-hidden="true" style="width:${c.b/totB*100}%;background:${c.color}">${c.name.split(' ')[0]} ${Math.round(c.b/totB*100)}%</span>`).join('');
-const fitStack = () => document.querySelectorAll('.stack span').forEach(s=>{ s.classList.remove('nolbl'); if(s.scrollWidth>s.clientWidth+1) s.classList.add('nolbl'); });
+const fitStack = () => document.querySelectorAll('.stack span').forEach(s=>{ s.dataset.label ??= s.textContent; s.textContent = s.dataset.label; s.classList.remove('nolbl'); if(s.scrollWidth>s.clientWidth+1){ s.classList.add('nolbl'); s.textContent=''; } }); // too narrow: no text (the table below and the bar's label carry it)
 addEventListener('resize', fitStack);
 $('makeup').innerHTML = cats.map(c=>`<tr><td><span class="dot" style="background:${c.color}"></span><b>${c.name}</b><div class="what">${c.what}</div></td><td class="num">${mshort(c.b)}</td><td class="num"><b>${(c.b/totB*100).toFixed(1)}%</b></td></tr>`).join('')
   + `<tr class="tot"><td>Total</td><td class="num">${mshort(totB)}</td><td class="num">100%</td></tr>`;
