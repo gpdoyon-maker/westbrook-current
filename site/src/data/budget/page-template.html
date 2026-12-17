@@ -150,6 +150,10 @@ details.dept summary:hover{background:var(--blue-soft)}
 .dhead{display:grid;grid-template-columns:minmax(0,1fr) 84px 96px;gap:8px;padding:0 4px 4px 20px;font-size:11.5px;color:var(--muted);font-weight:600;text-transform:uppercase}
 .dbody{padding:4px 4px 12px 20px;font-size:13.5px}
 .dbody table td,.dbody table th{padding:5px 6px;font-size:13px}
+.lookup{margin-top:10px}.lookup p{margin:0 0 4px}
+.qbill{border-left:4px solid #00243d;background:#fafbfc;padding:10px 14px;margin:0 0 12px}
+.qbill .v{font-size:26px;font-weight:700;line-height:1.25}
+.qbill p{margin:4px 0 0}
 .calc input{font:inherit;padding:8px 10px;border:1.5px solid var(--muted);border-radius:6px;width:220px;margin-top:4px}
 dl.terms{margin:0}
 dl.terms div{padding:10px 16px;border-bottom:1px solid var(--line)}
@@ -247,7 +251,7 @@ aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:co
 
     <section class="view" id="v-bill" aria-labelledby="h-bill" hidden>
       <div><h2 class="vt" id="h-bill">What it means for your tax bill</h2><p class="sub">Enter the Net Assessment from your Westbrook tax bill. That's your value after exemptions.</p></div>
-      <div class="card"><div class="cb calc"><label for="tv"><b>Net Assessment</b></label><br><input id="tv" inputmode="numeric" placeholder="for example 300,000"><div id="calcOut" aria-live="polite" style="margin-top:12px"></div></div></div>
+      <div class="card"><div class="cb calc"><label for="tv"><b>Net Assessment</b></label><br><input id="tv" inputmode="numeric" placeholder="for example $300,000"><div class="lookup" id="lookup"></div><div id="calcOut" aria-live="polite" style="margin-top:12px"></div></div></div>
       <div class="card" id="whopays"><div class="ch"><h3>Who pays the property taxes?</h3><span class="small" id="wpyear"></span></div><div class="cb">
         <p style="margin:0 0 10px" id="wplead"></p>
         <div class="stack" id="wpstack" role="img"></div>
@@ -394,10 +398,15 @@ $('pClose').addEventListener('click',()=>{ location.hash=panelHome(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('panel').classList.contains('open')) location.hash=panelHome(); });
 
 // ---- your bill
+$('lookup').innerHTML = `<p><b>Don't have your bill handy?</b> <a href="${S.assessment_lookup.url}">Look up your home by address</a> in the City's property database.</p>
+  <p class="small">The database shows your value <b>before</b> exemptions. Subtract any amount listed under Exemptions on your home’s page. The homestead exemption is $${S.re_book.homestead.toLocaleString('en-US')} for <a href="${S.re_book.url}">FY${S.re_book.fy}</a>. For your exact Net Assessment, find your bill in the <a href="${S.tax_bills.url}">City's posted tax bills</a>.</p>`;
 function calc(){
   const v = parseFloat(($('tv').value||'').replace(/[^0-9.]/g,'')); if(!v){ $('calcOut').innerHTML=''; return; }
   const a=v*A.rate.total/1000, b=v*B.rate.total/1000, sc=[4,6,8].map(g=>b*(1+g/100));
-  $('calcOut').innerHTML = `<table><tr><td>FY${CUR} at $${A.rate.total.toFixed(2)}</td><td class="num">${money(a)}</td></tr><tr><td>FY${NXT} at $${B.rate.total.toFixed(2)}</td><td class="num">${money(b)}</td></tr><tr class="tot"><td>Change</td><td class="num">▲ ${money(b-a)} a year (about ${money((b-a)/12)} a month)</td></tr></table>
+  // City bills split the year into 4 equal payments, rounded down to the cent; leftover cents go on the first one
+  const qtr = n => Math.floor(Math.round(n*100)/4)/100, cents = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
+  $('calcOut').innerHTML = `<div class="qbill"><div><b>Your quarterly real estate tax bill, FY${NXT}</b></div><div class="v">${cents(qtr(b))}</div><p class="small">Four payments a year, due ${S.tax_due.dates}. The first may be a few cents more. <a href="${S.tax_due.url}">City due dates</a></p></div>
+   <table><thead><tr><th>Budget year</th><th class="num">Full year</th><th class="num">Each quarter</th></tr></thead><tbody><tr><td>FY${CUR} at $${A.rate.total.toFixed(2)}</td><td class="num">${money(a)}</td><td class="num">${cents(qtr(a))}</td></tr><tr><td>FY${NXT} at $${B.rate.total.toFixed(2)}</td><td class="num">${money(b)}</td><td class="num">${cents(qtr(b))}</td></tr><tr class="tot"><td>Change <span class="what">(about ${money((b-a)/12)} a month)</span></td><td class="num">▲ ${money(b-a)}</td><td class="num">▲ ${cents(qtr(b)-qtr(a))}</td></tr></tbody></table>
    <p class="small" style="margin:12px 0 6px"><b>${TL.budget_year}: what if?</b> The bill <i>if</i> the amount raised by property taxes grows 4%, 6% or 8% and total property value stays the same. These are assumptions, not predictions. Last year it grew ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}%.</p>
    <table>${sc.map((s,i)=>`<tr><td>If it grows ${[4,6,8][i]}%</td><td class="num">${money(s)} (${money(s-b)} more)</td></tr>`).join('')}</table>
    <p class="small">Rates from the <a href="${S.tax_summary.url}">City tax calculation</a>. Your bill = Net Assessment × tax rate ÷ 1,000.</p>`;
