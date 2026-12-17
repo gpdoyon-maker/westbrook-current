@@ -1,8 +1,8 @@
 {
   "slug": "electricity",
   "title": "Help Paying for Electricity",
-  "intro": "Maine has new help for electric bills starting in the fall of 2026. Most Westbrook homes get power from Central Maine Power (CMP). Check your bill to be sure. Then follow the steps below.",
-  "lastChecked": "2026-10-14",
+  "intro": "Maine has new monthly discounts on electric bills this winter. Most Westbrook homes get power from Central Maine Power (CMP). Check your bill to be sure. Then follow the steps below.",
+  "lastChecked": "2026-12-17",
   "emergency": {
     "title": "Worried about a shutoff?",
     "text": "Call your electric company first. For CMP:",
@@ -93,8 +93,8 @@
       "tag": "Your local agency",
       "name": "The Opportunity Alliance",
       "summary": "The local Community Action Agency for Cumberland County, which includes Westbrook. It helps with electric programs, and with heating help. Call first to make an appointment. Please do not walk in.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
       "sourceLabel": "maine.gov/mpuc: assistance programs",
       "sourceUrl": "https://www.maine.gov/mpuc/consumer-assistance/programs"
     },
@@ -104,12 +104,12 @@
       "name": "Low Income Assistance Program (LIAP)",
       "chip": "Income limit applies",
       "chipKind": "limit",
-      "summary": "A monthly discount on your electric bill. Starting in the fall of 2026, many CMP customers who qualify are signed up without having to apply.",
-      "know": "The state says CMP discounts run from 25% to 81% of the bill, based on income. Look for a discount on your latest bill. The state says it should show on the November bill or later. No discount and you think you qualify? Call CMP, or ask the local agency. You can choose to opt out.",
-      "phone": "(877) 544-3271",
-      "phoneHref": "tel:+18775443271",
-      "sourceLabel": "maine.gov: Governor's announcement",
-      "sourceUrl": "https://www.maine.gov/governor/mills/index.php/news/governor-mills-announces-automatic-electric-bill-discounts-thousands-maine-families-2026-10-01"
+      "summary": "A monthly discount on your electric bill. Many CMP customers who get SNAP, TANF, MaineCare or HEAP are signed up without having to apply. CMP also calls it the Electricity Lifeline Program (ELP).",
+      "know": "As of December 2026, CMP discounts run from 5% to 74% of the bill each month. The lowest incomes get the most. Look for a discount on your latest bill. No discount and you think you qualify? Call the local agency, or call CMP at 800-750-4000. You can choose to opt out.",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
+      "sourceLabel": "maine.gov: Office of the Public Advocate",
+      "sourceUrl": "https://www.maine.gov/meopa/consumer-resources/income-qualified-resources"
     },
     {
       "id": "cmp",
@@ -131,11 +131,11 @@
       "chip": "Rules apply",
       "chipKind": "limit",
       "summary": "Helps erase an old electric bill. Over 12 months, part of what you owe is wiped out each month you pay on time. CMP says up to $500 a month.",
-      "know": "This is for people behind on their bill who are in the LIAP or HEAP programs. Ask the local agency if you qualify.",
-      "phone": "(207) 553-5800",
-      "phoneHref": "tel:+12075535800",
-      "sourceLabel": "maine.gov/mpuc: assistance programs",
-      "sourceUrl": "https://www.maine.gov/mpuc/consumer-assistance/programs"
+      "know": "You must be in LIAP or HEAP and owe at least $500, with some of it 90 days late or more. You can apply on CMP’s website. The local agency can help.",
+      "phone": "(207) 553-5900",
+      "phoneHref": "tel:+12075535900",
+      "sourceLabel": "cmpco.com: AMP details",
+      "sourceUrl": "https://www.cmpco.com/arrearage-management-program-details"
     },
     {
       "id": "winter",
@@ -174,7 +174,7 @@
       "phone": "211",
       "phoneHref": "tel:211",
       "sourceLabel": "211maine.org",
-      "sourceUrl": "https://211maine.org/?p=1431"
+      "sourceUrl": "https://211maine.org/"
     },
     {
       "id": "vets",
