@@ -1,6 +1,5 @@
 // Westbrook's Budget, in Plain English (Budget Explorer).
-// UNLISTED for review (Dec 2026): not in any menu, kept out of the sitemap (astro.config.mjs),
-// and the page carries robots noindex. Add a menu link only on Gerry's word.
+// Public since Dec 2026: in the Local Life menu (SiteLayout.astro) and the sitemap (customPages in astro.config.mjs).
 // The page is self-contained (its own rail layout). Source of truth lives outside the repo in
 // "Westbrook Currents/Budget Explorer/" (export_budget_json.py checks every figure; sync_to_site.py copies here).
 import type { APIRoute } from 'astro';
