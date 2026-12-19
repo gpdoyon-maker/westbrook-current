@@ -1,123 +1,123 @@
 {
- "title": "Westbrook Planning Board — Planning Board Meeting",
- "fields": {
-  "Date": "Tuesday, June 16, 2026",
-  "Time": "7:00 PM",
-  "Location": "Westbrook High School (Room 114), 125 Stroudwater St. (Hybrid via Zoom)",
-  "Video": "https://vimeo.com/1201955612",
-  "Packet": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_06162026-1010"
- },
- "packetUrl": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_06162026-1010",
- "packetNote": "",
- "note": "This summary highlights the meeting's key discussions and decisions, with direct quotes and timestamps for verification — it is not a substitute for watching the full meeting. Only four of nine board members were present tonight, including Vice Chair John Turcotte presiding in Chair Larry McWilliams' absence. For complete context, nuance, and anything not covered here, watch the full video at the link above. (Produced by: WestbrookCurrents.com)",
- "attendance": "Present: Vice Chair John Turcotte, Karen Axelson, Nancy Litrocapes, Kevin Price. Absent: Chair Larry McWilliams, Jason Frazier, Robin Tannenbaum, Oriana Farnham (alternate), Lucas Schrage (alternate).",
- "blocks": [
-  {
-   "t": "h",
-   "x": "Regular Business",
-   "ts": null
+  "slug": "2026-06-16-planning-board",
+  "title": "Westbrook Planning Board — Planning Board Meeting",
+  "fields": {
+    "Date": "Tuesday, June 16, 2026",
+    "Time": "7:00 PM",
+    "Location": "Westbrook High School (Room 114), 125 Stroudwater St. (Hybrid via Zoom)",
+    "Video": "https://vimeo.com/1201955612",
+    "Packet": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_06162026-1010"
   },
-  {
-   "t": "h",
-   "x": "25-000402 — Site Plan Amendment Extension — 619 Bridgton Rd., Cloutier Properties",
-   "ts": "0:09"
-  },
-  {
-   "t": "label",
-   "x": "Discussion Summary"
-  },
-  {
-   "t": "p",
-   "x": "Ryan Russell, representing Cloutier Properties, explained that the requested one-year extension is needed. The company's engineers are still waiting for a Maine Department of Environmental Protection (DEP) response on a pending permit amendment. Supplemental information was filed with DEP in early June."
-  },
-  {
-   "t": "p",
-   "x": "Staff confirmed this is technically the first extension request under Cloutier Properties' ownership, since an earlier extension came before the project's transfer to this applicant. No public comment, no board objection."
-  },
-  {
-   "t": "p",
-   "x": "The extension is for a site plan amendment. A site plan is the detailed plan for a building project that the Planning Board reviews."
-  },
-  {
-   "t": "label",
-   "x": "Key Decisions"
-  },
-  {
-   "t": "d",
-   "x": "Approved by unanimous roll call, 4–0 (extending approval through May 6, 2027), moved by Kevin Price, seconded by Nancy Litrocapes."
-  },
-  {
-   "t": "label",
-   "x": "Action Items"
-  },
-  {
-   "t": "p",
-   "x": "None."
-  },
-  {
-   "t": "h",
-   "x": "Workshop — 500 Spring St., JSIP Westbrook (26-000405)",
-   "ts": "6:25"
-  },
-  {
-   "t": "p",
-   "x": "Sean Tobey (Haley Ward), Dave Andronico (JSIP Westbrook), and Aubrey Bennett (Market Square Architects) presented an updated version of a project first reviewed in a workshop in 2024. It has 228 multifamily units across seven three-story buildings on the former Twin Falls golf course (roughly 61–62 acres)."
-  },
-  {
-   "t": "p",
-   "x": "Since 2024, 17 townhouses originally planned along Spring Street have been dropped. That reduces both unit count and impervious coverage. The previously DEP-reviewed stormwater design is otherwise unchanged."
-  },
-  {
-   "t": "p",
-   "x": "The plan includes 409 parking spaces (1.79 per unit), scattered covered garages, and a central clubhouse with a pool. Sewer flows to a private pump station. That station ties into the aging public Miles Lane station and upgrades it."
-  },
-  {
-   "t": "p",
-   "x": "Architecturally, the team described a “contemporary New England” style across three building types distinguished mainly by color."
-  },
-  {
-   "t": "p",
-   "x": "No one from the public attended in person; two residents spoke remotely."
-  },
-  {
-   "t": "q",
-   "x": "“This is a very well established large stand of a very invasive species... I would like to request that the board require an invasive species management plan for this site.”",
-   "cite": "Jen Bonta, resident (remote public comment)",
-   "ts": "16:12"
-  },
-  {
-   "t": "p",
-   "x": "Bonta raised concern about a roughly one-third-acre, decades-established stand of invasive Japanese knotweed near the planned ledge-removal and road area. Bonta asked that all landscaping use Maine-native species. The applicant agreed to add knotweed removal to the landscape plan and said it would look into native species. Staff noted that the City has not typically required an invasive species management plan but called it worth looking into."
-  },
-  {
-   "t": "p",
-   "x": "Paul Dryanon (Recreation & Conservation Commission) [19:43] asked whether a previously discussed trail connection to Landing Road remains part of the plan. The applicant confirmed that land south of the Stroudwater River will be formally deeded to the Presumpscot Regional Land Trust. Additional acreage could potentially be offered to support a larger trail network. A Landing Road connection depends on cooperation from other abutting landowners."
-  },
-  {
-   "t": "p",
-   "x": "Staff added that the project must provide a pedestrian connection either way. The fallback is extending the Spring Street sidewalk from Miles Lane to Landing Road."
-  },
-  {
-   "t": "p",
-   "x": "Board members raised design and traffic questions. Nancy Litrocapes supported the native-plant request and suggested a landscaped berm along Spring Street to buffer road noise. Litrocapes also questioned the clubhouse's arched gable/cupola styling as inconsistent with the main buildings' more residential character [24:42]."
-  },
-  {
-   "t": "p",
-   "x": "Kevin Price [26:49] asked for comparative parking-ratio data from similar regional developments. Price flagged Spring Street traffic and pedestrian safety as the likely dominant concern at a future public hearing, noting the speed limit there is going from 35 to 25 mph. Price also asked about screening garage backs visible from the road."
-  },
-  {
-   "t": "p",
-   "x": "Acting Chair Turcotte proposed a board site walk, possibly in July. Turcotte also asked for an elevation rendering showing the development's appearance from Spring Street, given the road's grade change."
-  },
-  {
-   "t": "label",
-   "x": "Key Decisions"
-  },
-  {
-   "t": "d",
-   "x": "No vote — workshop item."
-  }
- ],
- "howMade": "This summary was produced from the meeting video (linked above, hosted on the City's Vimeo showcase). The audio was transcribed with AI-assisted speech-to-text and speaker identification. This process cross-checked names against the official Planning Board roster, attributed speakers from context (introductions, roll-call order, direct address by the presiding officer) rather than the raw diarization labels alone, and drafted this summary and the quoted excerpts. Quotes are lightly cleaned of filler words/false starts but not reworded. Reviewed by the Westbrook Currents editor. On November 18, 2026, attendance, votes and names were also checked against the City's official minutes; where the minutes and the video differ, the page says so.",
- "slug": "2026-06-16-planning-board"
+  "packetUrl": "https://www.westbrookmaine.gov/AgendaCenter/ViewFile/Agenda/_06162026-1010",
+  "packetNote": "",
+  "note": "This summary highlights the meeting's key discussions and decisions, with direct quotes and timestamps for verification — it is not a substitute for watching the full meeting. Only four of nine board members were present tonight, including Vice Chair John Turcotte presiding in Chair Larry McWilliams' absence. For complete context, nuance, and anything not covered here, watch the full video at the link above. (Produced by: WestbrookCurrents.com)",
+  "attendance": "Present: Vice Chair John Turcotte, Karen Axelson, Nancy Litrocapes, Kevin Price. Absent: Chair Larry McWilliams, Jason Frazier, Robin Tannenbaum, Oriana Farnham (alternate), Lucas Schrage (alternate).",
+  "blocks": [
+    {
+      "t": "h",
+      "x": "Regular Business",
+      "ts": null
+    },
+    {
+      "t": "h",
+      "x": "25-000402 — Site Plan Amendment Extension — 619 Bridgton Rd., Cloutier Properties",
+      "ts": "0:09"
+    },
+    {
+      "t": "label",
+      "x": "Discussion Summary"
+    },
+    {
+      "t": "p",
+      "x": "Ryan Russell, representing Cloutier Properties, explained that the requested one-year extension is needed. The company's engineers are still waiting for a Maine Department of Environmental Protection (DEP) response on a pending permit amendment. Supplemental information was filed with DEP in early June."
+    },
+    {
+      "t": "p",
+      "x": "Staff confirmed this is technically the first extension request under Cloutier Properties' ownership, since an earlier extension came before the project's transfer to this applicant. No public comment, no board objection."
+    },
+    {
+      "t": "p",
+      "x": "The extension is for a site plan amendment. A site plan is the detailed plan for a building project that the Planning Board reviews."
+    },
+    {
+      "t": "label",
+      "x": "Key Decisions"
+    },
+    {
+      "t": "d",
+      "x": "Approved by unanimous roll call, 4–0 (extending approval through May 6, 2027), moved by Kevin Price, seconded by Nancy Litrocapes."
+    },
+    {
+      "t": "label",
+      "x": "Action Items"
+    },
+    {
+      "t": "p",
+      "x": "None."
+    },
+    {
+      "t": "h",
+      "x": "Workshop — 500 Spring St., JSIP Westbrook (26-000405)",
+      "ts": "6:25"
+    },
+    {
+      "t": "p",
+      "x": "Sean Tobey (Haley Ward), Dave Andronico (JSIP Westbrook), and Aubrey Bennett (Market Square Architects) presented an updated version of a project first reviewed in a workshop in 2024. It has 228 multifamily units across seven three-story buildings on the former Twin Falls golf course (roughly 61–62 acres)."
+    },
+    {
+      "t": "p",
+      "x": "Since 2024, 17 townhouses originally planned along Spring Street have been dropped. That reduces both unit count and impervious coverage. The previously DEP-reviewed stormwater design is otherwise unchanged."
+    },
+    {
+      "t": "p",
+      "x": "The plan includes 409 parking spaces (1.79 per unit), scattered covered garages, and a central clubhouse with a pool. Sewer flows to a private pump station. That station ties into the aging public Miles Lane station and upgrades it."
+    },
+    {
+      "t": "p",
+      "x": "Architecturally, the team described a “contemporary New England” style across three building types distinguished mainly by color."
+    },
+    {
+      "t": "p",
+      "x": "No one from the public attended in person; two residents spoke remotely."
+    },
+    {
+      "t": "q",
+      "x": "“This is a very well established large stand of a very invasive species... I would like to request that the board require an invasive species management plan for this site.”",
+      "cite": "Jen Bonta, resident (remote public comment)",
+      "ts": "16:12"
+    },
+    {
+      "t": "p",
+      "x": "Bonta raised concern about a roughly one-third-acre, decades-established stand of invasive Japanese knotweed near the planned ledge-removal and road area. Bonta asked that all landscaping use Maine-native species. The applicant agreed to add knotweed removal to the landscape plan and said it would look into native species. Staff noted that the City has not typically required an invasive species management plan but called it worth looking into."
+    },
+    {
+      "t": "p",
+      "x": "Paul Drinan (Recreation & Conservation Commission) [19:43] asked whether a previously discussed trail connection to Landing Road remains part of the plan. The applicant confirmed that land south of the Stroudwater River will be formally deeded to the Presumpscot Regional Land Trust. Additional acreage could potentially be offered to support a larger trail network. A Landing Road connection depends on cooperation from other abutting landowners."
+    },
+    {
+      "t": "p",
+      "x": "Staff added that the project must provide a pedestrian connection either way. The fallback is extending the Spring Street sidewalk from Miles Lane to Landing Road."
+    },
+    {
+      "t": "p",
+      "x": "Board members raised design and traffic questions. Nancy Litrocapes supported the native-plant request and suggested a landscaped berm along Spring Street to buffer road noise. Litrocapes also questioned the clubhouse's arched gable/cupola styling as inconsistent with the main buildings' more residential character [24:42]."
+    },
+    {
+      "t": "p",
+      "x": "Kevin Price [26:49] asked for comparative parking-ratio data from similar regional developments. Price flagged Spring Street traffic and pedestrian safety as the likely dominant concern at a future public hearing, noting the speed limit there is going from 35 to 25 mph. Price also asked about screening garage backs visible from the road."
+    },
+    {
+      "t": "p",
+      "x": "Acting Chair Turcotte proposed a board site walk, possibly in July. Turcotte also asked for an elevation rendering showing the development's appearance from Spring Street, given the road's grade change."
+    },
+    {
+      "t": "label",
+      "x": "Key Decisions"
+    },
+    {
+      "t": "d",
+      "x": "No vote — workshop item."
+    }
+  ],
+  "howMade": "This summary was produced from the meeting video (linked above, hosted on the City's Vimeo showcase). The audio was transcribed with AI-assisted speech-to-text and speaker identification. This process cross-checked names against the official Planning Board roster, attributed speakers from context (introductions, roll-call order, direct address by the presiding officer) rather than the raw diarization labels alone, and drafted this summary and the quoted excerpts. Quotes are lightly cleaned of filler words/false starts but not reworded. Reviewed by the Westbrook Currents editor. On November 18, 2026, attendance, votes and names were also checked against the City's official minutes; where the minutes and the video differ, the page says so."
 }
