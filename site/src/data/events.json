@@ -243,6 +243,83 @@
     "sourceLink": ""
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-05",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for young children and families at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Baby Lapsit - Under age 2",
+    "date": "2027-01-06",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly lapsit session of songs and stories for babies under age 2 and their caregivers.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Kids' Crafternoon: Perler Beads",
+    "date": "2027-01-06",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "A drop-in kids' craft session making Perler bead creations at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-07",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly family storytime at the Walker Memorial Library youth program room.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3750"
+  },
+  {
+    "title": "The Locker Project at Walker Memorial Library",
+    "date": "2027-01-07",
+    "startTime": "11:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "The Locker Project program held in the Youth Program Room at Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3742"
+  },
+  {
+    "title": "Pokémon Club",
+    "date": "2027-01-07",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Kids' Pokémon club meeting at Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3819"
+  },
+  {
+    "title": "Sit and Stitch: Crafting and Conversation",
+    "date": "2027-01-08",
+    "startTime": "15:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Historic Wing, 610 Main Street, Westbrook, ME",
+    "category": "Arts & music",
+    "admission": "free",
+    "description": "Informal crafting and conversation gathering in the library's Historic Wing.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3820"
+  },
+  {
     "title": "Laughs and Drafts at Mast Landing Brewing Co. Westbrook",
     "date": "2027-01-08",
     "startTime": "19:00",
@@ -251,6 +328,17 @@
     "category": "Arts & music",
     "admission": "paid",
     "description": "AMIGOR Productions presents stand-up comedy featuring Zenobia Del Mar, Connor McGrath and host Uri Shatil. Doors open 6:30 PM. Tickets $20 advance, $25 at the door, fees included. Ages 21+.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Friends Book Club — Theo of Golden",
+    "date": "2027-01-13",
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "venue": "Pine Room, Westbrook Community Center",
+    "category": "Classes & learning",
+    "admission": "free",
+    "description": "The Friends of Walker Memorial Library host a discussion of Theo of Golden by Allen Levi. Newcomers are welcome. Copies may be requested through the library, though there are substantial holds. The meeting is cancelled if the Community Center closes.",
     "sourceLink": ""
   },
   {
