@@ -70,6 +70,13 @@ const homeJsonLd = JSON.stringify({
     <h1 class="home-headline">Your corner of Westbrook, Maine.</h1>
     <p class="home-intro">Events, resources, and local life &mdash; all in one place, kept current by a neighbor.</p>
 
+    <!-- Seasonal holiday banner (December 2026). The picture is decoration, so its alt text is empty.
+         To take it down, remove this block, the .holiday-banner styles below, and public/holiday-lights.webp. -->
+    <div class="holiday-banner">
+      <img src="/holiday-lights.webp" alt="" width="840" height="300" />
+      <p>Many Traditions. <span>One World.</span></p>
+    </div>
+
     <a class="events-bar" href="/events">
       <strong>Find Local Events</strong>
       <i aria-hidden="true">&#8594;</i>
@@ -111,6 +118,10 @@ const homeJsonLd = JSON.stringify({
     .hero-eyebrow { margin: 0; color: var(--blue); font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
     .home-headline { margin: 2px 0 0; color: var(--navy); font-size: 32px; font-weight: 800; line-height: 1.15; }
     .home-intro { margin: 6px 0 0; color: var(--muted); font-size: 17px; font-weight: 500; line-height: 1.4; }
+    .holiday-banner { position: relative; display: flex; align-items: center; min-height: 120px; padding: 14px 20px; overflow: hidden; border-radius: 8px; background: #10182e; }
+    .holiday-banner img { position: absolute; top: 0; right: 0; width: 70%; height: 100%; object-fit: cover; object-position: center 60%; -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
+    .holiday-banner p { position: relative; margin: 0; color: #f6efdf; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; line-height: 1.25; }
+    .holiday-banner span { display: block; color: #e6c97f; }
     .events-bar { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-radius: 8px; color: #fff; background: var(--navy); text-decoration: none; }
     .events-bar strong { font-size: 20px; font-weight: 800; }
     .events-bar i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--navy); background: #82d7ef; font-size: 18px; font-style: normal; }
@@ -135,6 +146,9 @@ const homeJsonLd = JSON.stringify({
       .home-wrap { padding: 20px 12px 8px; }
       .home-headline { font-size: 26px; }
       .home-intro { font-size: 16px; }
+      .holiday-banner { min-height: 76px; padding: 10px 14px; }
+      .holiday-banner img { width: 52%; }
+      .holiday-banner p { font-size: 17px; }
       .tiles { grid-template-columns: 1fr; }
       .tile { min-height: 72px; }
     }
