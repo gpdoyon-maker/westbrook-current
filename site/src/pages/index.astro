@@ -70,12 +70,18 @@ const homeJsonLd = JSON.stringify({
     <h1 class="home-headline">Your corner of Westbrook, Maine.</h1>
     <p class="home-intro">Events, resources, and local life &mdash; all in one place, kept current by a neighbor.</p>
 
-    <!-- Seasonal holiday banner (December 2026). The picture is decoration, so its alt text is empty.
-         To take it down, remove this block, the .holiday-banner styles below, and public/holiday-lights.webp. -->
-    <div class="holiday-banner">
-      <img src="/holiday-lights.webp" alt="" width="840" height="300" />
+    <!-- Christmas banner: shows itself every year from December 1 through December 31, Westbrook time,
+         and stays hidden the rest of the year. Nothing to switch on or off. The small script runs right
+         here, before the page is drawn, so nothing below it jumps. The picture is decoration (empty alt). -->
+    <div class="holiday-banner" id="holiday-banner" hidden>
+      <img src="/holiday-lights.webp" alt="" width="840" height="300" loading="lazy" />
       <p>Many Traditions. <span>One World.</span></p>
     </div>
+    <script is:inline>
+      if (new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', month: 'numeric' }).format(new Date()) === '12') {
+        document.getElementById('holiday-banner').hidden = false;
+      }
+    </script>
 
     <a class="events-bar" href="/events">
       <strong>Find Local Events</strong>
@@ -119,6 +125,7 @@ const homeJsonLd = JSON.stringify({
     .home-headline { margin: 2px 0 0; color: var(--navy); font-size: 32px; font-weight: 800; line-height: 1.15; }
     .home-intro { margin: 6px 0 0; color: var(--muted); font-size: 17px; font-weight: 500; line-height: 1.4; }
     .holiday-banner { position: relative; display: flex; align-items: center; min-height: 120px; padding: 14px 20px; overflow: hidden; border-radius: 8px; background: #10182e; }
+    .holiday-banner[hidden] { display: none; }
     .holiday-banner img { position: absolute; top: 0; right: 0; width: 70%; height: 100%; object-fit: cover; object-position: center 60%; -webkit-mask-image: linear-gradient(to right, transparent, #000 35%); mask-image: linear-gradient(to right, transparent, #000 35%); }
     .holiday-banner p { position: relative; margin: 0; color: #f6efdf; font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: 700; line-height: 1.25; }
     .holiday-banner span { display: block; color: #e6c97f; }
