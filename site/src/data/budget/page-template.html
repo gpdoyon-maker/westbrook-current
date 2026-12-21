@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Westbrook's Budget, in Plain English | Westbrook Currents</title>
 <meta name="description" content="Westbrook's city budget in plain English: where it is in the process, what it pays for, and why it's changing, with links to City documents.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://westbrookcurrents.com/budget/">
 <meta name="theme-color" content="#00243d">
 <link rel="icon" type="image/png" href="/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Westbrook's Budget, in Plain English">
 <meta property="og:description" content="Where Westbrook's budget is in the process, what it pays for, and why it's changing.">
 <meta property="og:url" content="https://westbrookcurrents.com/budget/">
-<meta property="og:image" content="https://westbrookcurrents.com/logo-desktop.png">
+<meta property="og:site_name" content="Westbrook Currents">
+<meta property="og:image" content="https://westbrookcurrents.com/og-budget-2026-2027.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Westbrook's Budget, in Plain English. Where the $106.7 million goes: Schools 54%, City services 37%, Development districts (TIF) 7%, County tax 2%.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://westbrookcurrents.com/og-budget-2026-2027.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -218,7 +224,7 @@ aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:co
 </nav>
 <main>
   <div class="pin">
-    <header class="top"><h1>Westbrook's Budget</h1><span class="crumb">in plain English · Westbrook Currents</span><span class="mock">Draft for review</span></header>
+    <header class="top"><h1>Westbrook's Budget</h1><span class="crumb">in plain English · Westbrook Currents</span></header>
     <div class="tl" id="tl" role="region" aria-label="Budget timeline"></div>
   </div>
   <div class="practice" id="practiceBar"></div>
@@ -268,11 +274,13 @@ aside.panel{--cat:#07749b;--tint:color-mix(in srgb,var(--cat) 9%,#fff);--edge:co
       <div class="card"><dl class="terms" id="termlist"></dl></div>
     </section>
 
-    <p class="foot">Westbrook Currents is independent and not part of the City of Westbrook. Every figure links to the City document it came from. <a href="fy2027-departments.csv">Download department figures (CSV)</a>. <a href="/">Westbrook Currents home</a>. Updated <span id="gen"></span>.</p>
+    <p class="foot">Westbrook Currents is independent and not part of the City of Westbrook. Figures come from City documents, linked throughout the page. See a mistake? <a href="/feedback">Tell us</a>. <a href="fy2027-departments.csv">Download department figures (CSV)</a>. <a href="/">Westbrook Currents home</a>. <b>Last updated <span id="gen"></span>.</b></p>
   </div>
 </main>
 <aside class="panel" id="panel" aria-labelledby="pTitle"><div class="ph"><div><h2 id="pTitle">Category details</h2><div class="small" id="pSub"></div></div><button class="xbtn" id="pClose" aria-label="Close details">×</button></div><div class="pb" id="pBody"></div></aside>
 
+<!-- Usage counter: same script as every public page; anonymous, no cookies -->
+<script defer src="/scripts/count.js"></script>
 <script id="d-budget" type="application/json">/*DATA*/</script>
 <script id="d-reasons" type="application/json">/*REASONS*/</script>
 <script id="d-cats" type="application/json">/*CATS*/</script>
@@ -293,7 +301,7 @@ const chgPill = (a,b) => pill(b-a, pct(a,b), mshort(Math.abs(b-a)));
 const sum = (o,keys) => keys.reduce((s,k)=>s+o[k],0);
 const isOurs = l => l.ours || /westbrookcurrents\.com\/tldw/.test(l.url);
 const lk = l => `<a href="${l.url}">${isOurs(l)?'<span class="tldw" aria-label="Our TL;DW! summary:">TL;DW!</span>':''}${l.label.replace(/^TL;DW! /,'')}</a>`;
-$('gen').textContent = D.generated;
+$('gen').textContent = fdate(D.generated,{month:'long',day:'numeric',year:'numeric'});
 
 // ---- pinned timeline
 const cur = TL.current_step, cs = TL.steps[cur-1];
@@ -324,7 +332,7 @@ $('rate').innerHTML = `<div><div class="k">Tax rate this year</div><div class="v
 { const OI = D.other_income, oNow = othB;
   $('paid').innerHTML = ``
    + `<p><b>Where the ${usd(oNow)} comes from.</b> Schools: ${usd(B.school_revenues)}, mostly ${usd(OI.school_state_aid)} in state school aid (<a href="${S.school_presentation.url}#page=${OI.school_state_aid_page}">School slide ${OI.school_state_aid_page}</a>). City: ${usd(B.municipal_revenues)}. Its largest pieces in the Mayor's proposal: ${OI.city_pieces.map(c=>`${c.label} ${usd(c.amount)} (<a href="${D.binder_url}#page=${c.page}">binder p. ${c.page}</a>)`).join(', ')}. The rest is fees, permits, interest and transfers.</p>`
-   + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}.</p>`
+   + `<p><b>Overlay:</b> property taxes raise ${usd(B.overlay)} more than the budget needs, to cover tax abatements (reductions). That is why the tax rate uses ${usd(B.total_tax_needs)}. The totals and tax rate on this page come from the <a href="${S.tax_summary.url}">City's tax calculation</a>.</p>`
    + `<p><b>Who pays the property taxes:</b> about ${Math.round(J('d-split').groups.residential.tax/J('d-split').total*100)}% comes from residential property and the rest from business. <a href="#bill">See the split</a>.</p>`;
 }
 $('stepsTitle').textContent = `Next year's budget (${TL.budget_year}): the 8 steps, and when they happen`;
@@ -336,7 +344,7 @@ const notes = TL.notes.slice().sort((a,b)=>b.date.localeCompare(a.date));
 const noteLi = n => `<li><time datetime="${n.date}">${fdate(n.date)}</time><div><span class="t">${n.title}</span><span class="chip">${n.year} · Step ${n.step}</span>${n.text?`<p class="x">${n.text}</p>`:''}<div class="links">${n.links.map(lk).join('')}</div></div></li>`;
 // Gerry 2026-12-14: no notes on the Overview; they live in the Notes view
 const years = [...new Set(notes.map(n=>n.year))].sort().reverse();
-$('allnotes').innerHTML = years.map(y=>`<div class="yearhead">${y} budget${y===TL.budget_year?' (now)':' (last year)'}</div><ul class="notes">${notes.filter(n=>n.year===y).map(noteLi).join('')}</ul>`).join('');
+$('allnotes').innerHTML = years.map(y=>`<div class="yearhead">${y} budget${y===TL.budget_year?' (next year’s budget, being worked on now)':` (this year’s budget)`}</div><ul class="notes">${notes.filter(n=>n.year===y).map(noteLi).join('')}</ul>`).join('');
 
 // ---- budget: makeup + compare
 $('budsub').textContent = `This year's budget (FY${NXT}, final), by category.`;
@@ -408,7 +416,7 @@ function calc(){
   const qtr = n => Math.floor(Math.round(n*100)/4)/100, cents = n => n.toLocaleString("en-US",{style:"currency",currency:"USD"});
   $('calcOut').innerHTML = `<div class="qbill"><div><b>Your quarterly real estate tax bill, FY${NXT}</b></div><div class="v">${cents(qtr(b))}</div><p class="small">Four payments a year, due ${S.tax_due.dates}. The first may be a few cents more. <a href="${S.tax_due.url}">City due dates</a></p></div>
    <table><thead><tr><th>Budget year</th><th class="num">Full year</th><th class="num">Each quarter</th></tr></thead><tbody><tr><td>FY${CUR} at $${A.rate.total.toFixed(2)}</td><td class="num">${money(a)}</td><td class="num">${cents(qtr(a))}</td></tr><tr><td>FY${NXT} at $${B.rate.total.toFixed(2)}</td><td class="num">${money(b)}</td><td class="num">${cents(qtr(b))}</td></tr><tr class="tot"><td>Change <span class="what">(about ${money((b-a)/12)} a month)</span></td><td class="num">▲ ${money(b-a)}</td><td class="num">▲ ${cents(qtr(b)-qtr(a))}</td></tr></tbody></table>
-   <p class="small" style="margin:12px 0 6px"><b>${TL.budget_year}: what if?</b> The bill <i>if</i> the amount raised by property taxes grows 4%, 6% or 8% and total property value stays the same. These are assumptions, not predictions. Last year it grew ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}%.</p>
+   <p class="small" style="margin:12px 0 6px"><b>${TL.budget_year}: what if?</b> The bill <i>if</i> the amount raised by property taxes grows 4%, 6% or 8% and total property value stays the same. These are assumptions, not predictions. This year (FY${NXT}) it grew ${pct(A.total_tax_needs,B.total_tax_needs).toFixed(1)}%.</p>
    <table>${sc.map((s,i)=>`<tr><td>If it grows ${[4,6,8][i]}%</td><td class="num">${money(s)} (${money(s-b)} more)</td></tr>`).join('')}</table>
    <p class="small">Rates from the <a href="${S.tax_summary.url}">City tax calculation</a>. Your bill = Net Assessment × tax rate ÷ 1,000.</p>`;
 }
