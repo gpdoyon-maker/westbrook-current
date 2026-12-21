@@ -1,49 +1,5 @@
 [
   {
-    "title": "Holiday Kiss a Calf",
-    "date": "2026-12-20",
-    "startTime": "10:30",
-    "endTime": "13:00",
-    "venue": "Smiling Hill Farm hay barn",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Meet, pet and hug calves at a holiday farm event. Free; optional donations support animal care. No dogs permitted. The barn is unheated and the waiting line is outdoors.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\"",
-    "date": "2026-12-20",
-    "startTime": "14:00",
-    "endTime": "17:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 2:00 PM - 5:00 PM and 7:00 PM - 9:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\" — 7:00 PM showing",
-    "date": "2026-12-20",
-    "startTime": "19:00",
-    "endTime": "21:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 2:00 PM - 5:00 PM and 7:00 PM - 9:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "Portland Ballet presents: “A Very Nutty Nutcracker”",
-    "date": "2026-12-20",
-    "startTime": "19:00",
-    "endTime": "21:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "free",
-    "description": "A hilarious take on the holiday classic, Portland Ballet delights and surprises audiences with the traditional ballet turned on its head, complete with comedic twists and revelry all along the way.",
-    "sourceLink": "https://www.westbrookpac.org/events/"
-  },
-  {
     "title": "Reading to a Dog Program (Reservations required)",
     "date": "2026-12-21",
     "startTime": "15:30",
