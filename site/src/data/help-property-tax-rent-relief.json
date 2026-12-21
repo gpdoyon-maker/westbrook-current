@@ -2,7 +2,7 @@
   "slug": "property-tax-rent-relief",
   "title": "Property Tax & Rent Relief",
   "intro": "For homeowners and renters — these programs lower what you owe, not just help you catch up.",
-  "lastChecked": "2026-11-01",
+  "lastChecked": "2026-12-17",
   "programs": [
     {
       "id": "homestead",
@@ -85,8 +85,7 @@
       "phoneHref": "tel:+12077722151,104",
       "email": "molly@habitatme.org",
       "sourceLabel": "habitatportlandme.org: Critical Home Repair",
-      "sourceUrl": "https://habitatportlandme.org/program/critical-home-repair/",
-      "checked": "2026-10-23"
+      "sourceUrl": "https://habitatportlandme.org/program/critical-home-repair/"
     },
     {
       "id": "senior",

@@ -7,9 +7,24 @@
     "category": "School Committee",
     "title": "School Committee hears student request for an Eid day off; Katy Rice elected 2027 chair",
     "blurb": "Also: final approval of the Great Schools Partnership contract for the special education review, Andrea Mancuso elected vice chair, and a school goals update tied to budget season. The committee took no vote on the Eid request. The superintendent said the 2027–28 calendar is being planned now.",
-    "tags": ["Eid", "2027 leadership", "Great Schools Partnership", "school success plans", "FY28 budget schedule", "staff listening sessions", "student survey"],
-    "topics": ["Education"],
-    "shareItems": ["Special ed review contract OK'd", "Mancuso elected vice chair", "School goals and test data", "Draft FY28 budget calendar"],
+    "tags": [
+      "Eid",
+      "2027 leadership",
+      "Great Schools Partnership",
+      "school success plans",
+      "FY28 budget schedule",
+      "staff listening sessions",
+      "student survey"
+    ],
+    "topics": [
+      "Education"
+    ],
+    "shareItems": [
+      "Special ed review contract OK'd",
+      "Mancuso elected vice chair",
+      "School goals and test data",
+      "Draft FY28 budget calendar"
+    ],
     "shareImage": "/og-tldw-2026-12-09-school-committee.png"
   },
   {
@@ -32,7 +47,12 @@
       "Parks & Recreation",
       "Personnel"
     ],
-    "shareItems": ["Shaughnessy VP on 5–2 vote", "21 appointments OK'd 6–1", "Non-union 3.5% raise: 1st vote", "State of the City address"],
+    "shareItems": [
+      "Shaughnessy VP on 5–2 vote",
+      "21 appointments OK'd 6–1",
+      "Non-union 3.5% raise: 1st vote",
+      "State of the City address"
+    ],
     "shareImage": "/og-tldw-2026-12-07-regular.png"
   },
   {
@@ -547,10 +567,10 @@
     "month": "June 2026",
     "category": "Regular Meeting",
     "title": "Council passes a moratorium on data centers",
-    "blurb": "The meeting also paid tribute to former City Administrator Jerry Bryant on his retirement. Data-center zoning rules were sent to the Planning Board to study.",
+    "blurb": "The meeting also paid tribute to former City Administrator Jerre Bryant on his retirement. Data-center zoning rules were sent to the Planning Board to study.",
     "tags": [
       "data center moratorium",
-      "Jerry Bryant",
+      "Jerre Bryant",
       "Pride Month",
       "impact fees"
     ],
@@ -651,6 +671,23 @@
     ]
   },
   {
+    "slug": "2026-05-04-school-committee",
+    "date": "2026-05-04",
+    "dateLabel": "May 4, 2026",
+    "month": "May 2026",
+    "category": "School Committee",
+    "title": "Revised FY27 budget gets final approval as City Council votes the same evening",
+    "blurb": "A short special meeting gave final approval to a $136,295.39 cut tied to the School Resource Officer cost shift. There was no discussion.",
+    "tags": [
+      "FY27 budget final vote",
+      "School Resource Officer",
+      "budget warrant"
+    ],
+    "topics": [
+      "Budget & Taxes"
+    ]
+  },
+  {
     "slug": "2026-05-04-regular",
     "date": "2026-05-04",
     "dateLabel": "May 4, 2026",
@@ -666,23 +703,6 @@
     ],
     "topics": [
       "Ordinances",
-      "Budget & Taxes"
-    ]
-  },
-  {
-    "slug": "2026-05-04-school-committee",
-    "date": "2026-05-04",
-    "dateLabel": "May 4, 2026",
-    "month": "May 2026",
-    "category": "School Committee",
-    "title": "Revised FY27 budget gets final approval as City Council votes the same evening",
-    "blurb": "A short special meeting gave final approval to a $136,295.39 cut tied to the School Resource Officer cost shift. There was no discussion.",
-    "tags": [
-      "FY27 budget final vote",
-      "School Resource Officer",
-      "budget warrant"
-    ],
-    "topics": [
       "Budget & Taxes"
     ]
   },
@@ -1083,6 +1103,22 @@
     ]
   },
   {
+    "slug": "2026-02-02-committee-of-the-whole",
+    "date": "2026-02-02",
+    "dateLabel": "Feb 2, 2026",
+    "month": "February 2026",
+    "category": "Committee of the Whole",
+    "title": "Committee of the Whole leaves remote-participation policy unchanged",
+    "blurb": "A short, one-item workshop with no public comment. The board took no further action on the item sent to it.",
+    "tags": [
+      "remote participation",
+      "meeting policy"
+    ],
+    "topics": [
+      "Ordinances"
+    ]
+  },
+  {
     "slug": "2026-02-02-regular",
     "date": "2026-02-02",
     "dateLabel": "Feb 2, 2026",
@@ -1099,22 +1135,6 @@
     ],
     "topics": [
       "Infrastructure"
-    ]
-  },
-  {
-    "slug": "2026-02-02-committee-of-the-whole",
-    "date": "2026-02-02",
-    "dateLabel": "Feb 2, 2026",
-    "month": "February 2026",
-    "category": "Committee of the Whole",
-    "title": "Committee of the Whole leaves remote-participation policy unchanged",
-    "blurb": "A short, one-item workshop with no public comment. The board took no further action on the item sent to it.",
-    "tags": [
-      "remote participation",
-      "meeting policy"
-    ],
-    "topics": [
-      "Ordinances"
     ]
   },
   {

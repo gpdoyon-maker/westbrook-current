@@ -1,192 +1,5 @@
 [
   {
-    "title": "Family Storytime at Walker Library",
-    "date": "2026-12-17",
-    "startTime": "10:30",
-    "endTime": "",
-    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Weekly storytime for young children and families at the Walker Memorial Library.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3567&month=12&year=2026&day=17&calType=0"
-  },
-  {
-    "title": "\"Gingerbread\" House Building (Registration Required)",
-    "date": "2026-12-17",
-    "startTime": "16:00",
-    "endTime": "",
-    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Library program for building \"gingerbread\" houses; registration is required.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3733&month=12&year=2026&day=17&calType=0"
-  },
-  {
-    "title": "Gingerbread House Building",
-    "date": "2026-12-17",
-    "startTime": "16:00",
-    "endTime": "17:00",
-    "venue": "Walker Memorial Library",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Build and decorate structures with graham crackers, frosting, and candy. Registration required, limited to 30 people. Children under 8 must be accompanied by an adult. Call 207-854-0630.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Racing with the Moon Registration Party",
-    "date": "2026-12-17",
-    "startTime": "18:00",
-    "endTime": "",
-    "venue": "Mast Landing Brewing Company, Westbrook Taproom",
-    "category": "Sports & recreation",
-    "admission": "free",
-    "description": "Pleasant Mountain preseason gathering to register, complete waivers, ask questions and collect race bibs. League registration available online and at the party. Race league is 21+.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Silent Book Club",
-    "date": "2026-12-18",
-    "startTime": "15:00",
-    "endTime": "",
-    "venue": "Walker Memorial Library, Eleanor Conant Room (Historic Wing), 610 Main Street, Westbrook, ME",
-    "category": "Classes & learning",
-    "admission": "free",
-    "description": "Bring a book and read quietly alongside fellow book lovers, followed by relaxed conversation. Hosted by Walker Memorial Library.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3734"
-  },
-  {
-    "title": "Santa & Mrs. Claus at the Westbrook Community Center",
-    "date": "2026-12-18",
-    "startTime": "17:00",
-    "endTime": "",
-    "venue": "Westbrook Community Center",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Free visit and photo op with Santa & Mrs. Claus. Sittings at 5pm and 6pm. Register in advance; limited spots. Free admission with donation of a non-perishable food item for the Westbrook Families Feeding Families food pantry.",
-    "sourceLink": "https://www.WestbrookCommunityCenter.org"
-  },
-  {
-    "title": "Spaghetti Dinner Fundraiser",
-    "date": "2026-12-18",
-    "startTime": "17:00",
-    "endTime": "19:00",
-    "venue": "Westbrook Community Center, Spruce Room",
-    "category": "Food & drink",
-    "admission": "paid",
-    "description": "Westbrook High School Class of '27 Project Graduation fundraiser. All-you-can-eat spaghetti, garlic bread, side salad, and hot or cold beverages. $8 per person, $4 for children under 10. Paid at the event, cash only.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Annual Holiday Food Pantry Event - The Point",
-    "date": "2026-12-19",
-    "startTime": "10:00",
-    "endTime": "11:00",
-    "venue": "The Point",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Westbrook Families Feeding Families. 40 Christmas meal boxes with all the fixings including dessert, plus the Mobile Food Pantry. First come, first served; baskets cannot be saved or set aside. Second location at River Bank Park, 11:30 AM-12:30 PM.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Adult/Teen Craft: Polymer Clay Jewelry (Ages 12+)",
-    "date": "2026-12-19",
-    "startTime": "10:30",
-    "endTime": "",
-    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
-    "category": "Arts & music",
-    "admission": "free",
-    "description": "Walker Memorial Library hosts a hands-on polymer clay jewelry craft session for ages 12 and up.",
-    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3736"
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\"",
-    "date": "2026-12-19",
-    "startTime": "11:00",
-    "endTime": "",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 11:00 AM - 1:00 PM and 5:00 PM - 7:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "Annual Holiday Food Pantry Event - River Bank Park",
-    "date": "2026-12-19",
-    "startTime": "11:30",
-    "endTime": "12:30",
-    "venue": "River Bank Park",
-    "category": "Community & civic",
-    "admission": "free",
-    "description": "Westbrook Families Feeding Families. 40 Christmas meal boxes with all the fixings including dessert, plus the Mobile Food Pantry. First come, first served; baskets cannot be saved or set aside. First location at The Point, 10:00-11:00 AM.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\" — 5:00 PM showing",
-    "date": "2026-12-19",
-    "startTime": "17:00",
-    "endTime": "",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 11:00 AM - 1:00 PM and 5:00 PM - 7:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "2026 Wheelin' in a Winter Wonderland",
-    "date": "2026-12-19",
-    "startTime": "17:00",
-    "endTime": "19:30",
-    "venue": "Happy Wheels Skate Center",
-    "category": "Sports & recreation",
-    "admission": "paid",
-    "description": "Hosted by Maine Roller Derby. Adults $12.75 online or $12 cash at the door; kids 12 and under free. Online sales end 6:00 AM day of event; door sales if not at capacity. No refunds or exchanges. Contact: pr@mainerollerderby.com.",
-    "sourceLink": "https://www.mainerollerderby.com/event/2026-wheelin-in-a-winter-wonderland-2/"
-  },
-  {
-    "title": "Holiday Kiss a Calf",
-    "date": "2026-12-20",
-    "startTime": "10:30",
-    "endTime": "13:00",
-    "venue": "Smiling Hill Farm hay barn",
-    "category": "Family & kids",
-    "admission": "free",
-    "description": "Meet, pet and hug calves at a holiday farm event. Free; optional donations support animal care. No dogs permitted. The barn is unheated and the waiting line is outdoors.",
-    "sourceLink": ""
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\"",
-    "date": "2026-12-20",
-    "startTime": "14:00",
-    "endTime": "17:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 2:00 PM - 5:00 PM and 7:00 PM - 9:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "Portland Ballet presents \"A Victorian Nutcracker\" — 7:00 PM showing",
-    "date": "2026-12-20",
-    "startTime": "19:00",
-    "endTime": "21:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "paid",
-    "description": "Two showings: 2:00 PM - 5:00 PM and 7:00 PM - 9:00 PM. Portland Ballet's holiday production of the beloved classic, with a first act inspired by Victoria Mansion's history and real-life characters. Perfect for the whole family. When purchasing tickets, select the venue as Westbrook Performing Arts Center.",
-    "sourceLink": "https://www.portlandballet.org/nutcracker"
-  },
-  {
-    "title": "Portland Ballet presents: “A Very Nutty Nutcracker”",
-    "date": "2026-12-20",
-    "startTime": "19:00",
-    "endTime": "21:00",
-    "venue": "Westbrook Performing Arts Center",
-    "category": "Arts & music",
-    "admission": "free",
-    "description": "A hilarious take on the holiday classic, Portland Ballet delights and surprises audiences with the traditional ballet turned on its head, complete with comedic twists and revelry all along the way.",
-    "sourceLink": "https://www.westbrookpac.org/events/"
-  },
-  {
     "title": "Reading to a Dog Program (Reservations required)",
     "date": "2026-12-21",
     "startTime": "15:30",
@@ -386,6 +199,83 @@
     "sourceLink": ""
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-05",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for young children and families at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Baby Lapsit - Under age 2",
+    "date": "2027-01-06",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly lapsit session of songs and stories for babies under age 2 and their caregivers.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Kids' Crafternoon: Perler Beads",
+    "date": "2027-01-06",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "A drop-in kids' craft session making Perler bead creations at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-07",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly family storytime at the Walker Memorial Library youth program room.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3750"
+  },
+  {
+    "title": "The Locker Project at Walker Memorial Library",
+    "date": "2027-01-07",
+    "startTime": "11:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "The Locker Project program held in the Youth Program Room at Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3742"
+  },
+  {
+    "title": "Pokémon Club",
+    "date": "2027-01-07",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Kids' Pokémon club meeting at Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3819"
+  },
+  {
+    "title": "Sit and Stitch: Crafting and Conversation",
+    "date": "2027-01-08",
+    "startTime": "15:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Historic Wing, 610 Main Street, Westbrook, ME",
+    "category": "Arts & music",
+    "admission": "free",
+    "description": "Informal crafting and conversation gathering in the library's Historic Wing.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3820"
+  },
+  {
     "title": "Laughs and Drafts at Mast Landing Brewing Co. Westbrook",
     "date": "2027-01-08",
     "startTime": "19:00",
@@ -394,6 +284,17 @@
     "category": "Arts & music",
     "admission": "paid",
     "description": "AMIGOR Productions presents stand-up comedy featuring Zenobia Del Mar, Connor McGrath and host Uri Shatil. Doors open 6:30 PM. Tickets $20 advance, $25 at the door, fees included. Ages 21+.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Friends Book Club — Theo of Golden",
+    "date": "2027-01-13",
+    "startTime": "14:00",
+    "endTime": "15:00",
+    "venue": "Pine Room, Westbrook Community Center",
+    "category": "Classes & learning",
+    "admission": "free",
+    "description": "The Friends of Walker Memorial Library host a discussion of Theo of Golden by Allen Levi. Newcomers are welcome. Copies may be requested through the library, though there are substantial holds. The meeting is cancelled if the Community Center closes.",
     "sourceLink": ""
   },
   {
