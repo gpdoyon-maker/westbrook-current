@@ -21,7 +21,14 @@
       "Infrastructure",
       "Personnel",
       "Public Safety"
-    ]
+    ],
+    "shareItems": [
+      "Sewer lining contract OK'd",
+      "Non-union 3.5% raise OK'd",
+      "Sumo Sushi liquor license OK'd",
+      "Handbook and elected officials"
+    ],
+    "shareImage": "/og-tldw-2026-12-21-special.png"
   },
   {
     "slug": "2026-12-09-school-committee",
