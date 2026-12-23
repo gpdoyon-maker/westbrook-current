@@ -264,6 +264,28 @@
     "sourceLink": ""
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-12",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for young children and families at the Walker Memorial Library.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Baby Lapsit - Under age 2",
+    "date": "2027-01-13",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Interactive songs, rhymes and play for babies under age 2 and their caregivers.",
+    "sourceLink": ""
+  },
+  {
     "title": "Friends Book Club — Theo of Golden",
     "date": "2027-01-13",
     "startTime": "14:00",
@@ -272,6 +294,50 @@
     "category": "Classes & learning",
     "admission": "free",
     "description": "The Friends of Walker Memorial Library host a discussion of Theo of Golden by Allen Levi. Newcomers are welcome. Copies may be requested through the library, though there are substantial holds. The meeting is cancelled if the Community Center closes.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Construction Club - Build with us!",
+    "date": "2027-01-13",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Kids build and create with construction toys at the library.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Little Roots Family Music Time",
+    "date": "2027-01-14",
+    "startTime": "11:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Arts & music",
+    "admission": "free",
+    "description": "Family music and movement session at the library.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Hanging out in the Historic Wing",
+    "date": "2027-01-14",
+    "startTime": "15:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Historic Wing, 610 Main Street, Westbrook, ME",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Drop-in gathering in the library's Historic Wing.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Silent Book Club",
+    "date": "2027-01-15",
+    "startTime": "15:00",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Eleanor Conant Room (Historic Wing), 610 Main Street, Westbrook, ME",
+    "category": "Classes & learning",
+    "admission": "free",
+    "description": "Readers gather to quietly read their own books together in good company.",
     "sourceLink": ""
   },
   {
