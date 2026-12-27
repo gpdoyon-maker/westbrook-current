@@ -6,6 +6,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import meetings from '../../data/tldw-meetings.json';
 import '../../styles/tldw.css';
 import MeetingPicker from '../../components/MeetingPicker.astro';
+import { hasStoryHeadline, withoutAlso } from '../../lib/tldw-headline';
 
 export function getStaticPaths() {
   const files = import.meta.glob('../../data/tldw-summaries/*.json', { eager: true }) as Record<string, any>;
@@ -140,7 +141,11 @@ const dateLabel = meeting.dateLabel || f.Date || '';
 const category = meeting.category || '';
 const heading = `${(data.title || '').split(' — ')[0]} — ${f.Date ? f.Date.replace(/^\w+day,\s*/, '') : dateLabel}`;
 const metaBits = [f.Location, f.Time && f.Time.replace(/\s*\(.*\)$/, '')].filter(Boolean);
-const pageTitle = `TL;DW! ${heading} | Westbrook Currents`;
+// Story headline (Dec 21, 2026 meeting onward): what happened is the page's heading; the board goes above it, the date below.
+const story = hasStoryHeadline(meeting);
+const bodyName = (data.title || '').split(' — ')[0];
+const whenLine = [bodyName.endsWith(category) ? '' : category, f.Date || dateLabel].filter(Boolean).join(', ');
+const pageTitle = story ? `${meeting.title} | Westbrook Currents` : `TL;DW! ${heading} | Westbrook Currents`;
 
 // Meeting-specific context (attendance, "no votes were taken") stored in the note, minus
 // the standard disclaimer sentences that already appear at the bottom of the page.
@@ -170,8 +175,18 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
     {data.draft && (
       <p class="tldw-draft-banner" data-pagefind-ignore><strong>Draft for review.</strong> Not yet audited or checked against the video. Movers, seconders and some speakers are provisional until the video checklist at the end is answered.</p>
     )}
-    {category && <span class="tldw-eyebrow">{category}</span>}
-    <h1>{heading}</h1>
+    {story ? (
+      <>
+        <span class="tldw-eyebrow">{bodyName}</span>
+        <h1>{meeting.title}</h1>
+        <p class="tldw-when">{whenLine}</p>
+      </>
+    ) : (
+      <>
+        {category && <span class="tldw-eyebrow">{category}</span>}
+        <h1>{heading}</h1>
+      </>
+    )}
     <p class="tldw-meta">{metaBits.join(' · ')}</p>
     {data.attendance && <p class="tldw-attendance"><strong>Attendance:</strong> {data.attendance}</p>}
 
@@ -186,7 +201,9 @@ const shareImageAlt = shareImage ? `TL;DW! summary card: ${meeting.title}` : und
 
     <button class="tldw-print-btn" type="button" data-pagefind-ignore>Save or print this summary</button>
 
-    {(meeting.title || meeting.blurb) && <p class="intro-line"><strong>Quick read:</strong> {[meeting.title && `${meeting.title}.`, meeting.blurb].filter(Boolean).join(' ')}</p>}
+    {story
+      ? meeting.blurb && <p class="intro-line"><strong>Quick read:</strong> {withoutAlso(meeting.blurb)}</p>
+      : (meeting.title || meeting.blurb) && <p class="intro-line"><strong>Quick read:</strong> {[meeting.title && `${meeting.title}.`, meeting.blurb].filter(Boolean).join(' ')}</p>}
     {meetingNote && <p class="tldw-meeting-note">{meetingNote}</p>}
 
     {showJump && (

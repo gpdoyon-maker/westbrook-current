@@ -6,6 +6,8 @@ body:has(.tldw-wrap) { background: #f6f9fb; }
 .tldw-wrap .help-back { color: var(--blue); font-size: 14px; font-weight: 800; text-decoration: none; }
 .tldw-wrap .help-back:hover { text-decoration: underline; }
 .tldw-wrap h1 { margin: 0; color: var(--navy); font-size: 34px; line-height: 1.1; }
+/* Meeting type and date under a story headline (Dec 21, 2026 meeting onward) */
+.tldw-when { margin: 0; color: var(--navy); font-size: 18px; font-weight: 800; line-height: 1.35; }
 .tldw-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 4px solid var(--accent); }
 .tldw-tagline { color: var(--accent); font-size: 16px; font-weight: 700; font-style: italic; }
 
