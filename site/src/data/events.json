@@ -220,6 +220,17 @@
     "sourceLink": ""
   },
   {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-01-13",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
     "title": "Little Roots Family Music Time",
     "date": "2027-01-14",
     "startTime": "11:00",
@@ -242,6 +253,17 @@
     "sourceLink": ""
   },
   {
+    "title": "Unplugged Night: Make Your Own Candle",
+    "date": "2027-01-14",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Underdog Candles' Studio",
+    "category": "Classes & learning",
+    "admission": "paid",
+    "description": "Guided scent blending and candle making, including a personalized label. Materials are provided and no experience is necessary; candles go home that day and need seven days to cure. Cost including service fee: one candle $50.23, two $70.73, three $91.23. Ticketed with limited capacity; sales close at noon on the event date.",
+    "sourceLink": "https://www.underdogcandles.com/events"
+  },
+  {
     "title": "Silent Book Club",
     "date": "2027-01-15",
     "startTime": "15:00",
@@ -250,6 +272,28 @@
     "category": "Classes & learning",
     "admission": "free",
     "description": "Readers gather to quietly read their own books together in good company.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Unplugged Afternoon: Make Your Own Car Diffuser + Refill Bottle",
+    "date": "2027-01-16",
+    "startTime": "12:00",
+    "endTime": "13:30",
+    "venue": "Underdog Candles' Studio",
+    "category": "Classes & learning",
+    "admission": "paid",
+    "description": "Blend a custom fragrance and assemble a clip-on car diffuser with a refill bottle. Materials are provided and no experience is necessary. Cost including service fee: one diffuser/refill set $50.23, two $70.73, three $91.23. Advance tickets required; sales close January 16 at 10 a.m.",
+    "sourceLink": ""
+  },
+  {
+    "title": "Unplugged Afternoon: Make Your Own Candle",
+    "date": "2027-01-16",
+    "startTime": "15:00",
+    "endTime": "17:00",
+    "venue": "Underdog Candles' Studio",
+    "category": "Classes & learning",
+    "admission": "paid",
+    "description": "Guided scent blending and candle making, including a personalized label. Materials are provided and no experience is necessary; candles go home that day and need seven days to cure. Cost including service fee: one candle $50.23, two $70.73, three $91.23. Advance tickets required, with limited capacity; sales close at noon on the event date.",
     "sourceLink": ""
   },
   {
@@ -297,6 +341,39 @@
     "sourceLink": "https://westbrookmaine.gov/Calendar.aspx"
   },
   {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-01-20",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Unplugged Night: Make Your Own Candle",
+    "date": "2027-01-21",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Underdog Candles' Studio",
+    "category": "Classes & learning",
+    "admission": "paid",
+    "description": "Guided scent blending and candle making, including a personalized label. Materials are provided and no experience is necessary; candles go home that day and need seven days to cure. Cost including service fee: one candle $50.23, two $70.73, three $91.23. Ticketed with limited capacity; sales close at noon on the event date.",
+    "sourceLink": "https://www.underdogcandles.com/events"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-01-27",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
     "title": "2027 Share the Love",
     "date": "2027-02-13",
     "startTime": "17:00",
@@ -306,5 +383,115 @@
     "admission": "paid",
     "description": "Maine Roller Derby home teams season event. Adults $12.75 online or $12 cash at the door; kids 12 and under free. Online sales end 6:00 AM on event day. No refunds or exchanges. Contact pr@mainerollerderby.com.",
     "sourceLink": "https://www.mainerollerderby.com/event/2027-share-the-love/"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-03-03",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-03-10",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-03-17",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-03-24",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-03-31",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Bingo Night at Mast Landing",
+    "date": "2027-04-01",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free bingo with prizes, hosted by taproom manager Chris.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-04-07",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-04-14",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-04-21",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Trivia Night at Mast Landing",
+    "date": "2027-04-28",
+    "startTime": "18:00",
+    "endTime": "20:00",
+    "venue": "Mast Landing Brewing Co.",
+    "category": "Food & drink",
+    "admission": "free",
+    "description": "Free trivia hosted by Best Worst Trivia.",
+    "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
   }
 ]
