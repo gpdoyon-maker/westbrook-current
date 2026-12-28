@@ -264,6 +264,39 @@
     "sourceLink": "https://www.mainerollerderby.com/event/2027-freshie-debut/"
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-19",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for young children and families in the library's Youth Services Program Room.",
+    "sourceLink": "https://westbrookmaine.gov/Calendar.aspx"
+  },
+  {
+    "title": "Baby Lapsit - Age 2 and under",
+    "date": "2027-01-20",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly lapsit program with songs and stories for babies and toddlers age 2 and under.",
+    "sourceLink": "https://westbrookmaine.gov/Calendar.aspx"
+  },
+  {
+    "title": "Silly Science - Paper Airplanes",
+    "date": "2027-01-20",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Hands-on kids' science activity at the library focused on paper airplanes.",
+    "sourceLink": "https://westbrookmaine.gov/Calendar.aspx"
+  },
+  {
     "title": "2027 Share the Love",
     "date": "2027-02-13",
     "startTime": "17:00",
