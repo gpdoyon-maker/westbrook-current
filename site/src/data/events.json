@@ -385,6 +385,28 @@
     "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-21",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for young children and families at the Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3754&month=1&year=2027&day=21&calType=0"
+  },
+  {
+    "title": "Pokémon Club",
+    "date": "2027-01-21",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Kids' Pokémon club meeting at the Walker Memorial Library.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3824&month=1&year=2027&day=21&calType=0"
+  },
+  {
     "title": "Unplugged Night: Make Your Own Candle",
     "date": "2027-01-21",
     "startTime": "18:00",
