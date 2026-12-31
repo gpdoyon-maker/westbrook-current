@@ -29,7 +29,35 @@
   function esc(w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   // A word must start a word in the item ("lease" finds "leases", not "release"). A number must match whole.
   // Apostrophes don't count (Gerry, 2026-12-07): "Roberts" finds "Robert's" and "Robert's" finds "Roberts".
-  function wp(w) { return /\d/.test(w) ? esc(w) : w.replace(/'/g, '').split('').map(esc).join("'?"); }
+  function wp(w) {
+    if (/\d/.test(w)) return esc(w);
+    w = one(w.replace(/'/g, '')); var y = w.length > 3 && w.match(/^(.*[^aeiou])(?:y|ies)$/);
+    return (y ? y[1] : w).split('').map(esc).join("'?") + (y ? "'?(?:y|ie)" : '');
+  }
+  // "Did you mean": when nothing is found, the nearest word that IS in these items (one slip in a short word, two in a longer one).
+  function slips(a, b) {
+    var p2, p = [], c, i, j; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { c = [i]; for (j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1); } p2 = p; p = c; }
+    return p[b.length];
+  }
+  function didYouMean(res) {
+    if (!ws.length || ws.some(function (w) { return /\d/.test(w); })) return '';
+    var n = {}; res.forEach(function (it) { (it.hay.match(/[a-z]{4,}/g) || []).forEach(function (w) { n[w] = (n[w] || 0) + 1; }); });
+    var changed = false, out = ws.map(function (w) {
+      if (w.length < 4 || res.some(function (it) { return rx(w).test(it.hay); })) return w;
+      var best = '', far = w.length > 6 ? 2 : 1;
+      Object.keys(n).forEach(function (v) { if (Math.abs(v.length - w.length) > far) return; var s = slips(w, v); if (s < far || (s === far && (!best || n[v] > n[best]))) { far = s; best = v; } });
+      if (best) changed = true; return best || w;
+    });
+    return changed && res.some(function (it) { return out.every(function (w) { return rx(w).test(it.hay); }); }) ? out.join(' ') : '';
+  }
+  // Plurals (website audit, 2026-12-23): "schools" looks for "school", so both find the same items; "city" and "cities" find each other.
+  function one(w) {
+    if (/\d|'/.test(w) || w.length < 4) return w;
+    if (/(ss|us|is)$/.test(w)) return w;
+    if (/(x|z|ch|sh|ss)es$/.test(w) || /^.{2,3}ses$/.test(w)) return w.slice(0, -2);
+    return /s$/.test(w) && !/ies$/.test(w) ? w.slice(0, -1) : w;
+  }
   function rx(w) { return /\d/.test(w) ? new RegExp('(^|[^\\w.])' + esc(w) + '(?![\\w]|[.,:-]\\d)') : new RegExp('(^|[^\\w])' + wp(w)); }
   function words(t) { return fold(t).replace(/[^\w.$'\-\s]/g, ' ').split(/\s+/).map(function (w) { w = w.replace(/^[.'-]+|[.'-]+$/g, ''); return /\d/.test(w) ? w : w.replace(/'/g, ''); }).filter(Boolean); }
 
@@ -62,7 +90,8 @@
   // ----- "Found in" (Gerry, 2026-12-07) -----
   // When the search words are not all on the closed card (title + line), one sentence from inside the card shows where
   // they are, named by the part it comes from. No sentence holds every word: up to two sentences, one per word.
-  function together(ws) { return ws.length > 1 ? new RegExp('(^|[^\\w])' + ws.map(wp).join('\\w*[^\\w]+')) : null; }
+  // A word's ending may hold an apostrophe: "Manager's report" counts as side by side (2026-12-31).
+  function together(ws) { return ws.length > 1 ? new RegExp('(^|[^\\w])' + ws.map(wp).join("(?:'?\\w)*[^\\w]+")) : null; }
   function cardParts(it) {  // [where, text] in card order: the same text hayOf reads, minus "find" (never shown)
     var out = [];
     it.blocks.forEach(function (b) {
@@ -332,6 +361,7 @@
     } else res = res.slice().reverse();
     // "item 2.76": the word "item" next to a number is how people say it, not a word to look for (Gerry, 2026-12-04).
     if (ws.some(function (w) { return /\d/.test(w); })) ws = ws.filter(function (w) { return w !== 'item' && w !== 'items'; });
+    var pool = res;
     if (ws.length) res = res.filter(function (it) { return ws.every(function (w) { return rx(w).test(it.hay); }); });
     // Two or more words: cards with the words side by side ("fire engine") come first, newest first in each group;
     // the rest follow, nothing hidden (Gerry, 2026-12-07).
@@ -357,6 +387,14 @@
     count.textContent = res.length
       ? res.length + ' ' + word + (res.length === 1 ? '' : 's') + where + (ws.length ? ' with “' + raw + '”' : '') + (which ? ' (' + which + ')' : '')
       : 'Nothing found' + (ws.length ? ' for “' + raw + '”' : '') + where + (which ? ' in ' + (board === ALL ? 'any board' : board) : '') + '. ' + c.sentence;
+    var dym = res.length ? '' : didYouMean(pool);
+    if (dym) {
+      var dp = el('p', 'ds-dym', 'Did you mean '), db = el('button', 'pill', dym); db.type = 'button';
+      db.onclick = function () { q.value = dym; setHash(); run(); q.focus(); };
+      dp.appendChild(db); dp.appendChild(document.createTextNode('?')); list.appendChild(dp);
+      count.appendChild(el('span', 'ds-sr', ' Did you mean “' + dym + '”?'));   // heard by a screen reader; seen as the button below
+      return;
+    }
     draw(0);
   }
 
@@ -402,7 +440,9 @@
     var app = $('ds-app'); if (MULTI && ALL && app && app.getAttribute('data-start-board') === 'all') def = ALL;
     DEF = def;
     var h = location.hash.replace(/^#/, ''), get = function (k) { var m = h.match(new RegExp('(?:^|&)' + k + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : ''; };
-    var hb = get('board'); meeting = get('meeting'); from = get('from'); q.value = get('q');
+    var hb = get('board'); meeting = get('meeting'); from = get('from');
+    var typed = q.value.trim() && !h ? q.value : '';   // words typed while the page was still loading stay (2026-12-23: "housing" became "ousing")
+    if (!typed) q.value = get('q');
     var mt = D.meetings.filter(function (m) { return m.slug === meeting || m.date === from; })[0];
     if (mt) hb = MULTI && D.meetings.some(function (m) { return m.date === from && m.board !== mt.board; }) ? ALL : mt.board; else { meeting = ''; from = ''; }
     setBoard((MULTI && hb === ALL) || D.boards.some(function (b) { return b.name === hb; }) ? hb : def);
@@ -414,6 +454,7 @@
     var timer;
     q.addEventListener('input', function () { only = ''; unpress(); clearTimeout(timer); timer = setTimeout(function () { meeting = ''; from = ''; setHash(); run(); }, 200); });
     clr.addEventListener('click', function () { q.value = ''; meeting = ''; from = ''; only = ''; unpress(); setHash(); run(); q.focus(); });
+    if (typed) setHash();
     run();
     if (only && $('item-' + only)) $('item-' + only).open = true;
   }

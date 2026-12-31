@@ -20,8 +20,10 @@
 
 /* "Items to come back" (Gerry, 2026-12-05; approved mockup colors). Shown only for a town with a follow-up file.
    Neutral: amber = to come back, green = came back, slate = an older step that was sent forward. No red. */
-.ds-fu-row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: .4rem 0 .8rem; }
-.ds-fu-row .ds-hint { margin: 0; }
+/* Dotted box around the words + both buttons (Gerry, 2026-12-07), set apart from the search box wording. */
+.ds-fu-row { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin: 1.4rem 0 1.2rem;
+  border: 2px dotted #64748b; border-radius: 12px; padding: .8rem 1rem .9rem; }
+.ds-fu-row .ds-hint { margin: 0 0 .2rem; flex-basis: 100%; }
 .fu-btn { font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .fu-btn.fu-open { background: #fde9c4; border: 2px solid #b45309; color: #5c3200; }
 .fu-btn.fu-back { background: #d3eedc; border: 2px solid #2f7d4f; color: #164a2c; }
