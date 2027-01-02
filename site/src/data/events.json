@@ -275,6 +275,28 @@
     "sourceLink": "https://www.mainerollerderby.com/event/2027-freshie-debut/"
   },
   {
+    "title": "Library Closed for Martin Luther King Jr. Day",
+    "date": "2027-01-18",
+    "startTime": "",
+    "endTime": "",
+    "venue": "",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3830"
+  },
+  {
+    "title": "Martin Luther King, Jr Day (Closure)",
+    "date": "2027-01-18",
+    "startTime": "07:30",
+    "endTime": "16:00",
+    "venue": "",
+    "category": "Community & civic",
+    "admission": "free",
+    "description": "Westbrook City Hall, the Walker Memorial Library, and the Westbrook Community Center's Administrative Offices will be closed on Monday, January 18, 2027. Please note that the Westbrook Community Center facility will be open for public use and all classes and activities will continue, unless otherwise noted.",
+    "sourceLink": "https://www.westbrookmaine.gov/Calendar.aspx?EID=3715"
+  },
+  {
     "title": "Family Storytime at Walker Library",
     "date": "2027-01-19",
     "startTime": "10:30",
@@ -374,6 +396,39 @@
     "sourceLink": "https://westbrookmaine.gov/calendar.aspx"
   },
   {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-26",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for families with young children at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Baby Lapsit - Age 2 and under",
+    "date": "2027-01-27",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly lapsit program of songs and rhymes for babies and toddlers age 2 and under.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
+    "title": "Kids' Crafternoon: Mini Clay Dragons",
+    "date": "2027-01-27",
+    "startTime": "15:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Kids' after-school craft session making mini clay dragons at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
+  },
+  {
     "title": "Trivia Night at Mast Landing",
     "date": "2027-01-27",
     "startTime": "18:00",
@@ -383,6 +438,17 @@
     "admission": "free",
     "description": "Free trivia hosted by Best Worst Trivia.",
     "sourceLink": "https://www.mastlandingbrewing.com/events-calendar"
+  },
+  {
+    "title": "Family Storytime at Walker Library",
+    "date": "2027-01-28",
+    "startTime": "10:30",
+    "endTime": "",
+    "venue": "Walker Memorial Library, Youth Services Program Room, 610 Main Street, Westbrook, ME",
+    "category": "Family & kids",
+    "admission": "free",
+    "description": "Weekly storytime for families with young children at the library.",
+    "sourceLink": "https://www.westbrookmaine.gov/calendar.aspx"
   },
   {
     "title": "Bingo Night at Mast Landing",
